@@ -135,3 +135,44 @@
     padding: 26px 22px;
   }
 }
+
+
+/* ---------- 6. One-page views ---------- */
+/* index.html holds three screens: #dashboard-page, #signup, #login.
+   Only one shows at a time. A link like href="#signup" changes the
+   page's "target", and the rules below react to it (no JavaScript).
+
+   The screens must stay in this order in the HTML:
+   dashboard first, then signup, then login. */
+
+/* Everything is hidden... */
+.view {
+  display: none;
+}
+
+/* ...except login, which is what people see first. */
+#login {
+  display: block;
+}
+
+/* If the link was #signup, show signup and hide login. */
+#signup:target {
+  display: block;
+}
+#signup:target ~ #login {
+  display: none;
+}
+
+/* If the link was #dashboard-page, show the dashboard and hide the rest.
+   The dashboard's own links (#tasks, #week...) point inside it, so
+   ":has(:target)" keeps it open for those too. */
+#dashboard-page:target,
+#dashboard-page:has(:target) {
+  display: block;
+}
+#dashboard-page:target ~ #signup,
+#dashboard-page:target ~ #login,
+#dashboard-page:has(:target) ~ #signup,
+#dashboard-page:has(:target) ~ #login {
+  display: none;
+}
