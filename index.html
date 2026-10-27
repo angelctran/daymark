@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>Daymark | A kinder to-do list</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true"></span>daymark</a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="nav-list" aria-label="Your space">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon" aria-hidden="true">☷</span>All tasks<span class="nav-number">8</span></a>
+        <a class="nav-link" href="#week"><span class="nav-icon" aria-hidden="true">▦</span>This week</a>
+        <a class="nav-link" href="#pinned"><span class="nav-icon" aria-hidden="true">☆</span>Pinned<span class="nav-number">2</span></a>
+        <a class="nav-link" href="#check-in"><span class="nav-icon" aria-hidden="true">♡</span>Daily check-in</a>
+        <a class="nav-link" href="#onboarding"><span class="nav-icon" aria-hidden="true">✳</span>Getting started</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak"><span class="streak-icon" aria-hidden="true">✿</span><span><strong>4 day streak</strong><small>Little steps add up.</small></span></div>
+        <div class="profile"><span class="avatar" aria-hidden="true">AT</span><span class="profile-copy"><strong>Angel Tran</strong><small>Student account</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-date"><strong>Wednesday</strong>, October 21 <span aria-hidden="true">·</span> A fresh start, at your pace</div>
+        <div class="topbar-right"><span class="icon-button" aria-label="Notifications">♧</span><span class="avatar" aria-label="Angel Tran">AT</span></div>
+      </div>
+
+      <section class="today" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="greeting-row">
+          <div><p class="eyebrow">YOUR WEDNESDAY OVERVIEW</p><h1 id="dashboard-title">Good morning, Angel <span aria-hidden="true">☀</span></h1><p class="subheading">You don't have to do it all. Just start with one thing.</p></div>
+          <a class="primary-link" href="#tasks"><span aria-hidden="true">＋</span> Add a task</a>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel panel-pad" aria-labelledby="today-tasks-title">
+          <div class="panel-heading"><h2 id="today-tasks-title">Today's focus</h2><a class="text-link" href="#tasks">See all tasks →</a></div>
+          <div class="progress-card">
+            <div class="progress-top"><div><p class="progress-title">You're making room to breathe</p><p class="progress-copy">A steady pace is still progress.</p></div><span class="progress-count">3 <span class="progress-denominator">/ 5</span></span></div>
+            <div class="progress-track" role="img" aria-label="Three of five tasks complete"><div class="progress-fill"></div></div>
+          </div>
+          <div class="task-list">
+            <div class="task-row"><span class="task-check done" aria-label="Completed">✓</span><div><p class="task-name">Read chapter 4</p><p class="task-meta">INFO 340 · 25 min</p></div><span class="task-due soon">Done</span></div>
+            <div class="task-row"><span class="task-check" aria-hidden="true"></span><div><p class="task-name">Finish wireframe sketches</p><p class="task-meta">INFO 340 · Studio project</p></div><span class="task-due">Due today</span></div>
+            <div class="task-row"><span class="task-check" aria-hidden="true"></span><div><p class="task-name">Review biology notes</p><p class="task-meta">BIO 180 · 20 min</p></div><span class="pin" aria-label="Pinned">★</span></div>
+          </div>
+        </section>
+        <div class="dashboard-side">
+          <section class="checkin-teaser" aria-labelledby="checkin-teaser-title"><p class="teaser-kicker">A moment for you</p><h3 id="checkin-teaser-title">How are you feeling today?</h3><p>Take a breath and check in with yourself.</p><a class="text-link" href="#check-in">Start your check-in →</a></section>
+          <section class="panel panel-pad" aria-labelledby="up-next-title"><div class="panel-heading"><h3 id="up-next-title">Coming up</h3><a class="text-link" href="#week">Week →</a></div><div class="task-row"><span class="course-dot coral" aria-hidden="true"></span><div><p class="task-name">Research summary</p><p class="task-meta">INFO 340 · Tomorrow</p></div><span class="pin" aria-label="Pinned">★</span></div><div class="task-row"><span class="course-dot blue" aria-hidden="true"></span><div><p class="task-name">Lab worksheet</p><p class="task-meta">CHEM 142 · Friday</p></div><span class="task-due soon">2 days</span></div></section>
+        </div>
+      </div>
+
+      <section class="page-section" id="week" aria-labelledby="week-title">
+        <div class="panel panel-pad"><div class="panel-heading"><div><p class="eyebrow compact-eyebrow">OCTOBER 19 – 25</p><h2 id="week-title">A little look ahead</h2></div><span class="text-link">This week</span></div><div class="week-days" aria-label="Weekly assignment overview"><div class="day"><span class="day-name">Mon</span><span class="day-date">19</span><span class="day-dot green"></span></div><div class="day"><span class="day-name">Tue</span><span class="day-date">20</span><span class="day-dot"></span></div><div class="day today-day"><span class="day-name">Wed</span><span class="day-date">21</span><span class="day-dot yellow"></span><span class="sr-only">Today</span></div><div class="day"><span class="day-name">Thu</span><span class="day-date">22</span><span class="day-dot"></span></div><div class="day"><span class="day-name">Fri</span><span class="day-date">23</span><span class="day-dot green"></span></div><div class="day"><span class="day-name">Sat</span><span class="day-date">24</span></div><div class="day"><span class="day-name">Sun</span><span class="day-date">25</span><span class="day-dot yellow"></span></div></div></div>
+      </section>
+
+      <section class="page-section" id="tasks" aria-labelledby="tasks-title">
+        <div class="page-intro"><p class="eyebrow">YOUR TASKS</p><h2 id="tasks-title">One thing at a time</h2><p>Keep your assignments in one place, notice what's next, and give yourself credit for what you've finished.</p></div>
+        <div class="reminder task-reminder"><span class="reminder-icon" aria-hidden="true">♧</span><div><strong>Assignment reminder · Research summary</strong><p>INFO 340 is due tomorrow. You have time to take it one step at a time.</p></div></div>
+        <div class="filter-row" aria-label="Task filters"><span class="filter selected">All tasks · 8</span><span class="filter">To do · 5</span><span class="filter">Completed · 3</span><span class="filter">Pinned · 2</span></div>
+        <section class="panel table" aria-label="Task list">
+          <div class="table-head"><span>Task</span><span>Course</span><span>Due date</span><span>Status</span><span>Pin</span></div>
+          <div class="table-task"><div class="table-title"><span class="task-check" aria-hidden="true"></span><span class="table-title-copy"><strong>Finish wireframe sketches</strong><small>Studio project · 45 min</small></span></div><span class="table-cell" data-label="Course">INFO 340</span><span class="table-cell" data-label="Due">Today</span><span class="status">In progress</span><span class="pin" aria-label="Pinned">★</span></div>
+          <div class="table-task" id="pinned"><div class="table-title"><span class="task-check" aria-hidden="true"></span><span class="table-title-copy"><strong>Review biology notes</strong><small>Unit 3 · 20 min</small></span></div><span class="table-cell" data-label="Course">BIO 180</span><span class="table-cell" data-label="Due">Today</span><span class="status">To do</span><span class="pin" aria-label="Pinned">★</span></div>
+          <div class="table-task"><div class="table-title"><span class="task-check" aria-hidden="true"></span><span class="table-title-copy"><strong>Research summary</strong><small>Find two sources · 1 hr</small></span></div><span class="table-cell" data-label="Course">INFO 340</span><span class="table-cell" data-label="Due">Oct 22</span><span class="status">To do</span><span class="edit-label">Edit</span></div>
+          <div class="table-task"><div class="table-title"><span class="task-check" aria-hidden="true"></span><span class="table-title-copy"><strong>Lab worksheet</strong><small>Questions 1–8 · 30 min</small></span></div><span class="table-cell" data-label="Course">CHEM 142</span><span class="table-cell" data-label="Due">Oct 23</span><span class="status">To do</span><span class="edit-label">Edit</span></div>
+          <div class="table-task"><div class="table-title"><span class="task-check done" aria-label="Completed">✓</span><span class="table-title-copy"><strong>Read chapter 4</strong><small>Weekly reading · 25 min</small></span></div><span class="table-cell" data-label="Course">INFO 340</span><span class="table-cell" data-label="Due">Oct 21</span><span class="status done-status">Done</span><a class="edit-label" href="#reflection">Reflect</a></div>
+        </section>
+        <p class="task-note">Edit, pin, and completion controls are shown as a visual preview.</p>
+      </section>
+
+      <section class="page-section" id="check-in" aria-labelledby="checkin-title">
+        <div class="page-intro"><p class="eyebrow">DAILY CHECK-IN · WEDNESDAY, OCTOBER 21</p><h2 id="checkin-title">How are you, really?</h2><p>No need to have it all figured out. Just notice where you are.</p></div>
+        <div class="panel panel-pad checkin-panel">
+          <fieldset class="mood-fieldset"><legend>Pick the feeling that's closest</legend><div class="mood-options"><div class="mood-option"><span class="mood-face" aria-hidden="true">☻</span>Pretty good</div><div class="mood-option"><span class="mood-face" aria-hidden="true">☼</span>Steady</div><div class="mood-option"><span class="mood-face" aria-hidden="true">◡</span>A little tired</div><div class="mood-option"><span class="mood-face" aria-hidden="true">☹</span>It's a lot</div></div></fieldset>
+          <span class="reflection-field">What would make today feel more manageable?</span><div class="reflection-box">A thought, a plan, or just a few words...</div>
+          <div class="checkin-actions"><span class="privacy-note">A little space just for you.</span><a class="primary-link" href="#reflection">Save check-in <span aria-hidden="true">✓</span></a></div>
+        </div>
+      </section>
+
+      <section class="page-section" id="reflection" aria-labelledby="reflection-title">
+        <div class="page-intro"><p class="eyebrow">A SMALL PAUSE</p><h2 id="reflection-title">Look how far you came</h2><p>Finishing one thing counts. Take a moment to notice what helped.</p></div>
+        <div class="reflection-card panel"><div class="panel-heading"><h3>Today's reflections</h3><span class="task-due soon">3 things done</span></div><div class="reflection-item"><span class="reflection-mark" aria-hidden="true">✓</span><span><strong>Read chapter 4</strong><small>INFO 340 · Finished this morning</small></span><span class="reflection-mood">Felt focused</span></div><div class="reflection-item"><span class="reflection-mark" aria-hidden="true">✓</span><span><strong>Sent a note to my project group</strong><small>INFO 340 · Finished at 10:20</small></span><span class="reflection-mood">One less thing</span></div><div class="reflection-item"><span class="reflection-mark" aria-hidden="true">✓</span><span><strong>Took a real lunch break</strong><small>Just for me · Finished at 12:15</small></span><span class="reflection-mood">Much needed</span></div><div class="reflection-prompt"><span aria-hidden="true">✿</span>What felt good about today? Give yourself a little credit.</div></div>
+      </section>
+
+      <section class="page-section" id="onboarding" aria-labelledby="onboarding-title">
+        <div class="page-intro"><p class="eyebrow">WELCOME TO DAYMARK</p><h2 id="onboarding-title">A softer way to get things done</h2><p>Your planner should help things feel lighter, not add more pressure.</p></div>
+        <div class="onboarding"><div class="welcome-panel"><p class="eyebrow">A LITTLE INTRODUCTION</p><h2>Make a plan that leaves room for you.</h2><p>Collect your assignments, choose a small next step, and check in with yourself along the way. Your pace is the right pace.</p><a class="primary-link" href="#dashboard">Head to my dashboard <span aria-hidden="true">→</span></a></div><div class="step-list panel"><div class="step"><span class="step-number">1</span><span><strong>Gather what's on your mind</strong><small>Add tasks with a class and a due date.</small></span></div><div class="step"><span class="step-number">2</span><span><strong>Pick a gentle priority</strong><small>Pin one or two things to focus on.</small></span></div><div class="step"><span class="step-number">3</span><span><strong>Check in with yourself</strong><small>Make space for how the day feels.</small></span></div></div></div>
+      </section>
+      <footer class="footer-note">Daymark · A little progress is still progress.</footer>
+    </main>
+  </div>
+</body>
+</html>
