@@ -3,44 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create account | Daymark</title>
+  <meta name="theme-color" content="#f8f8f3">
+  <title>Welcome | Daymark</title>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/auth.css">
 </head>
 <body class="auth-body">
-  <main class="auth-card">
+  <main class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <a class="brand" href="login.html"><span class="brand-mark" aria-hidden="true"></span>daymark</a>
+        <h1>A kinder way to get things done.</h1>
+        <p>Gather your assignments, pick one small next step, and check in with yourself along the way.</p>
+      </div>
+      <div class="aside-note"><span aria-hidden="true">✿</span><span>Your pace is the right pace.</span></div>
+    </aside>
 
-    <!-- Left: welcome panel -->
-    <section class="auth-welcome">
-      <a class="brand" href="login.html"><span class="brand-mark"></span>daymark</a>
-      <h1>Make a plan that leaves room for you.</h1>
-      <p>Your planner should help things feel lighter, not add more pressure. Your pace is the right pace.</p>
-    </section>
+    <section class="auth-main" aria-labelledby="auth-title">
+      <!-- CSS-only toggle: no script needed -->
+      <input class="vh" type="radio" name="mode" id="m-login" checked>
+      <input class="vh" type="radio" name="mode" id="m-signup">
+      <div class="auth-tabs">
+        <label for="m-login">Log in</label>
+        <label for="m-signup">Create account</label>
+      </div>
 
-    <!-- Right: signup form -->
-    <section class="auth-form">
-      <h2>Let's get you set up</h2>
-      <p class="lede">It takes about a minute. No pressure.</p>
+      <h2 class="only-login" id="auth-title">Welcome back</h2>
+      <h2 class="only-signup">Let's get you set up</h2>
+      <p class="lede only-login">Good to see you. Pick up where you left off.</p>
+      <p class="lede only-signup">It takes about a minute. No pressure.</p>
 
-      <form>
-        <div class="field">
+      <form action="#" onsubmit="return false">
+        <div class="field signup-only">
           <label for="name">What should we call you?</label>
-          <input id="name" type="text" placeholder="Your first name">
+          <input id="name" type="text" autocomplete="given-name" placeholder="Your first name">
         </div>
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" type="email" placeholder="you@school.edu">
+          <input id="email" type="email" autocomplete="email" placeholder="you@school.edu">
         </div>
         <div class="field">
-          <label for="password">Password</label>
-          <input id="password" type="password" placeholder="At least 8 characters">
+          <label for="pw">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters">
         </div>
-        <a class="button" href="index.html">Create my account</a>
+        <a class="forgot only-login" href="#">Forgot password?</a>
+
+        <a class="btn only-login" href="index.html">Log in</a>
+        <a class="btn only-signup" href="onboarding.html">Create my account</a>
       </form>
 
-      <p class="form-link">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="auth-foot only-login">New here? <label for="m-signup" style="color:var(--green-dark);font-weight:700;cursor:pointer">Create an account</label></p>
+      <p class="auth-foot only-signup">Already have an account? <label for="m-login" style="color:var(--green-dark);font-weight:700;cursor:pointer">Log in</label></p>
     </section>
-
   </main>
 </body>
 </html>
