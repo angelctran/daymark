@@ -1,1 +1,149 @@
+* {
+    box-sizing:border-box;
+    margin: 0;
+    padding: 0; 
+}
 
+
+body{
+    background-color: #587b69;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    text-align: center;
+}
+
+.timer.box {
+    width: 700px;
+    height: 500px;
+    background-color: #587b69;
+    border-radius: 10px;
+    padding:20px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+}
+
+.top-container{
+    display: flex;
+    justify-content: space-between;
+    border: 20px;
+    padding:10px;
+    font-family: "Sniglet", cursive;
+    border-radius: 30px;
+}
+
+.btn-work {
+    background-color: #3e6152;
+    font-size: 1.8rem;
+    color:#fbfbf7;
+    border: none;
+    padding: 10px 50px;
+    border-radius: 10px;
+
+}
+
+
+.btn-short-break {
+    background-color: #3e6152;
+    font-size: 1.8rem;
+    color:#fbfbf7;
+    border: none;
+    padding:20px 50px;
+    border-radius: 10px;
+    
+}
+
+
+.btn-long-break {
+    background-color: #3e6152;
+    font-size: 1.8rem;
+    color:#fbfbf7;
+    border: none;
+    padding:20px 20px;
+    border-radius: 10px;
+    
+}
+
+
+
+
+
+.count-down{
+    font-size: 8rem;
+    font-weight: bold;
+    color:#fbf4df;
+    margin: 1rem;
+    font-family:"Press Start 2P", cursive;
+}
+
+
+
+
+
+.time-buttons-container{
+    font-family: "Sniglet", cursive;
+}
+
+.btn-st {
+    display:block;
+    margin-bottom: 2px;
+}
+
+.btn-start {
+    background-color:#eaf1ea;
+    font-size:2rem;
+    color:#3e6152;
+    border: none;
+    padding: 10px 50px;
+    border-radius: 10px;
+
+}
+
+.btn-pa-re {
+    display:flex;
+    justify-content: center;
+    gap: 20em;
+}
+
+.btn-pause {
+    background-color: #3e6152;
+    font-size: 2rem;
+    
+    color:#fbfbf7;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 10px;
+    
+}
+
+.btn-reset {
+    background-color: #3e6152;
+    font-size: 2rem;
+    
+    color:#fbfbf7;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 10px;
+
+}
+
+
+
+
+
+button{
+    font-family: inherit;
+}
+
+.material-symbols-outlined {
+    font-size:3rem;
+}
+
+.active {
+    background-color: #eaf1ea;
+    color: #3e6152;
+    border-radius: 10px;
+}
