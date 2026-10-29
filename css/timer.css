@@ -6,7 +6,6 @@
 
 
 body{
-    background-color: #587b69;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -15,6 +14,7 @@ body{
 
 .container{
     text-align: center;
+    background-color: #587b69;
 }
 
 .timer.box {
