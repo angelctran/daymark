@@ -4,28 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf7f5">
-  <title>Daily check-in | Daymark</title>
-  <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/cute.css">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="css/timer.css">
+  <link rel="stylesheet" href="css/app.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" 
+  rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" 
+  rel="stylesheet">
+  <link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
 
-
 <body>
+<aside class="sidebar" aria-label="Main navigation">
+          <a class="brand" href="#dashboard">
+            <span class="brand-mark" aria-hidden="true"></span>
+            daymark
+          </a>
+          <p class="nav-label">YOUR SPACE</p>
+          <nav class="nav-list" aria-label="Your space">
+            <a class="nav-link active" href="#dashboard">
+              <span class="nav-icon" aria-hidden="true">⌂</span>
+              Overview
+            </a>
+            <a class="nav-link" href="#tasks">
+              <span class="nav-icon" aria-hidden="true">☷</span>
+              All tasks
+              <span class="nav-number">8</span>
+            </a>
+            <a class="nav-link" href="#week">
+              <span class="nav-icon" aria-hidden="true">▦</span>
+              This week
+            </a>
+            <a class="nav-link" href="#pinned">
+              <span class="nav-icon" aria-hidden="true">☆</span>
+              Pinned
+              <span class="nav-number">2</span>
+            </a>
+            <a class="nav-link" href="#check-in">
+              <span class="nav-icon" aria-hidden="true">♡</span>
+              Daily check-in
+            </a>
+            <a class="nav-link" href="#pomodoro-timer">
+              <span class="nav-icon" aria-hidden="true">⏱</span>
+              Pomodoro timer
+            </a>
+          </nav>
+          <div class="sidebar-bottom">
+            <div class="streak">
+              <span class="streak-icon" aria-hidden="true">✿</span>
+              <span>
+                <strong>4 day streak</strong>
+                <small>Little steps add up.</small>
+              </span>
+            </div>
+            <div class="profile">
+              <span class="avatar" aria-hidden="true">AT</span>
+              <span class="profile-copy">
+                <strong>Angel Tran</strong>
+                <small>Student account</small>
+              </span>
+            </div>
+          </div>
+        </aside>
+
+
   <div class="container">
-    <div class="section-container">
-      <button id="Work" class="btn btn-timer btn-work">Work</button>
-      <button id="Break" class="btn btn-timer btn-work">Break</button>
-      <button id="Long Break" class="btn btn-timer btn-work">Long Break</button>
+    <div class="timer-box">
+      <div class="top-container">
+      <button id="work" class="btn-work active">Focus</button>
+      <button id="short-break" class="btn-short-break">Break</button>
+      <button id="long-break" class="btn-long-break">Long Break</button>
     </div>
 
-    <div class="time-button-container">
-      <span id="time"></span>
-      <div class="btn-container">
-        <button id="Start" class="btn btn-timer btn-work">Start</button>
-        <button id="Pause" class="btn btn-timer btn-work">Pause</button>
-        <button id="Reset" class="btn btn-timer btn-work">Reset</button>
+
+      <div class="count-down">
+      <span id="time">25:00</span>
       </div>
+
+      <div class="time-buttons-container">
+        <div class="btn-st">
+        <button id="start" class="btn btn-timer btn-start">Start</button>
+        </div>
+
+        <div class="btn-pa-re">
+        <button class="btn-pause">Pause<span class="material-symbols-outlined">pause</span></button>
+        <button class="btn-reset">Reset<span class="material-symbols-outlined">refresh</span></button>
+        </div>
+
     </div>
+
+
+
+    
   </div>
           
 </body>
