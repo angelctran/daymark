@@ -784,13 +784,23 @@ h3 {
   font-weight: 700;
 }
 .reflection-box {
+  display: block;
+  width: 100%;
   min-height: 90px;
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: #fdfdfa;
-  color: #96a098;
+  color: var(--ink);
   font-size: 11px;
+  resize: vertical;
+}
+.reflection-box::placeholder {
+  color: #96a098;
+}
+.reflection-box:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
 }
 .checkin-actions {
   display: flex;
@@ -901,6 +911,35 @@ h3 {
 }
 .reminder-popup h2 {
   font-size: 15px;
+}
+
+/* Mood choices are real radio buttons now */
+.mood-option {
+  cursor: pointer;
+}
+.mood-option input {
+  margin: 0;
+  accent-color: var(--green);
+}
+.mood-option:has(input:checked) {
+  border-color: var(--green);
+  outline: 1px solid var(--green);
+}
+
+/* "Saved" message, only shown after clicking Save (links to #checkin-saved) */
+.saved-note {
+  display: none;
+  max-width: 680px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+.saved-note:target {
+  display: block;
 }
 
 .sr-only {

@@ -372,31 +372,36 @@
               <h2 id="checkin-title">How are you, really?</h2>
             </div>
             <div class="panel panel-pad checkin-panel">
+
               <fieldset class="mood-fieldset">
                 <legend>Pick the feeling that's closest</legend>
                 <div class="mood-options">
-                  <div class="mood-option">
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="good" />
                     <span class="mood-face" aria-hidden="true">☻</span>
                     Pretty good
-                  </div>
-                  <div class="mood-option">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="steady" />
                     <span class="mood-face" aria-hidden="true">☼</span>
                     Steady
-                  </div>
-                  <div class="mood-option">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="tired" />
                     <span class="mood-face" aria-hidden="true">◡</span>
                     A little tired
-                  </div>
-                  <div class="mood-option">
+                  </label>
+                  <label class="mood-option">
+                    <input type="radio" name="mood" value="a-lot" />
                     <span class="mood-face" aria-hidden="true">☹</span>
                     It's a lot
-                  </div>
+                  </label>
                 </div>
               </fieldset>
-              <span class="reflection-field">What would make today feel more manageable?</span>
-              <div class="reflection-box">A thought, a plan, or just a few words...</div>
+              <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
+              <textarea class="reflection-box" id="reflection-note" rows="4" placeholder="A thought, a plan, or just a few words..."></textarea>
               <div class="checkin-actions">
-                <a class="primary-link" href="#reflection">
+                <a class="primary-link" href="#checkin-saved">
                   Save check-in
                   <span aria-hidden="true">✓</span>
                 </a>
@@ -410,6 +415,11 @@
               <p class="eyebrow">A SMALL PAUSE</p>
               <h2 id="reflection-title">Look how far you came</h2>
             </div>
+            <!-- Only shows after clicking "Save check-in" (links to #checkin-saved) -->
+            <p class="saved-note" id="checkin-saved">
+              <span aria-hidden="true">✓</span>
+              Check-in saved. Nice job taking a moment for yourself.
+            </p>
             <div class="reflection-card panel">
               <div class="panel-heading">
                 <h3>Today's reflections</h3>
