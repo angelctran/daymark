@@ -859,6 +859,50 @@ h3 {
   font-size: 10px;
   text-align: center;
 }
+
+/* ---------- Reminder pop-up ---------- */
+/* Hidden until the bell links to #reminders. */
+.icon-button {
+  position: relative;
+}
+.reminder-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--coral);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+.reminder-popup {
+  display: none;
+  position: fixed;
+  top: 70px;
+  right: 24px;
+  z-index: 10;
+  width: min(330px, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.reminder-popup:target {
+  display: grid;
+  gap: 8px;
+}
+.reminder-popup .panel-heading {
+  margin-bottom: 4px;
+}
+.reminder-popup h2 {
+  font-size: 15px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
