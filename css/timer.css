@@ -1,149 +1,144 @@
-* {
-    box-sizing:border-box;
-    margin: 0;
-    padding: 0; 
+/* =========================================================
+   timer.css  (Pomodoro timer page)
+   Load AFTER css/app.css so it can reuse the colors and the
+   sidebar layout. Mobile-first: base rules are the phone
+   layout, and the media query at the bottom scales it up.
+   ========================================================= */
+
+
+/* ---------- 1. Page layout ---------- */
+.timer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: center;
+  padding-top: 24px;
+}
+
+.timer-box {
+  width: min(700px, 100%);
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--green);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  text-align: center;
 }
 
 
-body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+/* ---------- 2. Mode buttons (Focus / Break / Long Break) ---------- */
+.timer-modes {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  font-family: "Sniglet", cursive;
 }
 
-.container{
-    text-align: center;
-    background-color: #587b69;
+.timer-mode-button {
+  flex: 1;
+  padding: 12px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green-dark);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
-.timer.box {
-    width: 700px;
-    height: 500px;
-    background-color: #587b69;
-    border-radius: 10px;
-    padding:20px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
-}
-
-.top-container{
-    display: flex;
-    justify-content: space-between;
-    border: 20px;
-    padding:10px;
-    font-family: "Sniglet", cursive;
-    border-radius: 30px;
-}
-
-.btn-work {
-    background-color: #3e6152;
-    font-size: 1.8rem;
-    color:#fbfbf7;
-    border: none;
-    padding: 10px 50px;
-    border-radius: 10px;
-
+/* The mode that is currently selected */
+.timer-mode-button.is-active {
+  background: var(--green-pale);
+  color: var(--green-dark);
 }
 
 
-.btn-short-break {
-    background-color: #3e6152;
-    font-size: 1.8rem;
-    color:#fbfbf7;
-    border: none;
-    padding:20px 50px;
-    border-radius: 10px;
-    
+/* ---------- 3. Countdown ---------- */
+.timer-display {
+  margin: 1.5rem 0;
+  color: var(--yellow-pale);
+  font-family: "Press Start 2P", cursive;
+  font-size: 2.5rem;
+  font-weight: bold;
 }
 
 
-.btn-long-break {
-    background-color: #3e6152;
-    font-size: 1.8rem;
-    color:#fbfbf7;
-    border: none;
-    padding:20px 20px;
-    border-radius: 10px;
-    
+/* ---------- 4. Control buttons (Start / Pause / Reset) ---------- */
+.timer-controls {
+  display: grid;
+  gap: 12px;
+  font-family: "Sniglet", cursive;
 }
 
-
-
-
-
-.count-down{
-    font-size: 8rem;
-    font-weight: bold;
-    color:#fbf4df;
-    margin: 1rem;
-    font-family:"Press Start 2P", cursive;
+.timer-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green-dark);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
 }
 
-
-
-
-
-.time-buttons-container{
-    font-family: "Sniglet", cursive;
+.timer-button-start {
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 1.5rem;
 }
 
-.btn-st {
-    display:block;
-    margin-bottom: 2px;
+.timer-secondary-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
-.btn-start {
-    background-color:#eaf1ea;
-    font-size:2rem;
-    color:#3e6152;
-    border: none;
-    padding: 10px 50px;
-    border-radius: 10px;
-
+.timer-button:hover,
+.timer-mode-button:hover {
+  filter: brightness(1.1);
 }
 
-.btn-pa-re {
-    display:flex;
-    justify-content: center;
-    gap: 20em;
-}
-
-.btn-pause {
-    background-color: #3e6152;
-    font-size: 2rem;
-    
-    color:#fbfbf7;
-    border: none;
-    padding: 10px 30px;
-    border-radius: 10px;
-    
-}
-
-.btn-reset {
-    background-color: #3e6152;
-    font-size: 2rem;
-    
-    color:#fbfbf7;
-    border: none;
-    padding: 10px 30px;
-    border-radius: 10px;
-
-}
-
-
-
-
-
-button{
-    font-family: inherit;
+.timer-button:focus-visible,
+.timer-mode-button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
 }
 
 .material-symbols-outlined {
-    font-size:3rem;
+  font-size: 1.75rem;
 }
 
-.active {
-    background-color: #eaf1ea;
-    color: #3e6152;
-    border-radius: 10px;
+
+/* ---------- 5. Desktop size ---------- */
+/* Bigger box, bigger countdown, and the buttons spread out. */
+@media (min-width: 700px) {
+  .timer-main {
+    padding-top: 60px;
+  }
+  .timer-box {
+    padding: 28px;
+  }
+  .timer-mode-button {
+    padding: 18px 12px;
+    font-size: 1.6rem;
+  }
+  .timer-display {
+    margin: 2rem 0;
+    font-size: 6rem;
+  }
+  .timer-button {
+    font-size: 1.75rem;
+  }
+  .timer-button-start {
+    font-size: 2rem;
+  }
+  .timer-secondary-controls {
+    gap: 40px;
+  }
+  .material-symbols-outlined {
+    font-size: 2.5rem;
+  }
 }
