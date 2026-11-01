@@ -967,6 +967,34 @@ h3 {
   display: block;
 }
 
+/* ---------- Weekly summary ---------- */
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 680px;
+  margin-bottom: 12px;
+}
+.stat-number {
+  display: block;
+  color: var(--green-dark);
+  font:
+    800 21px "Manrope",
+    sans-serif;
+}
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+.summary-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.summary-list li + li {
+  margin-top: 6px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1143,6 +1171,9 @@ h3 {
   }
   .mood-option {
     min-height: 83px;
+  }
+  .summary-stats {
+    grid-template-columns: 1fr;
   }
 }
 
