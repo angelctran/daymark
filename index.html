@@ -7,6 +7,7 @@
     <title>Daymark | A kinder to-do list</title>
     <link rel="stylesheet" href="css/app.css" />
     <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/tasks.css" />
   </head>
   <body>
     <!-- THREE SCREENS ON ONE PAGE
@@ -131,7 +132,7 @@
                   <span aria-hidden="true">☀</span>
                 </h1>
               </div>
-              <a class="primary-link" href="#tasks">
+              <a class="primary-link" href="#add-task">
                 <span aria-hidden="true">＋</span>
                 Add a task
               </a>
@@ -286,6 +287,41 @@
                 <p>INFO 340 is due tomorrow. You have time to take it one step at a time.</p>
               </div>
             </div>
+            <p class="saved-note" id="task-saved">
+              <span aria-hidden="true">✓</span>
+              Task added. One more thing on your list, and you've got this.
+            </p>
+            <form class="panel panel-pad add-task" id="add-task" action="#task-saved" aria-labelledby="add-task-title">
+              <h3 id="add-task-title">Add a task</h3>
+              <p class="add-task-lede">Just the basics. You can always add more later.</p>
+              <div class="add-task-grid">
+                <div class="field wide">
+                  <label for="task-title">What do you need to do?</label>
+                  <input id="task-title" name="title" type="text" placeholder="e.g. Finish reading response" required>
+                </div>
+                <div class="field">
+                  <label for="task-course">Course or category</label>
+                  <input id="task-course" name="course" type="text" placeholder="INFO 340">
+                </div>
+                <div class="field">
+                  <label for="task-note">Details (optional)</label>
+                  <input id="task-note" name="note" type="text" placeholder="Chapter 5 · 30 min">
+                </div>
+                <div class="field">
+                  <label for="task-date">Due date</label>
+                  <input id="task-date" name="dueDate" type="date">
+                </div>
+                <div class="field">
+                  <label for="task-time">Due time (optional)</label>
+                  <input id="task-time" name="dueTime" type="time">
+                </div>
+              </div>
+              <p class="add-task-hint">Each task is stamped with the date and time you add it.</p>
+              <button class="primary-link add-task-submit" type="submit">
+                <span aria-hidden="true">＋</span>
+                Add task
+              </button>
+            </form>
             <div class="filter-row" aria-label="Task filters">
               <span class="filter selected">All tasks · 8</span>
               <span class="filter">To do · 5</span>
@@ -304,8 +340,23 @@
                 <div class="table-title">
                   <span class="task-check" aria-hidden="true"></span>
                   <span class="table-title-copy">
+                    <strong>Draft reading response</strong>
+                    <small>Chapter 5 · 30 min</small>
+                    <small class="task-stamp"><time datetime="2026-10-21T11:31">Added Oct 21, 11:31 AM</time></small>
+                  </span>
+                </div>
+                <span class="table-cell" data-label="Course">INFO 340</span>
+                <span class="table-cell" data-label="Due">Oct 24</span>
+                <span class="status">To do</span>
+                <span class="edit-label">Edit</span>
+              </div>
+              <div class="table-task">
+                <div class="table-title">
+                  <span class="task-check" aria-hidden="true"></span>
+                  <span class="table-title-copy">
                     <strong>Finish wireframe sketches</strong>
                     <small>Studio project · 45 min</small>
+                    <small class="task-stamp"><time datetime="2026-10-19T16:30">Added Oct 19, 4:30 PM</time></small>
                   </span>
                 </div>
                 <span class="table-cell" data-label="Course">INFO 340</span>
@@ -319,6 +370,7 @@
                   <span class="table-title-copy">
                     <strong>Review biology notes</strong>
                     <small>Unit 3 · 20 min</small>
+                    <small class="task-stamp"><time datetime="2026-10-20T20:15">Added Oct 20, 8:15 PM</time></small>
                   </span>
                 </div>
                 <span class="table-cell" data-label="Course">BIO 180</span>
@@ -332,6 +384,7 @@
                   <span class="table-title-copy">
                     <strong>Research summary</strong>
                     <small>Find two sources · 1 hr</small>
+                    <small class="task-stamp"><time datetime="2026-10-18T14:05">Added Oct 18, 2:05 PM</time></small>
                   </span>
                 </div>
                 <span class="table-cell" data-label="Course">INFO 340</span>
@@ -345,6 +398,7 @@
                   <span class="table-title-copy">
                     <strong>Lab worksheet</strong>
                     <small>Questions 1–8 · 30 min</small>
+                    <small class="task-stamp"><time datetime="2026-10-19T11:40">Added Oct 19, 11:40 AM</time></small>
                   </span>
                 </div>
                 <span class="table-cell" data-label="Course">CHEM 142</span>
@@ -358,6 +412,7 @@
                   <span class="table-title-copy">
                     <strong>Read chapter 4</strong>
                     <small>Weekly reading · 25 min</small>
+                    <small class="task-stamp"><time datetime="2026-10-20T19:50">Added Oct 20, 7:50 PM</time> · <time datetime="2026-10-21T09:12">Completed Oct 21, 9:12 AM</time></small>
                   </span>
                 </div>
                 <span class="table-cell" data-label="Course">INFO 340</span>
@@ -366,7 +421,7 @@
                 <a class="edit-label" href="#reflection">Reflect</a>
               </div>
             </section>
-            <p class="task-note">Edit, pin, and completion controls are shown as a visual preview.</p>
+            <p class="task-note">Each task shows when it was added and when it was completed.</p>
           </section>
 
           <!-- Daily check-in -->
