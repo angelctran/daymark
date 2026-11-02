@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf7f5">
-  <title>Pomodoro timer | Daymark</title>
-  <link rel="stylesheet" href="css/app.css">
+  <title>Pomodoro Timer</title>
   <link rel="stylesheet" href="css/timer.css">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
@@ -69,32 +68,35 @@
       </div>
     </aside>
 
-    <main class="main timer-main">
-      <h1 class="sr-only">Pomodoro timer</h1>
-      <section class="timer-box" aria-label="Timer">
-        <div class="timer-modes">
-          <button id="work" class="timer-mode-button is-active" type="button">Focus</button>
-          <button id="short-break" class="timer-mode-button" type="button">Break</button>
-          <button id="long-break" class="timer-mode-button" type="button">Long Break</button>
+
+  <div class="container">
+    <div class="timer-box">
+      <div class="top-container">
+      <button id="work" class="btn-work active">Focus</button>
+      <button id="short-break" class="btn-short-break">Break</button>
+      <button id="long-break" class="btn-long-break">Long Break</button>
+    </div>
+
+
+      <div class="count-down">
+      <span id="time">25:00</span>
+      </div>
+
+      <div class="time-buttons-container">
+        <div class="btn-st">
+        <button id="start" class="btn btn-timer btn-start">Start</button>
         </div>
 
-        <p class="timer-display" id="time">25:00</p>
-
-        <div class="timer-controls">
-          <button id="start" class="timer-button timer-button-start" type="button">Start</button>
-          <div class="timer-secondary-controls">
-            <button class="timer-button" type="button">
-              Pause
-              <span class="material-symbols-outlined" aria-hidden="true">pause</span>
-            </button>
-            <button class="timer-button" type="button">
-              Reset
-              <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
-            </button>
-          </div>
+        <div class="btn-pa-re">
+        <button class="btn-pause">Pause<span class="material-symbols-outlined">pause</span></button>
+        <button class="btn-reset">Reset<span class="material-symbols-outlined">refresh</span></button>
         </div>
-      </section>
-    </main>
+
+    </div>
+
+
+
+    
   </div>
 </body>
 </html>

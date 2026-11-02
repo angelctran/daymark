@@ -1,36 +1,38 @@
-/* =========================================================
-   timer.css  (Pomodoro timer page)
-   Load AFTER css/app.css so it can reuse the colors and the
-   sidebar layout. Mobile-first: base rules are the phone
-   layout, and the media query at the bottom scales it up.
-   ========================================================= */
-
-
-/* ---------- 1. Page layout ---------- */
-.timer-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  justify-items: center;
-  padding-top: 24px;
-}
-
-.timer-box {
-  width: min(700px, 100%);
-  padding: 16px;
-  border-radius: 10px;
-  background: var(--green);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
-  text-align: center;
+* {
+    box-sizing:border-box;
+    margin: 0;
+    padding: 0; 
 }
 
 
-/* ---------- 2. Mode buttons (Focus / Break / Long Break) ---------- */
-.timer-modes {
-  display: flex;
-  gap: 8px;
-  padding: 6px;
-  font-family: "Sniglet", cursive;
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    text-align: center;
+    background-color: #587b69;
+}
+
+.timer.box {
+    width: 700px;
+    height: 500px;
+    background-color: #587b69;
+    border-radius: 10px;
+    padding:20px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+}
+
+.top-container{
+    display: flex;
+    justify-content: space-between;
+    border: 20px;
+    padding:10px;
+    font-family: "Sniglet", cursive;
+    border-radius: 30px;
 }
 
 .timer-mode-button {
@@ -101,10 +103,23 @@
   filter: brightness(1.1);
 }
 
-.timer-button:focus-visible,
-.timer-mode-button:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
+.btn-reset {
+    background-color: #3e6152;
+    font-size: 2rem;
+    
+    color:#fbfbf7;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 10px;
+
+}
+
+
+
+
+
+button{
+    font-family: inherit;
 }
 
 .material-symbols-outlined {
@@ -141,4 +156,19 @@
   .material-symbols-outlined {
     font-size: 2.5rem;
   }
+}
+
+@media(min-width: 596px) {
+    .timer-box {
+        width: 700px;
+        height: 500px;
+}
+
+@media(min-width:768px) {
+  
+}
+
+@media(min-width:992px){
+
+}
 }
