@@ -908,6 +908,9 @@ h3 {
 .saved-note:target {
   display: block;
 }
+.checkin-actions + .saved-note {
+  margin: 14px 0 0;
+}
 
 /* ---------- Weekly summary ---------- */
 .summary-stats {

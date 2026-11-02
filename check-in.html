@@ -1,45 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf7f5">
+  <meta name="theme-color" content="#f8f8f3">
   <title>Daily check-in | Daymark</title>
   <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/cute.css">
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app">
     <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>daymark</span></a>
-      <p class="nav-label">WORKSPACE</p>
-      <nav class="primary-nav" aria-label="Workspace"><a class="nav-item" href="index.html"><span class="nav-icon icon-overview" aria-hidden="true"></span><span>Overview</span></a><a class="nav-item" href="tasks.html"><span class="nav-icon icon-tasks" aria-hidden="true"></span><span>All tasks</span><span class="nav-count">12</span></a><a class="nav-item" href="tasks.html#week-overview"><span class="nav-icon icon-calendar" aria-hidden="true"></span><span>Calendar</span></a><a class="nav-item" href="tasks.html#pinned"><span class="nav-icon icon-pin" aria-hidden="true"></span><span>Pinned</span><span class="nav-count">3</span></a></nav>
-      <div class="sidebar-bottom"><div class="week-streak"><span class="streak-mark">&#10003;</span><span><strong>4 of 6 days</strong><small>You're finding your rhythm</small></span></div><a class="profile-button" href="index.html"><span class="avatar avatar-sidebar">AT</span><span class="profile-copy"><strong>Angel Tran</strong><small>Student account</small></span><span class="profile-more">&hellip;</span></a></div>
-    </aside>
-    <main class="main-content reflection-page">
-      <header class="topbar"><p class="today-date"><span class="date-spark" aria-hidden="true"></span>A small pause</p><div class="topbar-actions"><a class="quiet-link" href="index.html">Back to overview <span aria-hidden="true">&#8599;</span></a><span class="avatar avatar-top" aria-label="Angel Tran">AT</span></div></header>
-      <div class="reflection-wrap">
-        <a class="back-link" href="index.html">&#8592; Dashboard</a>
-        <section class="reflection-card check-in-card" aria-labelledby="checkin-title">
-          <div class="reflection-decoration" aria-hidden="true"><span class="reflection-flower">&#10047;</span><span class="reflection-sparkle">&#10022;</span></div>
-          <p class="eyebrow">WEDNESDAY, OCTOBER 21</p>
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    daymark
+  </a>
+  <p class="nav-label">YOUR SPACE</p>
+  <nav class="nav-list" aria-label="Your space">
+    <a class="nav-link" href="overview.html">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      Overview
+    </a>
+    <a class="nav-link" href="tasks.html">
+      <span class="nav-icon" aria-hidden="true">☷</span>
+      All tasks
+      <span class="nav-number">8</span>
+    </a>
+    <a class="nav-link" href="overview.html#week">
+      <span class="nav-icon" aria-hidden="true">▦</span>
+      This week
+    </a>
+    <a class="nav-link" href="tasks.html#pinned">
+      <span class="nav-icon" aria-hidden="true">☆</span>
+      Pinned
+      <span class="nav-number">2</span>
+    </a>
+    <a class="nav-link active" href="check-in.html">
+      <span class="nav-icon" aria-hidden="true">♡</span>
+      Daily check-in
+    </a>
+    <a class="nav-link" href="weekly-summary.html">
+      <span class="nav-icon" aria-hidden="true">✎</span>
+      Weekly summary
+    </a>
+    <a class="nav-link" href="pomodoro.html">
+      <span class="nav-icon" aria-hidden="true">⏱</span>
+      Pomodoro timer
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="streak">
+      <span class="streak-icon" aria-hidden="true">✿</span>
+      <span>
+        <strong>4 day streak</strong>
+      </span>
+    </div>
+    <div class="profile">
+      <span class="avatar" aria-hidden="true">AT</span>
+      <span class="profile-copy">
+        <strong>Angel Tran</strong>
+        <small>Student account</small>
+      </span>
+    </div>
+  </div>
+</aside>
+    <main class="main">
+
+      <!-- Daily check-in -->
+      <section class="today" id="check-in" aria-labelledby="checkin-title">
+        <div class="page-intro">
+          <p class="eyebrow">DAILY CHECK-IN · WEDNESDAY, OCTOBER 21</p>
           <h1 id="checkin-title">How are you, really?</h1>
-          <p class="reflection-lede">No need to have it all figured out. Just notice where you are.</p>
+        </div>
+        <div class="panel panel-pad checkin-panel">
+
+          <!-- Summary of the week, in calendar format, above the textbox -->
+          <div class="checkin-summary">
+            <div class="panel-heading">
+              <h2>Your week so far</h2>
+              <span class="task-due soon">3 tasks done today</span>
+            </div>
+            <div class="week-days" aria-label="Tasks completed each day this week">
+              <div class="day">
+                <span class="day-name">Mon</span>
+                <span class="day-date">19</span>
+                <span class="day-count">4 done</span>
+              </div>
+              <div class="day">
+                <span class="day-name">Tue</span>
+                <span class="day-date">20</span>
+                <span class="day-count">2 done</span>
+              </div>
+              <div class="day today-day">
+                <span class="day-name">Wed</span>
+                <span class="day-date">21</span>
+                <span class="day-count">3 done</span>
+                <span class="sr-only">Today</span>
+              </div>
+              <div class="day">
+                <span class="day-name">Thu</span>
+                <span class="day-date">22</span>
+              </div>
+              <div class="day">
+                <span class="day-name">Fri</span>
+                <span class="day-date">23</span>
+              </div>
+              <div class="day">
+                <span class="day-name">Sat</span>
+                <span class="day-date">24</span>
+              </div>
+              <div class="day">
+                <span class="day-name">Sun</span>
+                <span class="day-date">25</span>
+              </div>
+            </div>
+            <p class="done-title">Completed today</p>
+            <ul class="done-list">
+              <li>Read chapter 4 · INFO 340</li>
+              <li>Sent a note to my project group · INFO 340</li>
+              <li>Took a real lunch break</li>
+            </ul>
+          </div>
+
           <fieldset class="mood-fieldset">
             <legend>Pick the feeling that's closest</legend>
-            <div class="mood-grid">
-              <label class="mood-card mood-happy"><input type="radio" name="daily-mood"><span class="mood-face">&#9786;</span><span>Pretty good</span></label>
-              <label class="mood-card mood-calm"><input type="radio" name="daily-mood"><span class="mood-face">&#9786;</span><span>Steady</span></label>
-              <label class="mood-card mood-tired"><input type="radio" name="daily-mood"><span class="mood-face">&#9788;</span><span>A little tired</span></label>
-              <label class="mood-card mood-heavy"><input type="radio" name="daily-mood"><span class="mood-face">&#9785;</span><span>It's a lot</span></label>
+            <div class="mood-options">
+              <label class="mood-option">
+                <input type="radio" name="mood" value="good">
+                <span class="mood-face" aria-hidden="true">☻</span>
+                Pretty good
+              </label>
+              <label class="mood-option">
+                <input type="radio" name="mood" value="steady">
+                <span class="mood-face" aria-hidden="true">☼</span>
+                Steady
+              </label>
+              <label class="mood-option">
+                <input type="radio" name="mood" value="tired">
+                <span class="mood-face" aria-hidden="true">◡</span>
+                A little tired
+              </label>
+              <label class="mood-option">
+                <input type="radio" name="mood" value="a-lot">
+                <span class="mood-face" aria-hidden="true">☹</span>
+                It's a lot
+              </label>
             </div>
           </fieldset>
-          <label class="reflection-question" for="today-note">What would make today feel more manageable?</label>
-          <textarea id="today-note" rows="3" placeholder="A thought, a plan, or just a few words..."></textarea>
-          <div class="reflection-actions"><a class="quiet-link" href="index.html">Maybe later</a><a class="primary-button" href="index.html">Save my check-in <span aria-hidden="true">&#10003;</span></a></div>
-          <p class="privacy-note"><span aria-hidden="true">&#10047;</span> This little space is just for you.</p>
-        </section>
-      </div>
+          <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
+          <textarea class="reflection-box" id="reflection-note" rows="4"
+            placeholder="A thought, a plan, or just a few words..."></textarea>
+          <div class="checkin-actions">
+            <a class="primary-link" href="#checkin-saved">
+              Save check-in
+              <span aria-hidden="true">✓</span>
+            </a>
+          </div>
+          <!-- Only shows after clicking "Save check-in" (links to #checkin-saved) -->
+          <p class="saved-note" id="checkin-saved">
+            <span aria-hidden="true">✓</span>
+            Check-in saved. Nice job taking a moment for yourself.
+          </p>
+        </div>
+      </section>
+
     </main>
   </div>
 </body>
