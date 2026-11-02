@@ -45,11 +45,11 @@
             Pinned
             <span class="nav-number">2</span>
           </a>
-          <a class="nav-link" href="#check-in">
+          <a class="nav-link" href="check-in.html">
             <span class="nav-icon" aria-hidden="true">♡</span>
             Daily check-in
           </a>
-          <a class="nav-link" href="#weekly-summary">
+          <a class="nav-link" href="weekly-summary.html">
             <span class="nav-icon" aria-hidden="true">✎</span>
             Weekly summary
           </a>
@@ -162,7 +162,7 @@
               <p class="teaser-kicker">A moment for you</p>
               <h3 id="checkin-teaser-title">How are you feeling today?</h3>
               <p>Take a breath and check in with yourself.</p>
-              <a class="text-link" href="#check-in">Start your check-in →</a>
+              <a class="text-link" href="check-in.html">Start your check-in →</a>
             </section>
             <section class="panel panel-pad" aria-labelledby="up-next-title">
               <div class="panel-heading">
@@ -213,7 +213,7 @@
             <span class="reminder-icon" aria-hidden="true">♡</span>
             <div>
               <strong>Daily check-in</strong>
-              <p>You haven't checked in today. <a class="text-link" href="#check-in">Check in now →</a></p>
+              <p>You haven't checked in today. <a class="text-link" href="check-in.html">Check in now →</a></p>
             </div>
           </div>
         </section>
@@ -421,139 +421,6 @@
             </div>
           </section>
           <p class="task-note">Each task shows when it was added and when it was completed.</p>
-        </section>
-
-        <!-- Daily check-in -->
-        <section class="page-section" id="check-in" aria-labelledby="checkin-title">
-          <div class="page-intro">
-            <p class="eyebrow">DAILY CHECK-IN · WEDNESDAY, OCTOBER 21</p>
-            <h2 id="checkin-title">How are you, really?</h2>
-          </div>
-          <div class="panel panel-pad checkin-panel">
-
-            <!-- Summary of the week, in calendar format, above the textbox -->
-            <div class="checkin-summary">
-              <div class="panel-heading">
-                <h3>Your week so far</h3>
-                <span class="task-due soon">3 tasks done today</span>
-              </div>
-              <div class="week-days" aria-label="Tasks completed each day this week">
-                <div class="day">
-                  <span class="day-name">Mon</span>
-                  <span class="day-date">19</span>
-                  <span class="day-count">4 done</span>
-                </div>
-                <div class="day">
-                  <span class="day-name">Tue</span>
-                  <span class="day-date">20</span>
-                  <span class="day-count">2 done</span>
-                </div>
-                <div class="day today-day">
-                  <span class="day-name">Wed</span>
-                  <span class="day-date">21</span>
-                  <span class="day-count">3 done</span>
-                  <span class="sr-only">Today</span>
-                </div>
-                <div class="day">
-                  <span class="day-name">Thu</span>
-                  <span class="day-date">22</span>
-                </div>
-                <div class="day">
-                  <span class="day-name">Fri</span>
-                  <span class="day-date">23</span>
-                </div>
-                <div class="day">
-                  <span class="day-name">Sat</span>
-                  <span class="day-date">24</span>
-                </div>
-                <div class="day">
-                  <span class="day-name">Sun</span>
-                  <span class="day-date">25</span>
-                </div>
-              </div>
-              <p class="done-title">Completed today</p>
-              <ul class="done-list">
-                <li>Read chapter 4 · INFO 340</li>
-                <li>Sent a note to my project group · INFO 340</li>
-                <li>Took a real lunch break</li>
-              </ul>
-            </div>
-
-            <fieldset class="mood-fieldset">
-              <legend>Pick the feeling that's closest</legend>
-              <div class="mood-options">
-                <label class="mood-option">
-                  <input type="radio" name="mood" value="good" />
-                  <span class="mood-face" aria-hidden="true">☻</span>
-                  Pretty good
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="mood" value="steady" />
-                  <span class="mood-face" aria-hidden="true">☼</span>
-                  Steady
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="mood" value="tired" />
-                  <span class="mood-face" aria-hidden="true">◡</span>
-                  A little tired
-                </label>
-                <label class="mood-option">
-                  <input type="radio" name="mood" value="a-lot" />
-                  <span class="mood-face" aria-hidden="true">☹</span>
-                  It's a lot
-                </label>
-              </div>
-            </fieldset>
-            <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
-            <textarea class="reflection-box" id="reflection-note" rows="4"
-              placeholder="A thought, a plan, or just a few words..."></textarea>
-            <div class="checkin-actions">
-              <a class="primary-link" href="#checkin-saved">
-                Save check-in
-                <span aria-hidden="true">✓</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-
-
-        <!-- Weekly summary of reflections -->
-        <section class="page-section" id="weekly-summary" aria-labelledby="weekly-title">
-          <div class="page-intro">
-            <p class="eyebrow">POSTED SUNDAY · OCTOBER 12 – 18</p>
-            <h2 id="weekly-title">Your week in review</h2>
-            <p>A gentle look back at last week's check-ins and reflections. A new summary is posted every Sunday.</p>
-          </div>
-          <div class="summary-stats">
-            <div class="panel panel-pad">
-              <span class="stat-number">14</span>
-              <span class="stat-label">tasks completed</span>
-            </div>
-            <div class="panel panel-pad">
-              <span class="stat-number">5 / 7</span>
-              <span class="stat-label">days checked in</span>
-            </div>
-            <div class="panel panel-pad">
-              <span class="stat-number">Steady</span>
-              <span class="stat-label">most common mood</span>
-            </div>
-          </div>
-          <div class="reflection-card panel">
-            <div class="panel-heading">
-              <h3>What we noticed</h3>
-            </div>
-            <ul class="summary-list">
-              <li>You felt your best on days you finished something before noon.</li>
-              <li>"Taking a break" came up in 3 of your reflections.</li>
-              <li>Thursday was your busiest day, with 4 tasks done.</li>
-              <li>You felt "It's a lot" once, on the day before your lab was due.</li>
-            </ul>
-            <div class="reflection-prompt">
-              <span aria-hidden="true">✿</span>
-              This week, try starting big assignments a day earlier.
-            </div>
-          </div>
         </section>
 
         <!-- Footer -->
