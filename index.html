@@ -11,12 +11,6 @@
 </head>
 
 <body>
-  <!-- THREE SCREENS ON ONE PAGE
-         Keep them in this order: dashboard, signup, login.
-         css/auth.css (section 6) shows one screen at a time. -->
-
-  <!-- Screen 1: dashboard (shown after logging in: href="#dashboard-page") -->
-  <div class="view" id="dashboard-page">
     <div class="app">
 
       <!-- Sidebar -->
@@ -85,7 +79,7 @@
             <span aria-hidden="true">·</span>
           </div>
           <div class="topbar-right">
-            <a class="text-link" href="#login">Log out</a>
+            <a class="text-link" href="login.html">Log out</a>
             <a class="icon-button" href="#reminders" aria-label="Open reminders">♧<span class="reminder-badge">3</span></a>
             <span class="avatar" aria-label="Angel Tran">AT</span>
           </div>
@@ -431,98 +425,6 @@
         </footer>
       </main>
     </div>
-</body>
-
-<!-- Screen 2: signup (href="#signup") -->
-<div class="view" id="signup">
-  <div class="auth-body">
-    <main class="auth-card">
-      <!-- Left: welcome panel -->
-      <section class="auth-welcome">
-        <a class="brand" href="#login">
-          <span class="brand-mark"></span>
-          daymark
-        </a>
-        <h1>Make a plan that leaves room for you.</h1>
-        <p>
-          Your planner should help things feel lighter, not add more pressure. Your pace is the right
-          pace.
-        </p>
-      </section>
-
-      <!-- Right: signup form -->
-      <section class="auth-form">
-        <h2>Let's get you set up</h2>
-        <p class="lede">It takes about a minute. No pressure.</p>
-
-        <form>
-          <div class="field">
-            <label for="signup-name">What should we call you?</label>
-            <input id="signup-name" type="text" placeholder="Your first name" />
-          </div>
-          <div class="field">
-            <label for="signup-email">Email</label>
-            <input id="signup-email" type="email" placeholder="you@school.edu" />
-          </div>
-          <div class="field">
-            <label for="signup-password">Password</label>
-            <input id="signup-password" type="password" placeholder="At least 8 characters" />
-          </div>
-          <a class="button" href="#dashboard-page">Create my account</a>
-        </form>
-
-        <p class="form-link">
-          Already have an account?
-          <a href="#login">Log in</a>
-        </p>
-      </section>
-    </main>
-  </div>
-</div>
-
-
-<!-- Screen 3: login (what people see first) -->
-<div class="view" id="login">
-  <div class="auth-body">
-    <main class="auth-card">
-      <!-- Left: welcome panel -->
-      <section class="auth-welcome">
-        <a class="brand" href="#login">
-          <span class="brand-mark"></span>
-          daymark
-        </a>
-        <h1>A kinder way to get things done.</h1>
-        <p>
-          Gather your assignments, pick one small next step, and check in with yourself along the way.
-        </p>
-      </section>
-
-      <!-- Right: login form -->
-      <section class="auth-form">
-        <h2>Welcome back</h2>
-        <p class="lede">Good to see you. Pick up where you left off.</p>
-
-        <form>
-          <div class="field">
-            <label for="login-email">Email</label>
-            <input id="login-email" type="email" placeholder="you@school.edu" />
-          </div>
-          <div class="field">
-            <label for="login-password">Password</label>
-            <input id="login-password" type="password" placeholder="Your password" />
-          </div>
-          <a class="button" href="#dashboard-page">Log in</a>
-        </form>
-
-        <p class="form-link">
-          New here?
-          <a href="#signup">Create an account</a>
-        </p>
-      </section>
-    </main>
-  </div>
-</div>
-
 </body>
 
 </html>
