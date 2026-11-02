@@ -1,74 +1,90 @@
+
 * {
-    box-sizing:border-box;
-    margin: 0;
-    padding: 0; 
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.timer-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
 }
 
 
-body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+
+
+.site-header {
+  display: none;
 }
 
-.container{
-    text-align: center;
-    background-color: #587b69;
+.timer-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
 
-.timer.box {
-    width: 700px;
-    height: 500px;
-    background-color: #587b69;
-    border-radius: 10px;
-    padding:20px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+.timer-box {
+  width: 100%;
+  max-width: 700px;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #587b69;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  font-family: "Sniglet", cursive;
+  text-align: center;
 }
 
-.top-container{
-    display: flex;
-    justify-content: space-between;
-    border: 20px;
-    padding:10px;
-    font-family: "Sniglet", cursive;
-    border-radius: 30px;
+
+
+.timer-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .timer-mode-button {
-  flex: 1;
+  flex: 1 1 auto;
   padding: 12px 6px;
   border: 0;
   border-radius: 10px;
-  background: var(--green-dark);
-  color: var(--paper);
-  font-family: inherit;
+  background: #3e6152;
+  color: #fbf7f5;
   font-size: 1rem;
-  cursor: pointer;
 }
 
-/* The mode that is currently selected */
 .timer-mode-button.is-active {
-  background: var(--green-pale);
-  color: var(--green-dark);
+  background: #eaf1e9;
+  color: #3e6152;
 }
 
 
-/* ---------- 3. Countdown ---------- */
+
+
+
 .timer-display {
   margin: 1.5rem 0;
-  color: var(--yellow-pale);
+  color: #fbf4df;
   font-family: "Press Start 2P", cursive;
   font-size: 2.5rem;
   font-weight: bold;
 }
 
 
-/* ---------- 4. Control buttons (Start / Pause / Reset) ---------- */
+
+
 .timer-controls {
   display: grid;
   gap: 12px;
-  font-family: "Sniglet", cursive;
 }
 
 .timer-button {
@@ -79,95 +95,86 @@ body{
   padding: 10px 24px;
   border: 0;
   border-radius: 10px;
-  background: var(--green-dark);
-  color: var(--paper);
-  font-family: inherit;
+  background: #3e6152;
+  color: #fbf7f5;
   font-size: 1.25rem;
-  cursor: pointer;
 }
 
 .timer-button-start {
-  background: var(--green-pale);
-  color: var(--green-dark);
+  background: #eaf1e9;
+  color: #3e6152;
   font-size: 1.5rem;
 }
 
 .timer-secondary-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
 }
 
-.timer-button:hover,
-.timer-mode-button:hover {
-  filter: brightness(1.1);
-}
-
-.btn-reset {
-    background-color: #3e6152;
-    font-size: 2rem;
-    
-    color:#fbfbf7;
-    border: none;
-    padding: 10px 30px;
-    border-radius: 10px;
-
-}
 
 
-
-
-
-button{
-    font-family: inherit;
-}
 
 .material-symbols-outlined {
   font-size: 1.75rem;
 }
 
 
-/* ---------- 5. Desktop size ---------- */
-/* Bigger box, bigger countdown, and the buttons spread out. */
-@media (min-width: 700px) {
-  .timer-main {
-    padding-top: 60px;
+
+
+
+@media (min-width: 681px) {
+  body {
+    flex-direction: row;
   }
+
+  .sidebar {
+    flex: 0 0 232px;
+  }
+
+  .site-header {
+    display: block;
+    padding: 24px 28px 0;
+  }
+
+  .site-header .brand {
+    margin: 0;
+  }
+
+  .timer-main {
+    padding: 28px;
+  }
+
   .timer-box {
     padding: 28px;
   }
+
   .timer-mode-button {
     padding: 18px 12px;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
   }
+
   .timer-display {
     margin: 2rem 0;
-    font-size: 6rem;
+    font-size: clamp(3rem, 7vw, 6rem);
   }
+
   .timer-button {
     font-size: 1.75rem;
   }
+
   .timer-button-start {
     font-size: 2rem;
   }
+
   .timer-secondary-controls {
     gap: 40px;
   }
+
   .material-symbols-outlined {
     font-size: 2.5rem;
   }
-}
 
-@media(min-width: 596px) {
-    .timer-box {
-        width: 700px;
-        height: 500px;
 }
-
-@media(min-width:768px) {
   
-}
-
-@media(min-width:992px){
-
-}
