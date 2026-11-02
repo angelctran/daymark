@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tasks.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    daymark
+  </a>
+  <p class="nav-label">YOUR SPACE</p>
+  <nav class="nav-list" aria-label="Your space">
+    <a class="nav-link active" href="overview.html">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      Overview
+    </a>
+    <a class="nav-link" href="tasks.html">
+      <span class="nav-icon" aria-hidden="true">☷</span>
+      All tasks
+      <span class="nav-number">8</span>
+    </a>
+    <a class="nav-link" href="overview.html#week">
+      <span class="nav-icon" aria-hidden="true">▦</span>
+      This week
+    </a>
+    <a class="nav-link" href="tasks.html#pinned">
+      <span class="nav-icon" aria-hidden="true">☆</span>
+      Pinned
+      <span class="nav-number">2</span>
+    </a>
+    <a class="nav-link" href="check-in.html">
+      <span class="nav-icon" aria-hidden="true">♡</span>
+      Daily check-in
+    </a>
+    <a class="nav-link" href="weekly-summary.html">
+      <span class="nav-icon" aria-hidden="true">✎</span>
+      Weekly summary
+    </a>
+    <a class="nav-link" href="pomodoro.html">
+      <span class="nav-icon" aria-hidden="true">⏱</span>
+      Pomodoro timer
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="streak">
+      <span class="streak-icon" aria-hidden="true">✿</span>
+      <span>
+        <strong>4 day streak</strong>
+      </span>
+    </div>
+    <div class="profile">
+      <span class="avatar" aria-hidden="true">AT</span>
+      <span class="profile-copy">
+        <strong>Angel Tran</strong>
+        <small>Student account</small>
+      </span>
+    </div>
+  </div>
+</aside>
+    <div class="main">
+
+      <!-- Greeting -->
+      <section class="today" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="greeting-row">
+          <div>
+            <p class="eyebrow">YOUR WEDNESDAY OVERVIEW</p>
+            <h1 id="dashboard-title">
+              Good morning, Angel
+              <span aria-hidden="true">☀</span>
+            </h1>
+          </div>
+          <a class="primary-link" href="#">
+            <span aria-hidden="true">＋</span>
+            Add a task
+          </a>
+        </div>
+      </section>
+
+      <!-- Today's focus -->
+      <section class="panel panel-pad" aria-labelledby="today-tasks-title">
+        <div class="panel-heading">
+          <h2 id="today-tasks-title">Today's focus</h2>
+          <a class="text-link" href="#">See all tasks →</a>
+        </div>
+        <div class="progress-card">
+          <div class="progress-top">
+            <div>
+              <p class="progress-title">You're making room to breathe</p>
+              <p class="progress-copy">A steady pace is still progress.</p>
+            </div>
+            <span class="progress-count">
+              3
+              <span class="progress-denominator">/ 5</span>
+            </span>
+          </div>
+          <div class="progress-track" role="img" aria-label="Three of five tasks complete">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="task-list">
+          <div class="task-row">
+            <span class="task-check done" aria-label="Completed">✓</span>
+            <div>
+              <p class="task-name">Read chapter 4</p>
+              <p class="task-meta">INFO 340 · 25 min</p>
+            </div>
+            <span class="task-due soon">Done</span>
+          </div>
+          <div class="task-row">
+            <span class="task-check" aria-hidden="true"></span>
+            <div>
+              <p class="task-name">Finish wireframe sketches</p>
+              <p class="task-meta">INFO 340 · Studio project</p>
+            </div>
+            <span class="task-due">Due today</span>
+          </div>
+          <div class="task-row">
+            <span class="task-check" aria-hidden="true"></span>
+            <div>
+              <p class="task-name">Review biology notes</p>
+              <p class="task-meta">BIO 180 · 20 min</p>
+            </div>
+            <span class="pin" aria-label="Pinned">★</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- This week -->
+      <section class="page-section" id="week" aria-labelledby="week-title">
+        <div class="panel panel-pad">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow compact-eyebrow">OCTOBER 19 – 25</p>
+              <h2 id="week-title">A little look ahead</h2>
+            </div>
+            <span class="text-link">This week</span>
+          </div>
+          <div class="week-days" aria-label="Weekly assignment overview">
+            <div class="day">
+              <span class="day-name">Mon</span>
+              <span class="day-date">19</span>
+              <span class="day-dot green"></span>
+            </div>
+            <div class="day">
+              <span class="day-name">Tue</span>
+              <span class="day-date">20</span>
+              <span class="day-dot"></span>
+            </div>
+            <div class="day today-day">
+              <span class="day-name">Wed</span>
+              <span class="day-date">21</span>
+              <span class="day-dot yellow"></span>
+              <span class="sr-only">Today</span>
+            </div>
+            <div class="day">
+              <span class="day-name">Thu</span>
+              <span class="day-date">22</span>
+              <span class="day-dot"></span>
+            </div>
+            <div class="day">
+              <span class="day-name">Fri</span>
+              <span class="day-date">23</span>
+              <span class="day-dot green"></span>
+            </div>
+            <div class="day">
+              <span class="day-name">Sat</span>
+              <span class="day-date">24</span>
+            </div>
+            <div class="day">
+              <span class="day-name">Sun</span>
+              <span class="day-date">25</span>
+              <span class="day-dot yellow"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>
