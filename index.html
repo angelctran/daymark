@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f8f8f3" />
   <title>Daymark | A kinder to-do list</title>
+  <link rel="icon" href="img/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/logo.png" />
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/auth.css" />
   <link rel="stylesheet" href="css/tasks.css" />
@@ -415,7 +417,7 @@
             <span class="table-cell" data-label="Course">INFO 340</span>
             <span class="table-cell" data-label="Due">Oct 21</span>
             <span class="status done-status">Done</span>
-            <a class="edit-label" href="#reflection">Reflect</a>
+            <a class="edit-label" href="#check-in">Reflect</a>
           </div>
         </section>
         <p class="task-note">Each task shows when it was added and when it was completed.</p>
@@ -427,6 +429,10 @@
           <p class="eyebrow">DAILY CHECK-IN · WEDNESDAY, OCTOBER 21</p>
           <h2 id="checkin-title">How are you, really?</h2>
         </div>
+        <p class="saved-note" id="checkin-saved">
+          <span aria-hidden="true">✓</span>
+          Check-in saved. Nice job taking a moment for yourself.
+        </p>
         <div class="panel panel-pad checkin-panel">
 
           <!-- Summary of the week, in calendar format, above the textbox -->
@@ -477,40 +483,42 @@
             </ul>
           </div>
 
-          <fieldset class="mood-fieldset">
-            <legend>Pick the feeling that's closest</legend>
-            <div class="mood-options">
-              <label class="mood-option">
-                <input type="radio" name="mood" value="good" />
-                <span class="mood-face" aria-hidden="true">☻</span>
-                Pretty good
-              </label>
-              <label class="mood-option">
-                <input type="radio" name="mood" value="steady" />
-                <span class="mood-face" aria-hidden="true">☼</span>
-                Steady
-              </label>
-              <label class="mood-option">
-                <input type="radio" name="mood" value="tired" />
-                <span class="mood-face" aria-hidden="true">◡</span>
-                A little tired
-              </label>
-              <label class="mood-option">
-                <input type="radio" name="mood" value="a-lot" />
-                <span class="mood-face" aria-hidden="true">☹</span>
-                It's a lot
-              </label>
+          <form action="#checkin-saved">
+            <fieldset class="mood-fieldset">
+              <legend>Pick the feeling that's closest</legend>
+              <div class="mood-options">
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="good" />
+                  <span class="mood-face" aria-hidden="true">☻</span>
+                  Pretty good
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="steady" />
+                  <span class="mood-face" aria-hidden="true">☼</span>
+                  Steady
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="tired" />
+                  <span class="mood-face" aria-hidden="true">◡</span>
+                  A little tired
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="a-lot" />
+                  <span class="mood-face" aria-hidden="true">☹</span>
+                  It's a lot
+                </label>
+              </div>
+            </fieldset>
+            <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
+            <textarea class="reflection-box" id="reflection-note" name="reflection" rows="4"
+              placeholder="A thought, a plan, or just a few words..."></textarea>
+            <div class="checkin-actions">
+              <button class="primary-link checkin-submit" type="submit">
+                Save check-in
+                <span aria-hidden="true">✓</span>
+              </button>
             </div>
-          </fieldset>
-          <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
-          <textarea class="reflection-box" id="reflection-note" rows="4"
-            placeholder="A thought, a plan, or just a few words..."></textarea>
-          <div class="checkin-actions">
-            <a class="primary-link" href="#checkin-saved">
-              Save check-in
-              <span aria-hidden="true">✓</span>
-            </a>
-          </div>
+          </form>
         </div>
       </section>
 
