@@ -1,5 +1,5 @@
 
- {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -18,10 +18,7 @@ body {
   min-width: 0;
 }
  
-/* The sidebar already shows the app name on small screens */
-.site-header {
-  display: none;
-}
+
  
 .timer-main {
   display: flex;
@@ -36,14 +33,14 @@ body {
   max-width: 700px;
   padding: 20px;
   border-radius: 10px;
-  background-color: var(--green);
+  background-color: #587b69;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
   font-family: "Sniglet", cursive;
   text-align: center;
 }
  
  
-/* ---------- 2. Mode buttons (Focus / Break / Long Break) ---------- */
+
 .timer-modes {
   display: flex;
   flex-wrap: wrap;
@@ -55,33 +52,31 @@ body {
   padding: 12px 6px;
   border: 0;
   border-radius: 10px;
-  background: var(--green-dark);
-  color: var(--paper);
+  background-color: #3a5f4d;
+  color: #fbfbf7;
   font-size: 1rem;
-  cursor: pointer;
+ 
 }
  
-/* The mode that is currently selected */
+
 .timer-mode-button.is-active {
-  background: var(--green-pale);
-  color: var(--green-dark);
+  background-color: #eaf1e9;
+  color: #3a5f4d;
 }
  
- 
-/* ---------- 3. Countdown ---------- */
+
 .timer-display {
   margin: 1.5rem 0;
-  color: var(--yellow-pale);
+  color: #fbf4df;
   font-family: "Press Start 2P", cursive;
   font-size: 2.5rem;
   font-weight: bold;
 }
  
  
-/* ---------- 4. Control buttons (Start / Pause / Reset) ---------- */
+
 .timer-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
  
@@ -93,15 +88,14 @@ body {
   padding: 10px 24px;
   border: 0;
   border-radius: 10px;
-  background: var(--green-dark);
-  color: var(--paper);
+  background: #3a5f4d;
+  color: #fbfbf7;
   font-size: 1.25rem;
-  cursor: pointer;
 }
  
 .timer-button-start {
-  background: var(--green-pale);
-  color: var(--green-dark);
+  background-color: #eaf1e9;
+  color: #3a5f4d;
   font-size: 1.5rem;
 }
  
@@ -112,10 +106,6 @@ body {
   gap: 12px;
 }
  
-.timer-button:hover,
-.timer-mode-button:hover {
-  filter: brightness(1.1);
-}
  
 .material-symbols-outlined {
   font-size: 1.75rem;
@@ -135,14 +125,6 @@ body {
     flex: 0 0 232px;
   }
  
-  .site-header {
-    display: block;
-    padding: 24px 28px 0;
-  }
- 
-  .site-header .brand {
-    margin: 0;
-  }
  
   .timer-main {
     padding: 28px;
