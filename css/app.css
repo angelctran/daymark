@@ -51,18 +51,16 @@ a {
   width: min(1440px, 100%);
   min-height: 100vh;
   margin: auto;
-  display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
 }
 .sidebar {
   position: sticky;
+  z-index: 5;
   top: 0;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  min-height: 660px;
-  padding: 30px 18px 20px;
-  border-right: 1px solid var(--line);
+  width: 100%;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
   background: #f7f8f2;
 }
 .brand {
@@ -70,16 +68,16 @@ a {
   align-items: center;
   gap: 10px;
   width: fit-content;
-  margin: 0 0 42px 8px;
+  margin: 0 0 9px 2px;
   font:
-    800 22px "Manrope",
+    800 19px "Manrope",
     sans-serif;
   letter-spacing: -0.5px;
 }
 .brand-mark {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 24px;
+  height: 24px;
   place-items: center;
   border-radius: 9px;
   background: var(--green);
@@ -98,21 +96,28 @@ a {
   letter-spacing: 1.1px;
 }
 .nav-label {
+  display: none;
   padding-left: 10px;
 }
 .nav-list {
-  display: grid;
-  gap: 5px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-list::-webkit-scrollbar {
+  display: none;
 }
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 42px;
-  padding: 0 11px;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 9px;
   border-radius: 7px;
   color: #68756e;
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 600;
   transition:
     background 0.2s,
@@ -126,16 +131,18 @@ a {
   outline: none;
 }
 .nav-icon {
-  width: 19px;
+  width: auto;
   text-align: center;
-  font-size: 16px;
+  font-size: 13px;
 }
 .nav-number {
+  display: none;
   margin-left: auto;
   color: #8c968f;
   font-size: 11px;
 }
 .sidebar-bottom {
+  display: none;
   margin-top: auto;
 }
 .streak {
@@ -195,18 +202,18 @@ a {
 }
 .main {
   min-width: 0;
-  padding: 0 42px 64px;
+  padding: 0 16px 40px;
 }
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 53px;
   border-bottom: 1px solid var(--line);
 }
 .topbar-date {
   color: #7b867f;
-  font-size: 12px;
+  font-size: 10px;
 }
 .topbar-date strong {
   color: var(--ink);
@@ -217,10 +224,14 @@ a {
   align-items: center;
   gap: 12px;
 }
+.topbar-right .avatar {
+  width: 29px;
+  height: 29px;
+}
 .icon-button {
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -229,12 +240,12 @@ a {
   font-size: 15px;
 }
 .today {
-  padding: 30px 0 18px;
+  padding: 22px 0 18px;
 }
 .greeting-row {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: start;
   gap: 18px;
 }
 h1,
@@ -250,7 +261,7 @@ h3 {
 }
 h1 {
   margin-bottom: 5px;
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: 24px;
   line-height: 1.2;
   letter-spacing: -0.6px;
 }
@@ -266,7 +277,7 @@ h3 {
 .subheading {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 11px;
 }
 .primary-link,
 .secondary-link {
@@ -279,6 +290,12 @@ h3 {
   border-radius: 6px;
   font-size: 12px;
   font-weight: 700;
+}
+.greeting-row .primary-link {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 10px;
+  white-space: nowrap;
 }
 .primary-link {
   background: var(--green);
@@ -300,8 +317,8 @@ h3 {
 }
 .dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.9fr);
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 .panel {
   min-width: 0;
@@ -311,7 +328,7 @@ h3 {
   box-shadow: 0 2px 7px rgba(50, 65, 54, 0.025);
 }
 .panel-pad {
-  padding: 20px;
+  padding: 16px;
 }
 .panel-heading {
   display: flex;
@@ -439,11 +456,11 @@ h3 {
 .week-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 7px;
+  gap: 4px;
 }
 .day {
-  min-height: 89px;
-  padding: 9px 5px;
+  min-height: 74px;
+  padding: 7px 2px;
   border: 1px solid #eef0e9;
   border-radius: 6px;
   text-align: center;
@@ -458,13 +475,13 @@ h3 {
 }
 .day-name {
   color: #859087;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
   text-transform: uppercase;
 }
 .day-date {
   margin-top: 3px;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
 }
 .day-dot {
@@ -543,7 +560,7 @@ h3 {
   font-size: 10px;
 }
 .page-section {
-  padding-top: 57px;
+  padding-top: 40px;
   scroll-margin-top: 10px;
 }
 .page-section + .page-section {
@@ -564,7 +581,7 @@ h3 {
 }
 .onboarding {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+  grid-template-columns: 1fr;
   gap: 20px;
   align-items: stretch;
 }
@@ -641,17 +658,18 @@ h3 {
   font-weight: 700;
 }
 .table {
-  overflow: hidden;
+  overflow: visible;
 }
 .table-head,
 .table-task {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 115px 115px 65px 45px;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 6px 8px;
+  padding: 13px 12px;
 }
 .table-head {
+  display: none;
   background: #f8f9f5;
   color: #929b92;
   font-size: 9px;
@@ -665,6 +683,7 @@ h3 {
 .table-title {
   display: flex;
   align-items: center;
+  grid-column: 1 / -1;
   gap: 10px;
   min-width: 0;
 }
@@ -703,6 +722,11 @@ h3 {
   color: #68756d;
   font-size: 10px;
 }
+.table-cell::before {
+  content: attr(data-label) ": ";
+  color: #969e97;
+  font-size: 9px;
+}
 .status {
   width: fit-content;
   padding: 4px 7px;
@@ -717,6 +741,7 @@ h3 {
   color: #5c8062;
 }
 .edit-label {
+  justify-self: end;
   color: #77847a;
   font-size: 10px;
   font-weight: 600;
@@ -744,13 +769,13 @@ h3 {
 }
 .mood-options {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 9px;
   margin: 17px 0 20px;
 }
 .mood-option {
   display: grid;
-  min-height: 105px;
+  min-height: 83px;
   align-content: center;
   justify-items: center;
   gap: 7px;
@@ -938,7 +963,7 @@ h3 {
 /* ---------- Weekly summary ---------- */
 .summary-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 12px;
   max-width: 680px;
   margin-bottom: 12px;
@@ -975,173 +1000,165 @@ h3 {
   border: 0;
 }
 
-@media (max-width: 900px) {
+/* =========================================================
+   Larger screens (mobile-first: everything above is the phone
+   layout, and these queries only add what changes as it grows)
+   ========================================================= */
+
+/* ---------- Tablet and up: sidebar moves to the left ---------- */
+@media (min-width: 681px) {
   .app {
+    display: grid;
     grid-template-columns: 190px minmax(0, 1fr);
   }
+  .sidebar {
+    height: 100vh;
+    min-height: 660px;
+    padding: 30px 18px 20px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  .brand {
+    margin: 0 0 42px 8px;
+    font-size: 22px;
+  }
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+  .nav-label,
+  .sidebar-bottom {
+    display: block;
+  }
+  .nav-list {
+    display: grid;
+    gap: 5px;
+    overflow-x: visible;
+    scrollbar-width: auto;
+  }
+  .nav-link {
+    flex: 0 1 auto;
+    gap: 12px;
+    min-height: 42px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  .nav-icon {
+    width: 19px;
+    font-size: 16px;
+  }
+  .nav-number {
+    display: inline;
+  }
   .main {
-    padding-right: 25px;
-    padding-left: 25px;
+    padding: 0 25px 64px;
+  }
+  .topbar {
+    min-height: 76px;
+  }
+  .topbar-date {
+    font-size: 12px;
+  }
+  .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+  .topbar-right .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .today {
+    padding-top: 30px;
+  }
+  .greeting-row {
+    align-items: end;
+  }
+  .greeting-row .primary-link {
+    min-height: 39px;
+    padding: 0 15px;
+    font-size: 12px;
+    white-space: normal;
+  }
+  h1 {
+    font-size: clamp(24px, 3vw, 32px);
+  }
+  .subheading {
+    font-size: 13px;
   }
   .dashboard-grid {
     grid-template-columns: minmax(0, 1.2fr) minmax(205px, 0.8fr);
+    gap: 18px;
+  }
+  .onboarding {
+    grid-template-columns: minmax(0, 1.2fr) minmax(230px, 0.8fr);
+  }
+  .panel-pad {
+    padding: 20px;
+  }
+  .week-days {
+    gap: 7px;
+  }
+  .day {
+    min-height: 89px;
+    padding: 9px 5px;
+  }
+  .day-name {
+    font-size: 9px;
+  }
+  .day-date {
+    font-size: 13px;
+  }
+  .page-section {
+    padding-top: 57px;
+  }
+  .table {
+    overflow: hidden;
   }
   .table-head,
   .table-task {
     grid-template-columns: minmax(0, 1fr) 88px 92px 57px 35px;
     gap: 8px;
-    padding-right: 11px;
-    padding-left: 11px;
+    padding: 12px 11px;
+  }
+  .table-head {
+    display: grid;
+  }
+  .table-title {
+    grid-column: auto;
+  }
+  .table-cell::before {
+    content: none;
+  }
+  .edit-label {
+    justify-self: auto;
+  }
+  .mood-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mood-option {
+    min-height: 105px;
+  }
+  .summary-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 680px) {
+/* ---------- Desktop: wider sidebar, roomier content ---------- */
+@media (min-width: 901px) {
   .app {
-    display: block;
-  }
-  .sidebar {
-    position: sticky;
-    z-index: 5;
-    top: 0;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    padding: 10px 13px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .brand {
-    margin: 0 0 9px 2px;
-    font-size: 19px;
-  }
-  .brand-mark {
-    width: 24px;
-    height: 24px;
-  }
-  .nav-label,
-  .sidebar-bottom {
-    display: none;
-  }
-  .nav-list {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .nav-list::-webkit-scrollbar {
-    display: none;
-  }
-  .nav-link {
-    min-height: 34px;
-    flex: 0 0 auto;
-    gap: 6px;
-    padding: 0 9px;
-    font-size: 10px;
-  }
-  .nav-icon {
-    width: auto;
-    font-size: 13px;
-  }
-  .nav-number {
-    display: none;
+    grid-template-columns: 232px minmax(0, 1fr);
   }
   .main {
-    padding: 0 16px 40px;
-  }
-  .topbar {
-    min-height: 53px;
-  }
-  .topbar-date {
-    font-size: 10px;
-  }
-  .icon-button {
-    width: 30px;
-    height: 30px;
-  }
-  .topbar-right .avatar {
-    width: 29px;
-    height: 29px;
-  }
-  .today {
-    padding-top: 22px;
-  }
-  .greeting-row {
-    align-items: start;
-  }
-  .greeting-row .primary-link {
-    min-height: 34px;
-    padding: 0 10px;
-    font-size: 10px;
-    white-space: nowrap;
-  }
-  h1 {
-    font-size: 24px;
-  }
-  .subheading {
-    font-size: 11px;
-  }
-  .dashboard-grid,
-  .onboarding {
-    grid-template-columns: 1fr;
+    padding: 0 42px 64px;
   }
   .dashboard-grid {
-    gap: 12px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.9fr);
   }
-  .panel-pad {
-    padding: 16px;
-  }
-  .week-days {
-    gap: 4px;
-  }
-  .day {
-    min-height: 74px;
-    padding: 7px 2px;
-  }
-  .day-name {
-    font-size: 8px;
-  }
-  .day-date {
-    font-size: 11px;
-  }
-  .page-section {
-    padding-top: 40px;
-  }
-  .table {
-    overflow: visible;
-  }
-  .table-head {
-    display: none;
-  }
+  .table-head,
   .table-task {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 8px;
-    padding: 13px 12px;
-  }
-  .table-title {
-    grid-column: 1 / -1;
-  }
-  .table-cell {
-    font-size: 10px;
-  }
-  .table-cell::before {
-    content: attr(data-label) ": ";
-    color: #969e97;
-    font-size: 9px;
-  }
-  .table-cell.status-cell::before {
-    content: "";
-  }
-  .edit-label {
-    justify-self: end;
-  }
-  .mood-options {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .mood-option {
-    min-height: 83px;
-  }
-  .summary-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 115px 115px 65px 45px;
+    gap: 12px;
+    padding: 12px 16px;
   }
 }
 
