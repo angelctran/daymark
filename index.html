@@ -15,7 +15,7 @@
   <div class="app">
 
     <!-- Sidebar -->
-    <aside class="sidebar" aria-label="Main navigation">
+    <aside class="sidebar" aria-label="Sidebar">
       <a class="brand" href="#dashboard">
         <span class="brand-mark" aria-hidden="true"></span>
         daymark
@@ -89,36 +89,7 @@
         </div>
       </div>
 
-      <!-- Reminder pop-up (opens when the bell links to #reminders) -->
-      <section class="reminder-popup" id="reminders" aria-labelledby="reminders-title">
-        <div class="panel-heading">
-          <h2 id="reminders-title">Reminders</h2>
-          <a class="text-link" href="#dashboard" aria-label="Close reminders">✕</a>
-        </div>
-        <div class="reminder">
-          <span class="reminder-icon" aria-hidden="true">♧</span>
-          <div>
-            <strong>Research summary · Due tomorrow</strong>
-            <p>INFO 340. You have time to take it one step at a time.</p>
-          </div>
-        </div>
-        <div class="reminder">
-          <span class="reminder-icon" aria-hidden="true">♧</span>
-          <div>
-            <strong>Lab worksheet · Due Friday</strong>
-            <p>CHEM 142. Questions 1–8, about 30 minutes.</p>
-          </div>
-        </div>
-        <div class="reminder">
-          <span class="reminder-icon" aria-hidden="true">♡</span>
-          <div>
-            <strong>Daily check-in</strong>
-            <p>You haven't checked in today. <a class="text-link" href="#check-in">Check in now →</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Greeting -->
+         <!-- Greeting -->
       <section class="today" id="dashboard" aria-labelledby="dashboard-title">
         <div class="greeting-row">
           <div>
@@ -215,6 +186,35 @@
           </section>
         </div>
       </div>
+
+      <!-- Reminder pop-up (opens when the bell links to #reminders) -->
+      <section class="reminder-popup" id="reminders" aria-labelledby="reminders-title">
+        <div class="panel-heading">
+          <h2 id="reminders-title">Reminders</h2>
+          <a class="text-link" href="#dashboard" aria-label="Close reminders">✕</a>
+        </div>
+        <div class="reminder">
+          <span class="reminder-icon" aria-hidden="true">♧</span>
+          <div>
+            <strong>Research summary · Due tomorrow</strong>
+            <p>INFO 340. You have time to take it one step at a time.</p>
+          </div>
+        </div>
+        <div class="reminder">
+          <span class="reminder-icon" aria-hidden="true">♧</span>
+          <div>
+            <strong>Lab worksheet · Due Friday</strong>
+            <p>CHEM 142. Questions 1–8, about 30 minutes.</p>
+          </div>
+        </div>
+        <div class="reminder">
+          <span class="reminder-icon" aria-hidden="true">♡</span>
+          <div>
+            <strong>Daily check-in</strong>
+            <p>You haven't checked in today. <a class="text-link" href="#check-in">Check in now →</a></p>
+          </div>
+        </div>
+      </section>
 
       <!-- This week -->
       <section class="page-section" id="week" aria-labelledby="week-title">
