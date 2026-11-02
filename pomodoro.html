@@ -8,95 +8,104 @@
   <link rel="stylesheet" href="css/timer.css">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2358796a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/timer.css">
+  <link rel="stylesheet" href="css/app.css" />
 </head>
 
+
 <body>
-  <div class="app">
-    <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true"></span>
-        daymark
-      </a>
-      <p class="nav-label">YOUR SPACE</p>
-      <nav class="nav-list" aria-label="Your space">
-        <a class="nav-link" href="index.html">
-          <span class="nav-icon" aria-hidden="true">⌂</span>
-          Overview
-        </a>
-        <a class="nav-link" href="index.html#tasks">
-          <span class="nav-icon" aria-hidden="true">☷</span>
-          All tasks
-          <span class="nav-number">8</span>
-        </a>
-        <a class="nav-link" href="index.html#week">
-          <span class="nav-icon" aria-hidden="true">▦</span>
-          This week
-        </a>
-        <a class="nav-link" href="index.html#pinned">
-          <span class="nav-icon" aria-hidden="true">☆</span>
-          Pinned
-          <span class="nav-number">2</span>
-        </a>
-        <a class="nav-link" href="index.html#check-in">
-          <span class="nav-icon" aria-hidden="true">♡</span>
-          Daily check-in
-        </a>
-        <a class="nav-link" href="index.html#weekly-summary">
-          <span class="nav-icon" aria-hidden="true">✎</span>
-          Weekly summary
-        </a>
-        <a class="nav-link active" href="pomodoro.html" aria-current="page">
-          <span class="nav-icon" aria-hidden="true">⏱</span>
-          Pomodoro timer
-        </a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="streak">
-          <span class="streak-icon" aria-hidden="true">✿</span>
-          <span>
-            <strong>4 day streak</strong>
-            <small>Little steps add up.</small>
-          </span>
-        </div>
-        <div class="profile">
-          <span class="avatar" aria-hidden="true">AT</span>
-          <span class="profile-copy">
-            <strong>Angel Tran</strong>
-            <small>Student account</small>
-          </span>
-        </div>
-      </div>
-    </aside>
+<aside class="sidebar" aria-label="Main navigation">
+          <a class="brand" href="#dashboard">
+            <span class="brand-mark" aria-hidden="true"></span>
+            daymark
+          </a>
+          <p class="nav-label">YOUR SPACE</p>
+          <nav class="nav-list" aria-label="Your space">
+            <a class="nav-link active" href="#dashboard">
+              <span class="nav-icon" aria-hidden="true">⌂</span>
+              Overview
+            </a>
+            <a class="nav-link" href="#tasks">
+              <span class="nav-icon" aria-hidden="true">☷</span>
+              All tasks
+              <span class="nav-number">8</span>
+            </a>
+            <a class="nav-link" href="#week">
+              <span class="nav-icon" aria-hidden="true">▦</span>
+              This week
+            </a>
+            <a class="nav-link" href="#pinned">
+              <span class="nav-icon" aria-hidden="true">☆</span>
+              Pinned
+              <span class="nav-number">2</span>
+            </a>
+            <a class="nav-link" href="#check-in">
+              <span class="nav-icon" aria-hidden="true">♡</span>
+              Daily check-in
+            </a>
+            <a class="nav-link" href="#pomodoro-timer">
+              <span class="nav-icon" aria-hidden="true">⏱</span>
+              Pomodoro timer
+            </a>
+          </nav>
+          <div class="sidebar-bottom">
+            <div class="streak">
+              <span class="streak-icon" aria-hidden="true">✿</span>
+              <span>
+                <strong>4 day streak</strong>
+                <small>Little steps add up.</small>
+              </span>
+            </div>
+            <div class="profile">
+              <span class="avatar" aria-hidden="true">AT</span>
+              <span class="profile-copy">
+                <strong>Angel Tran</strong>
+                <small>Student account</small>
+              </span>
+            </div>
+          </div>
+        </aside>
 
 
-  <div class="container">
-    <div class="timer-box">
-      <div class="top-container">
-      <button id="work" class="btn-work active">Focus</button>
-      <button id="short-break" class="btn-short-break">Break</button>
-      <button id="long-break" class="btn-long-break">Long Break</button>
-    </div>
 
+        
+  <div class="timer-page">
+    <header class="site-header">
+      <a class="brand" href="index.html">daymark</a>
+    </header>
 
-      <div class="count-down">
-      <span id="time">25:00</span>
-      </div>
+    <main class="timer-main">
+      <section class="timer-box">
+        <h1 class="sr-only">Pomodoro timer</h1>
 
-      <div class="time-buttons-container">
-        <div class="btn-st">
-        <button id="start" class="btn btn-timer btn-start">Start</button>
+        <div class="timer-modes">
+          <button id="work" class="timer-mode-button is-active">Focus</button>
+          <button id="short-break" class="timer-mode-button">Break</button>
+          <button id="long-break" class="timer-mode-button">Long Break</button>
         </div>
 
-        <div class="btn-pa-re">
-        <button class="btn-pause">Pause<span class="material-symbols-outlined">pause</span></button>
-        <button class="btn-reset">Reset<span class="material-symbols-outlined">refresh</span></button>
+        <p class="timer-display" id="time">25:00</p>
+
+        <div class="timer-controls">
+          <button id="start" class="timer-button timer-button-start">Start</button>
+          <div class="timer-secondary-controls">
+            <button class="timer-button">
+              Pause
+              <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+            </button>
+            <button class="timer-button">
+              Reset
+              <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+            </button>
+          </div>
         </div>
+      </section>
+    </main>
 
-    </div>
-
-
-
-    
+    <footer class="footer-note">
+      <p>&copy; 2026 daymark Info340 Project</p>
+    </footer>
   </div>
 </body>
 </html>
