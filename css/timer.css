@@ -175,6 +175,18 @@ body {
   .material-symbols-outlined {
     font-size: 2.5rem;
   }
+}
+
+@media(min-width: 596px) {
+    .timer-box {
+        width: 700px;
+        height: 500px;
+}
+
+@media(min-width:768px) {
+  
+}
+
+@media(min-width:992px){
 
 }
-  
