@@ -145,6 +145,24 @@ a {
   display: none;
   margin-top: auto;
 }
+.brand img {
+  display: block;
+  height: 45px;
+  width: auto;
+}
+.greeting-bunny {
+  display: inline-block;
+  width: 56px;
+  height: auto;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.post-img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
 .streak {
   display: flex;
   gap: 11px;
