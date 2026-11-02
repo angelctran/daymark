@@ -17,9 +17,9 @@ body{
     background-color: #587b69;
 }
 
-.timer.box {
-    width: 700px;
-    height: 500px;
+.timer-box {
+    max-width: 700px;
+    max-height: 500px;
     background-color: #587b69;
     border-radius: 10px;
     padding:20px;
@@ -132,8 +132,6 @@ body{
 
 
 
-
-
 button{
     font-family: inherit;
 }
@@ -146,4 +144,18 @@ button{
     background-color: #eaf1ea;
     color: #3e6152;
     border-radius: 10px;
+}
+
+@media(min-width: 596px) {
+    .timer-box {
+        width: 700px;
+        height: 500px;
+}
+
+@media(min-width:768px) {
+  
+}
+
+@media(min-width:992px){
+
 }

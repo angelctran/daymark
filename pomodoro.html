@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf7f5">
-  <title>Pomodoro Timer</title>
+  <meta name="theme" content="#fbf7f5">
+  <title>daymark -Pomodoro Timer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2358796a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/timer.css">
   <link rel="stylesheet" href="css/app.css" />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" 
@@ -70,34 +71,38 @@ href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 
 
   <div class="container">
+    <header class="site-header">
+      <a class="brand" href="index.html">daymark</a>
+    </header>
+
     <div class="timer-box">
       <div class="top-container">
-      <button id="work" class="btn-work active">Focus</button>
-      <button id="short-break" class="btn-short-break">Break</button>
-      <button id="long-break" class="btn-long-break">Long Break</button>
-    </div>
-
+        <button id="work" class="btn-work active">Focus</button>
+        <button id="short-break" class="btn-short-break">Break</button>
+        <button id="long-break" class="btn-long-break">Long Break</button>
+      </div>
 
       <div class="count-down">
-      <span id="time">25:00</span>
+        <span id="time">25:00</span>
       </div>
 
       <div class="time-buttons-container">
         <div class="btn-st">
-        <button id="start" class="btn btn-timer btn-start">Start</button>
+          <button id="start" class="btn btn-timer btn-start">Start</button>
         </div>
 
         <div class="btn-pa-re">
-        <button class="btn-pause">Pause<span class="material-symbols-outlined">pause</span></button>
-        <button class="btn-reset">Reset<span class="material-symbols-outlined">refresh</span></button>
+          <button class="btn-pause">Pause<span class="material-symbols-outlined" aria-hidden="true">pause</span></button>
+          <button class="btn-reset">Reset<span class="material-symbols-outlined" aria-hidden="true">refresh</span></button>
         </div>
-
+      </div>
     </div>
 
-
-
-    
+    <footer class="footer-note">
+      <p>
+        &copy; 2026 daymark Info340 Project
+      </p>
+    </footer>
   </div>
-          
 </body>
 </html>
