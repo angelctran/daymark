@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f8f8f3" />
   <title>Daymark | A kinder to-do list</title>
+  <link rel="icon" href="img/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/logo.png" />
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/auth.css" />
   <link rel="stylesheet" href="css/tasks.css" />
@@ -85,7 +87,7 @@
             ♧
             <span class="reminder-badge">3</span>
           </a>
-          <span class="avatar" aria-label="Angel Tran">AT</span>
+          <span class="avatar" role="img" aria-label="Angel Tran">AT</span>
         </div>
       </div>
 
@@ -130,7 +132,7 @@
           </div>
           <div class="task-list">
             <div class="task-row">
-              <span class="task-check done" aria-label="Completed">✓</span>
+              <span class="task-check done" role="img" aria-label="Completed">✓</span>
               <div>
                 <p class="task-name">Read chapter 4</p>
                 <p class="task-meta">INFO 340 · 25 min</p>
@@ -151,7 +153,7 @@
                 <p class="task-name">Review biology notes</p>
                 <p class="task-meta">BIO 180 · 20 min</p>
               </div>
-              <span class="pin" aria-label="Pinned">★</span>
+              <span class="pin" role="img" aria-label="Pinned">★</span>
             </div>
           </div>
         </section>
@@ -173,7 +175,7 @@
                 <p class="task-name">Research summary</p>
                 <p class="task-meta">INFO 340 · Tomorrow</p>
               </div>
-              <span class="pin" aria-label="Pinned">★</span>
+              <span class="pin" role="img" aria-label="Pinned">★</span>
             </div>
             <div class="task-row">
               <span class="course-dot blue" aria-hidden="true"></span>
@@ -226,7 +228,7 @@
             </div>
             <span class="text-link">This week</span>
           </div>
-          <div class="week-days" aria-label="Weekly assignment overview">
+          <div class="week-days" role="group" aria-label="Weekly assignment overview">
             <div class="day">
               <span class="day-name">Mon</span>
               <span class="day-date">19</span>
@@ -318,7 +320,7 @@
             Add task
           </button>
         </form>
-        <div class="filter-row" aria-label="Task filters">
+        <div class="filter-row" role="group" aria-label="Task filters">
           <span class="filter selected">All tasks · 8</span>
           <span class="filter">To do · 5</span>
           <span class="filter">Completed · 3</span>
@@ -358,7 +360,7 @@
             <span class="table-cell" data-label="Course">INFO 340</span>
             <span class="table-cell" data-label="Due">Today</span>
             <span class="status">In progress</span>
-            <span class="pin" aria-label="Pinned">★</span>
+            <span class="pin" role="img" aria-label="Pinned">★</span>
           </div>
           <div class="table-task" id="pinned">
             <div class="table-title">
@@ -372,7 +374,7 @@
             <span class="table-cell" data-label="Course">BIO 180</span>
             <span class="table-cell" data-label="Due">Today</span>
             <span class="status">To do</span>
-            <span class="pin" aria-label="Pinned">★</span>
+            <span class="pin" role="img" aria-label="Pinned">★</span>
           </div>
           <div class="table-task">
             <div class="table-title">
@@ -404,7 +406,7 @@
           </div>
           <div class="table-task">
             <div class="table-title">
-              <span class="task-check done" aria-label="Completed">✓</span>
+              <span class="task-check done" role="img" aria-label="Completed">✓</span>
               <span class="table-title-copy">
                 <strong>Read chapter 4</strong>
                 <small>Weekly reading · 25 min</small>
@@ -415,7 +417,7 @@
             <span class="table-cell" data-label="Course">INFO 340</span>
             <span class="table-cell" data-label="Due">Oct 21</span>
             <span class="status done-status">Done</span>
-            <a class="edit-label" href="#reflection">Reflect</a>
+            <a class="edit-label" href="#check-in">Reflect</a>
           </div>
         </section>
         <p class="task-note">Each task shows when it was added and when it was completed.</p>
@@ -427,6 +429,10 @@
           <p class="eyebrow">DAILY CHECK-IN · WEDNESDAY, OCTOBER 21</p>
           <h2 id="checkin-title">How are you, really?</h2>
         </div>
+        <p class="saved-note" id="checkin-saved">
+          <span aria-hidden="true">✓</span>
+          Check-in saved. Nice job taking a moment for yourself.
+        </p>
         <div class="panel panel-pad checkin-panel">
 
           <!-- Summary of the week, in calendar format, above the textbox -->
@@ -435,7 +441,7 @@
               <h3>Your week so far</h3>
               <span class="task-due soon">3 tasks done today</span>
             </div>
-            <div class="week-days" aria-label="Tasks completed each day this week">
+            <div class="week-days" role="group" aria-label="Tasks completed each day this week">
               <div class="day">
                 <span class="day-name">Mon</span>
                 <span class="day-date">19</span>
@@ -477,40 +483,42 @@
             </ul>
           </div>
 
-          <fieldset class="mood-fieldset">
-            <legend>Pick the feeling that's closest</legend>
-            <div class="mood-options">
-              <label class="mood-option">
-                <input type="radio" name="mood" value="good" />
-                <span class="mood-face" aria-hidden="true">☻</span>
-                Pretty good
-              </label>
-              <label class="mood-option">
-                <input type="radio" name="mood" value="steady" />
-                <span class="mood-face" aria-hidden="true">☼</span>
-                Steady
-              </label>
-              <label class="mood-option">
-                <input type="radio" name="mood" value="tired" />
-                <span class="mood-face" aria-hidden="true">◡</span>
-                A little tired
-              </label>
-              <label class="mood-option">
-                <input type="radio" name="mood" value="a-lot" />
-                <span class="mood-face" aria-hidden="true">☹</span>
-                It's a lot
-              </label>
+          <form action="#checkin-saved">
+            <fieldset class="mood-fieldset">
+              <legend>Pick the feeling that's closest</legend>
+              <div class="mood-options">
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="good" />
+                  <span class="mood-face" aria-hidden="true">☻</span>
+                  Pretty good
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="steady" />
+                  <span class="mood-face" aria-hidden="true">☼</span>
+                  Steady
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="tired" />
+                  <span class="mood-face" aria-hidden="true">◡</span>
+                  A little tired
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="a-lot" />
+                  <span class="mood-face" aria-hidden="true">☹</span>
+                  It's a lot
+                </label>
+              </div>
+            </fieldset>
+            <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
+            <textarea class="reflection-box" id="reflection-note" name="reflection" rows="4"
+              placeholder="A thought, a plan, or just a few words..."></textarea>
+            <div class="checkin-actions">
+              <button class="primary-link checkin-submit" type="submit">
+                Save check-in
+                <span aria-hidden="true">✓</span>
+              </button>
             </div>
-          </fieldset>
-          <label class="reflection-field" for="reflection-note">What would make today feel more manageable?</label>
-          <textarea class="reflection-box" id="reflection-note" rows="4"
-            placeholder="A thought, a plan, or just a few words..."></textarea>
-          <div class="checkin-actions">
-            <a class="primary-link" href="#checkin-saved">
-              Save check-in
-              <span aria-hidden="true">✓</span>
-            </a>
-          </div>
+          </form>
         </div>
       </section>
 
