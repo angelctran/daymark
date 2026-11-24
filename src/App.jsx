@@ -1,20 +1,43 @@
 import Header from './components/Header.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Footer from './components/Footer.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import OverviewPage from './pages/OverviewPage.jsx';
+import CheckInPage from './pages/CheckInPage.jsx';
+import PomodoroPage from './pages/PomodoroPage.jsx';
+import CreateTaskPage from './pages/CreateTaskPage.jsx';
+import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 
-function App() {
+function AppLayout() {
 
   return (
     <div className="app">
-      <Sidebar currentPage="Overview" />
+      <Sidebar />
       <div className="main">
         <Header />
         <main>
-          <h1>Overview</h1>
+          <Outlet />
         </main>
         <Footer />
       </div>
     </div>
+  )
+
+}
+
+function App() {
+
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<AppLayout />}>
+        <Route path="/overview" element={<OverviewPage />} />
+        <Route path="/check-in" element={<CheckInPage />} />
+        <Route path="/timer" element={<PomodoroPage />} />
+        <Route path="/create-task" element={<CreateTaskPage />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/login" />} />
+    </Routes>
   )
 
 }
