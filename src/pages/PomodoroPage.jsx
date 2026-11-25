@@ -1,8 +1,5 @@
 import { useState, useEffect } from 'react';
 
-import { useState, useEffect } from 'react';
-
-// The three modes and how many minutes each one lasts
 const MODES = [
   { id: 'work', label: 'Focus', minutes: 25 },
   { id: 'short-break', label: 'Break', minutes: 5 },
@@ -10,18 +7,17 @@ const MODES = [
 ];
 
 function PomodoroPage() {
-  // Things the page needs to remember
-  const [mode, setMode] = useState(MODES[0]);   // which mode is picked
-  const [minutes, setMinutes] = useState(25);   // minutes left
-  const [seconds, setSeconds] = useState(0);    // seconds left
-  const [isRunning, setIsRunning] = useState(false); // is the timer going?
+ 
+  const [mode, setMode] = useState(MODES[0]);   
+  const [minutes, setMinutes] = useState(25);   
+  const [seconds, setSeconds] = useState(0);    
+  const [isRunning, setIsRunning] = useState(false); 
 
-  // Runs whenever the time or running status changes.
-  // While running, wait 1 second, then take 1 second off.
+ 
   useEffect(() => {
     if (!isRunning) return;
 
-    // Reached 00:00, so stop
+    
     if (minutes === 0 && seconds === 0) {
       setIsRunning(false);
       return;
@@ -31,33 +27,34 @@ function PomodoroPage() {
       if (seconds > 0) {
         setSeconds(seconds - 1);
       } else {
-        // seconds ran out, so take 1 minute and start again at 59
+        
         setMinutes(minutes - 1);
         setSeconds(59);
       }
     }, 1000);
 
-    return () => clearTimeout(timeout); // clean up the old countdown
+    return () => clearTimeout(timeout); 
   }, [isRunning, minutes, seconds]);
 
-  // Start: turn the timer on
+ 
   function handleStart() {
-    setIsRunning(true);
-  }
+  console.log('start clicked');
+  setIsRunning(true);
+}
 
-  // Pause: turn the timer off (the time left stays the same)
+ 
   function handlePause() {
     setIsRunning(false);
   }
 
-  // Reset: put the time back to the full time and stop
+  
   function handleReset() {
     setMinutes(mode.minutes);
     setSeconds(0);
     setIsRunning(false);
   }
 
-  // Switch mode: pick the new mode, set its time, and stop
+  
   function handleSwitchMode(newMode) {
     setMode(newMode);
     setMinutes(newMode.minutes);
@@ -75,7 +72,7 @@ function PomodoroPage() {
       </div>
 
       <div className="timer-box">
-        {/* One button for each mode */}
+    
         <div className="timer-modes">
           {MODES.map((m) => (
             <button
@@ -89,12 +86,14 @@ function PomodoroPage() {
           ))}
         </div>
 
-        {/* The time, with a leading 0 when needed (5 becomes 05) */}
+
         <p className="timer-display">
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
         </p>
 
-        {/* The buttons */}
+        
+
+
         <div className="timer-controls">
           <button
             type="button"
