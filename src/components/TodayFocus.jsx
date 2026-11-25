@@ -1,3 +1,13 @@
+import { Link } from 'react-router-dom';
+
+function TodayFocus(props) {
+    const taskList = props.tasks; 
+    const rows = taskList.map((item) => {
+
+    }
+);
+}
+
 <section class="panel panel-pad" aria-labelledby="today-tasks-title">
         <div class="panel-heading">
           <h2 id="today-tasks-title">Today's focus</h2>
@@ -18,30 +28,16 @@
             <div class="progress-fill"></div>
           </div>
         </div>
+        
         <div class="task-list">
           <div class="task-row">
             <span class="task-check done" aria-label="Completed">✓</span>
             <div>
               <p class="task-name">Read chapter 4</p>
-              <p class="task-meta">INFO 340 · 25 min</p>
+              <p class="task-meta">INFO 340 - 25 min</p>
             </div>
             <span class="task-due soon">Done</span>
           </div>
-          <div class="task-row">
-            <span class="task-check" aria-hidden="true"></span>
-            <div>
-              <p class="task-name">Finish wireframe sketches</p>
-              <p class="task-meta">INFO 340 · Studio project</p>
-            </div>
-            <span class="task-due">Due today</span>
-          </div>
-          <div class="task-row">
-            <span class="task-check" aria-hidden="true"></span>
-            <div>
-              <p class="task-name">Review biology notes</p>
-              <p class="task-meta">BIO 180 · 20 min</p>
-            </div>
-            <span class="pin" aria-label="Pinned">★</span>
-          </div>
         </div>
       </section>
+

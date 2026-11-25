@@ -3,9 +3,9 @@ import Week from '../components/Week.jsx';
 
 // Hard-coded data for now passed to the components as props
 const tasks= [
-  { id: 1, name: 'Read chapter 4', meta: 'INFO 340 · 25 min', done: true, dueLabel: 'Done', dueSoon: true },
-  { id: 2, name: 'Finish wireframe sketches', meta: 'INFO 340 · Studio project', done: false, dueLabel: 'Due today' },
-  { id: 3, name: 'Review biology notes', meta: 'BIO 180 · 20 min', done: false, pinned: true },
+  { id: 1, name: 'Read chapter 4', meta: 'INFO 340 - 25 min', done: true, dueLabel: 'Done', dueSoon: true },
+  { id: 2, name: 'Finish wireframe sketches', meta: 'INFO 340 - Studio project', done: false, dueLabel: 'Due today' },
+  { id: 3, name: 'Review biology notes', meta: 'BIO 180 - 20 min', done: false, pinned: true },
 ];
 
 const progress= { done: 3, total: 5 };
