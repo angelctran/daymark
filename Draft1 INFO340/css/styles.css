@@ -1,19 +1,24 @@
 /* =========================================================
-   styles.css
-   Single stylesheet for the whole site. Sections:
-     1. App (base, layout, dashboard, check-in, weekly summary)
-     2. Tasks (merged into app: add-task form and timestamps)
-     3. Auth (login page)
-     4. Timer (pomodoro page)
-   ========================================================= */
+   styles.css — single stylesheet for the whole site
 
+   Sections, in cascade order (each keeps its original file name):
+     1. app.css     base, layout, dashboard, tasks table, check-in, summary
+     2. tasks.css   add-task form and task timestamps (merged into app)
+     3. auth.css    login page
+     4. timer.css   timer page (file name assumed)
 
-/* =========================================================
-   1. APP
+   Load this one file on every page. Mobile-first throughout:
+   base rules are the phone layout, media queries add larger screens.
    ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
+
+/* #########################################################
+   1. FROM app.css
+   ######################################################### */
+
+/* ---------- [app.css] Tokens and resets ---------- */
 :root {
   color-scheme: light;
   --ink: #293b36;
@@ -61,6 +66,8 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ---------- [app.css] App shell and sidebar ---------- */
 .app {
   display: flex;
   flex-direction: column;
@@ -185,7 +192,7 @@ a {
   padding: 13px 11px;
   border: 1px solid #e8ebdf;
   border-radius: 8px;
-  background: #fffdf6; 
+  background: #fffdf6;
 }
 .streak-icon {
   display: grid;
@@ -232,6 +239,8 @@ a {
 .profile-copy strong {
   font-size: 12px;
 }
+
+/* ---------- [app.css] Main area and top bar ---------- */
 .main {
   flex: 1;
   min-width: 0;
@@ -277,6 +286,8 @@ a {
   color: #65736b;
   font-size: 15px;
 }
+
+/* ---------- [app.css] Headings and greeting ---------- */
 .today {
   padding: 22px 0 18px;
 }
@@ -339,6 +350,8 @@ h3 {
   outline: 2px solid #a6c5b3;
   outline-offset: 2px;
 }
+
+/* ---------- [app.css] Dashboard panels ---------- */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -373,6 +386,8 @@ h3 {
 .text-link:hover {
   text-decoration: underline;
 }
+
+/* ---------- [app.css] Progress card ---------- */
 .progress-card {
   padding: 18px 20px;
   border: 1px solid #e6eade;
@@ -420,6 +435,8 @@ h3 {
   border-radius: inherit;
   background: #709478;
 }
+
+/* ---------- [app.css] Task list (dashboard) ---------- */
 .task-list {
   display: grid;
   margin-top: 10px;
@@ -477,6 +494,8 @@ h3 {
   color: #d49d42;
   font-size: 15px;
 }
+
+/* ---------- [app.css] Week strip ---------- */
 .week-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -522,6 +541,8 @@ h3 {
 .day-dot.yellow {
   background: var(--yellow);
 }
+
+/* ---------- [app.css] Check-in teaser and reminder ---------- */
 .checkin-teaser {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 0;
@@ -592,6 +613,8 @@ h3 {
   color: #837872;
   font-size: 10px;
 }
+
+/* ---------- [app.css] Page sections ---------- */
 .page-section {
   padding-top: 40px;
   scroll-margin-top: 10px;
@@ -612,6 +635,8 @@ h3 {
   color: var(--muted);
   font-size: 12px;
 }
+
+/* ---------- [app.css] Filters and tasks table ---------- */
 .filter-row {
   display: flex;
   flex-wrap: wrap;
@@ -727,6 +752,8 @@ h3 {
   color: var(--muted);
   font-size: 10px;
 }
+
+/* ---------- [app.css] Check-in page ---------- */
 .checkin-panel {
   max-width: 680px;
 }
@@ -832,7 +859,7 @@ h3 {
   text-align: center;
 }
 
-/* ---------- Reminder pop-up ---------- */
+/* ---------- [app.css] Reminder pop-up ---------- */
 /* Hidden until the bell links to #reminders. */
 .reminder-badge {
   justify-self: end;
@@ -872,7 +899,7 @@ h3 {
   font-size: 15px;
 }
 
-/* ---------- Check-in summary (calendar above the textbox) ---------- */
+/* ---------- [app.css] Check-in summary (calendar above the textbox) ---------- */
 .checkin-summary {
   margin-bottom: 20px;
   padding-bottom: 20px;
@@ -926,7 +953,7 @@ h3 {
   margin: 14px 0 0;
 }
 
-/* ---------- Weekly summary ---------- */
+/* ---------- [app.css] Weekly summary ---------- */
 .summary-stats {
   display: grid;
   grid-template-columns: 1fr;
@@ -954,6 +981,7 @@ h3 {
   margin-top: 6px;
 }
 
+/* ---------- [app.css] Utilities ---------- */
 .sr-only {
   display: block;
   width: 1px;
@@ -976,12 +1004,11 @@ h3 {
   text-decoration: underline;
 }
 
-/* =========================================================
-   Larger screens (mobile-first: everything above is the phone
-   layout, and these queries only add what changes as it grows)
-   ========================================================= */
+/* ---------- [app.css] Larger screens ---------- */
+/* Mobile-first: everything above is the phone layout, and these
+   queries only add what changes as the screen grows. */
 
-/* ---------- Tablet and up: sidebar moves to the left ---------- */
+/* Tablet and up: sidebar moves to the left */
 @media (min-width: 681px) {
   .app {
     display: grid;
@@ -1112,7 +1139,7 @@ h3 {
   }
 }
 
-/* ---------- Desktop: wider sidebar, roomier content ---------- */
+/* Desktop: wider sidebar, roomier content */
 @media (min-width: 901px) {
   .app {
     grid-template-columns: 232px minmax(0, 1fr);
@@ -1131,6 +1158,7 @@ h3 {
   }
 }
 
+/* Respect the "reduce motion" setting (applies to every page) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1141,15 +1169,12 @@ h3 {
 }
 
 
-/* =========================================================
-   2. TASKS  (add-task form and task timestamps)
-   Merged into the app section. Reuses .field, .primary-link
-   and .panel. Mobile-first: base rules are the phone layout, and
-   the media query at the bottom adds the two-column form.
-   ========================================================= */
+/* #########################################################
+   2. FROM tasks.css  (add-task form and task timestamps)
+   Reuses .field, .primary-link and .panel.
+   ######################################################### */
 
-
-/* ---------- 2.1 Add-task form ---------- */
+/* ---------- [tasks.css] 1. Add-task form ---------- */
 .add-task {
   margin-bottom: 18px;
 }
@@ -1180,8 +1205,7 @@ h3 {
   cursor: pointer;
 }
 
-
-/* ---------- 2.2 Timestamp line under each task title ---------- */
+/* ---------- [tasks.css] 2. Timestamp line under each task title ---------- */
 .table-title-copy .task-stamp {
   margin-top: 1px;
   color: #8a948c;
@@ -1190,8 +1214,7 @@ h3 {
   white-space: nowrap;
 }
 
-
-/* ---------- 2.3 Larger screens ---------- */
+/* ---------- [tasks.css] 3. Larger screens ---------- */
 /* Two columns, with the task name spanning the full width. */
 @media (min-width: 681px) {
   .add-task-grid {
@@ -1203,16 +1226,12 @@ h3 {
 }
 
 
-/* =========================================================
-   3. AUTH  (login page)
-   It reuses the colors from the app section
-   like var(--green), var(--line), var(--paper).
-   Mobile-first: the base rules are the phone layout, and the
-   media query at the bottom adds the two-column desktop layout.
-   ========================================================= */
+/* #########################################################
+   3. FROM auth.css  (login page)
+   Reuses colors from section 1, like var(--green), var(--line).
+   ######################################################### */
 
-
-/* ---------- 3.1 Page background ---------- */
+/* ---------- [auth.css] 1. Page background ---------- */
 /* Centers one card in the middle of the screen. */
 .auth-body {
   display: flex;
@@ -1242,8 +1261,7 @@ h3 {
   margin: 0;
 }
 
-
-/* ---------- 3.2 Login card ---------- */
+/* ---------- [auth.css] 2. Login card ---------- */
 /* One column on phones: welcome panel on top, form below. */
 .auth-card {
   display: grid;
@@ -1284,8 +1302,7 @@ h3 {
   font-size: 14px;
 }
 
-
-/* ---------- 3.3 Form fields ---------- */
+/* ---------- [auth.css] 3. Form fields ---------- */
 .field {
   margin-bottom: 14px;
 }
@@ -1313,8 +1330,7 @@ h3 {
   outline-offset: 1px;
 }
 
-
-/* ---------- 3.4 Buttons and links ---------- */
+/* ---------- [auth.css] 4. Buttons and links ---------- */
 .button {
   display: block;
   width: 100%;
@@ -1350,8 +1366,7 @@ h3 {
   text-decoration: underline;
 }
 
-
-/* ---------- 3.5 Desktop size ---------- */
+/* ---------- [auth.css] 5. Desktop size ---------- */
 /* On larger screens, put the welcome panel and form side by side. */
 @media (min-width: 701px) {
   .auth-body {
@@ -1375,31 +1390,37 @@ h3 {
 }
 
 
-/* =========================================================
-   4. TIMER  (pomodoro page)
-   ========================================================= */
+/* #########################################################
+   4. FROM timer.css  (timer page; file name assumed)
+   NOTE: the original had a global `* { margin:0; padding:0 }`
+   and global `body { display:flex }` rules. In one shared file
+   those would change every other page, so they are scoped to
+   <body class="timer-body"> here. Add that class to the timer
+   page's <body> tag.
+   Needs the Sniglet and Press Start 2P fonts and Material
+   Symbols Outlined loaded in the timer page's HTML.
+   ######################################################### */
 
-* {
-  box-sizing: border-box;
+/* ---------- [timer.css] Page layout ---------- */
+/* :where() keeps this reset at zero specificity, like the old `*` rule */
+:where(.timer-body) * {
   margin: 0;
   padding: 0;
 }
- 
-body {
+
+.timer-body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
- 
+
 .timer-page {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
 }
- 
 
- 
 .timer-main {
   display: flex;
   flex: 1;
@@ -1407,7 +1428,7 @@ body {
   justify-content: center;
   padding: 16px;
 }
- 
+
 .timer-box {
   width: 100%;
   max-width: 1000px;
@@ -1418,15 +1439,14 @@ body {
   font-family: "Sniglet", cursive;
   text-align: center;
 }
- 
- 
 
+/* ---------- [timer.css] Mode buttons ---------- */
 .timer-modes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
- 
+
 .timer-mode-button {
   flex: 1 1 auto;
   padding: 12px 6px;
@@ -1435,16 +1455,14 @@ body {
   background-color: #3a5f4d;
   color: #fbfbf7;
   font-size: 1rem;
- 
 }
- 
 
 .timer-mode-button.is-active {
   background-color: #eaf1e9;
   color: #3a5f4d;
 }
- 
 
+/* ---------- [timer.css] Display and controls ---------- */
 .timer-display {
   margin: 1.5rem 0;
   color: #fbf4df;
@@ -1452,14 +1470,12 @@ body {
   font-size: 2.5rem;
   font-weight: bold;
 }
- 
- 
 
 .timer-controls {
   display: grid;
   gap: 12px;
 }
- 
+
 .timer-button {
   display: inline-flex;
   align-items: center;
@@ -1472,76 +1488,66 @@ body {
   color: #fbfbf7;
   font-size: 1.25rem;
 }
- 
+
 .timer-button-start {
   background-color: #eaf1e9;
   color: #3a5f4d;
   font-size: 1.5rem;
 }
- 
+
 .timer-secondary-controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
 }
- 
- 
+
 .material-symbols-outlined {
   font-size: 1.75rem;
 }
 
-
-
+/* ---------- [timer.css] Larger screens ---------- */
 @media (min-width: 681px) {
-  body {
+  .timer-body {
     flex-direction: row;
   }
- 
-  .sidebar {
+
+  .timer-body .sidebar {
     flex: 0 0 232px;
   }
- 
- 
+
   .timer-main {
     padding: 28px;
     justify-content: center;
   }
- 
+
   .timer-box {
     padding: 28px;
-  
   }
- 
+
   .timer-mode-button {
     padding: 18px 12px;
     font-size: 1.4rem;
   }
- 
+
   .timer-display {
     margin: 2rem 0;
     font-size: clamp(3rem, 7vw, 6rem);
   }
- 
+
   .timer-button {
     font-size: 1.75rem;
   }
- 
+
   .timer-button-start {
     font-size: 2rem;
   }
- 
+
   .timer-secondary-controls {
     gap: 40px;
   }
- 
+
   .material-symbols-outlined {
     font-size: 2.5rem;
   }
 }
-
-
-/* =========================================================
-   5. PROPOSAL  (paste the contents of proposal.css below)
-   ========================================================= */
-
