@@ -1,9 +1,7 @@
-import { Link } from 'react-router-dom';
-import { useState } from 'react';
 import TodayFocus from '../components/TodayFocus.jsx';
 import Week from '../components/Week.jsx';
 
-// Hard-coded data for now, passed to the components as props
+// Hard-coded data for now passed to the components as props
 const tasks= [
   { id: 1, name: 'Read chapter 4', meta: 'INFO 340 · 25 min', done: true, dueLabel: 'Done', dueSoon: true },
   { id: 2, name: 'Finish wireframe sketches', meta: 'INFO 340 · Studio project', done: false, dueLabel: 'Due today' },
@@ -26,7 +24,7 @@ function OverviewPage() {
 
   return (
     <>
-      {/* Greeting */}
+      /* Greeting */
       <section className="today" id="dashboard" aria-labelledby="dashboard-title">
         <div className="greeting-row">
           <div>
@@ -36,21 +34,16 @@ function OverviewPage() {
               <img className="greeting-bunny" src="/img/bunny.png" alt="a brown bunny" />
             </h1>
           </div>
-          <Link className="primary-link" to="/create-task">
-            <span aria-hidden="true">＋</span>
-            Add a task
-          </Link>
         </div>
       </section>
 
-      {/* Today's focus */}
+      /* Today's focus */
       <TodayFocus tasks={ tasks } progress={ progress } />
 
-      {/* This week */}
+      /* This week */
       <Week days={ weekDays } />
     </>
   )
-
 }
 
 export default OverviewPage
