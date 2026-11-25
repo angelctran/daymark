@@ -1432,10 +1432,11 @@ h3 {
 .timer-box {
   width: 100%;
   max-width: 1000px;
+  margin: 24px auto;
   padding: 20px;
   border-radius: 10px;
-  background-color: #587b69;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  background-color: var(--green);
+  box-shadow: var(--shadow);
   font-family: "Sniglet", cursive;
   text-align: center;
 }
@@ -1452,20 +1453,21 @@ h3 {
   padding: 12px 6px;
   border: 0;
   border-radius: 10px;
-  background-color: #3a5f4d;
-  color: #fbfbf7;
+  background-color: var(--green-dark);
+  color: var(--paper);
   font-size: 1rem;
+  cursor: pointer;
 }
 
 .timer-mode-button.is-active {
-  background-color: #eaf1e9;
-  color: #3a5f4d;
+  background-color: var(--paper);
+  color: var(--green-dark);
 }
 
 /* ---------- [timer.css] Display and controls ---------- */
 .timer-display {
   margin: 1.5rem 0;
-  color: #fbf4df;
+  color: var(--yellow-pale);
   font-family: "Press Start 2P", cursive;
   font-size: 2.5rem;
   font-weight: bold;
@@ -1484,14 +1486,14 @@ h3 {
   padding: 10px 24px;
   border: 0;
   border-radius: 10px;
-  background: #3a5f4d;
-  color: #fbfbf7;
+  background: var(--green-dark);
+  color: var(--paper);
   font-size: 1.25rem;
 }
 
 .timer-button-start {
-  background-color: #eaf1e9;
-  color: #3a5f4d;
+  background-color: var(--paper);
+  color: var(--green-dark);
   font-size: 1.5rem;
 }
 
@@ -1502,7 +1504,7 @@ h3 {
   gap: 12px;
 }
 
-.material-symbols-outlined {
+.timer-box .material-symbols-outlined {
   font-size: 1.75rem;
 }
 
@@ -1515,12 +1517,7 @@ h3 {
   .timer-body .sidebar {
     flex: 0 0 232px;
   }
-
-  .timer-main {
-    padding: 28px;
-    justify-content: center;
-  }
-
+  
   .timer-box {
     padding: 28px;
   }
@@ -1546,8 +1543,7 @@ h3 {
   .timer-secondary-controls {
     gap: 40px;
   }
-
-  .material-symbols-outlined {
+  .timer-box .material-symbols-outlined {
     font-size: 2.5rem;
   }
 }
