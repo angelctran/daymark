@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function LoginPage() {
 
@@ -11,7 +11,7 @@ function LoginPage() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (email === '' || password === '') {
+    if (email.trim() === '' || password === '') {
       setError('Please enter your email and password.');
       return;
     }
@@ -21,30 +21,55 @@ function LoginPage() {
   }
 
   return (
-    <div className="login-page">
-      <form className="login-form" onSubmit={handleSubmit}>
-        <h1>Log In</h1>
+    <div className="auth-body">
+      <main className="auth-card">
 
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
+        {/* Left: welcome panel */}
+        <section className="auth-welcome">
+          <Link className="brand" to="/login">
+            <span className="brand-mark" aria-hidden="true"></span>
+            daymark
+          </Link>
+          <h1>A kinder way to get things done.</h1>
+          <p>Gather your assignments, pick one small next step, and check in with yourself along the way.</p>
+        </section>
 
-        <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
+        {/* Right: login form */}
+        <section className="auth-form">
+          <h2>Welcome back</h2>
+          <p className="lede">Good to see you. Pick up where you left off.</p>
 
-        {error && <p className="error">{error}</p>}
+          <form onSubmit={handleSubmit} noValidate>
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@school.edu"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                placeholder="Your password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
 
-        <button type="submit">Log In</button>
-      </form>
+            {error && <p className="form-error" role="alert">{error}</p>}
+
+            <button className="button" type="submit">Log in</button>
+          </form>
+        </section>
+
+      </main>
     </div>
   )
 
