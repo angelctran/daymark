@@ -1,33 +1,33 @@
+import { Link, NavLink } from 'react-router-dom';
+
 const NAV_LINKS = [
-  { name: "Overview", href: "/overview", icon: "⌂" },
-  { name: "All tasks", href: "/tasks", icon: "☷" },
-  { name: "Daily check-in", href: "/check-in", icon: "♡" },
-  { name: "Weekly summary", href: "/weekly-summary", icon: "✎" },
-  { name: "Pomodoro timer", href: "/pomodoro", icon: "⏱" }
+  { name: "Overview", to: "/overview", icon: "⌂" },
+  { name: "All tasks", to: "/create-task", icon: "☷" },
+  { name: "Daily check-in", to: "/check-in", icon: "♡" },
+  { name: "Weekly summary", to: "/weekly-summary", icon: "✎" },
+  { name: "Pomodoro timer", to: "/timer", icon: "⏱" }
 ];
 
-function Sidebar(props) {
-  const { currentPage } = props;
+function Sidebar() {
 
   const navLinkArray = NAV_LINKS.map((link) => {
-    let className = "nav-link";
-    if (link.name === currentPage) {
-      className = "nav-link active";
-    }
-
     return (
-      <a key={link.name} className={className} href={link.href}>
+      <NavLink
+        key={link.name}
+        to={link.to}
+        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+      >
         <span className="nav-icon" aria-hidden="true">{link.icon}</span>
         {link.name}
-      </a>
+      </NavLink>
     );
   });
 
   return (
     <aside className="sidebar">
-      <a className="brand" href="/overview">
+      <Link className="brand" to="/overview">
         <img src="/img/logo.png" alt="Daymark logo, a cat holding a green leaf" />
-      </a>
+      </Link>
       <p className="nav-label">YOUR SPACE</p>
       <nav className="nav-list">
         {navLinkArray}

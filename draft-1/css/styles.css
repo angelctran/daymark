@@ -946,8 +946,13 @@ h3 {
   font-size: 11px;
   font-weight: 700;
 }
-.saved-note:target {
+.saved-note:target,
+.saved-note.show {
   display: block;
+}
+button.primary-link {
+  border: none;
+  cursor: pointer;
 }
 .checkin-actions + .saved-note {
   margin: 14px 0 0;
