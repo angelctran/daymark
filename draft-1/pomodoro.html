@@ -11,62 +11,74 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
-
 <body>
-<div class="view" id="dashboard-page">
-    <div class="app">
-
-      <!-- Sidebar -->
-      <aside class="sidebar" aria-label="Sidebar">
-        <a class="brand" href="index.html">
-          <img class="brand-logo" src="img/logo.png" alt="a cat holding a green leaf">
-          Daymark
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        daymark
+      </a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="nav-list" aria-label="Your space">
+        <a class="nav-link" href="overview.html">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          Overview
         </a>
-        <p class="nav-label">YOUR SPACE</p>
-        <nav class="nav-list" aria-label="Your space">
-          <a class="nav-link" href="overview.html">
-            <span class="nav-icon" aria-hidden="true">⌂</span>
-            Overview
-          </a>
-          <a class="nav-link" href="tasks.html">
-            <span class="nav-icon" aria-hidden="true">☷</span>
-            All tasks
-            <span class="nav-number">8</span>
-          </a>
-          <a class="nav-link" href="tasks.html#pinned">
-            <span class="nav-icon" aria-hidden="true">☆</span>
-            Pinned
-            <span class="nav-number">2</span>
-          </a>
-          <a class="nav-link" href="check-in.html">
-            <span class="nav-icon" aria-hidden="true">♡</span>
-            Daily check-in
-          </a>
-          <a class="nav-link" href="weekly-summary.html">
-            <span class="nav-icon" aria-hidden="true">✎</span>
-            Weekly summary
-          </a>
-          <a class="nav-link active" href="pomodoro.html">
-            <span class="nav-icon" aria-hidden="true">⏱</span>
-            Pomodoro timer
-          </a>
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="streak">
-            <span class="streak-icon" aria-hidden="true">✿</span>
-            <span>
-              <strong>4 day streak</strong>
-            </span>
-          </div>
-          <div class="profile">
-            <span class="avatar" aria-hidden="true">AT</span>
-            <span class="profile-copy">
-              <strong>Angel Tran</strong>
-              <small>Student account</small>
-            </span>
-          </div>
+        <a class="nav-link" href="tasks.html">
+          <span class="nav-icon" aria-hidden="true">☷</span>
+          All tasks
+          <span class="nav-number">8</span>
+        </a>
+        <a class="nav-link" href="tasks.html#pinned">
+          <span class="nav-icon" aria-hidden="true">☆</span>
+          Pinned
+          <span class="nav-number">2</span>
+        </a>
+        <a class="nav-link" href="check-in.html">
+          <span class="nav-icon" aria-hidden="true">♡</span>
+          Daily check-in
+        </a>
+        <a class="nav-link" href="weekly-summary.html">
+          <span class="nav-icon" aria-hidden="true">✎</span>
+          Weekly summary
+        </a>
+        <a class="nav-link active" href="pomodoro.html">
+          <span class="nav-icon" aria-hidden="true">⏱</span>
+          Pomodoro timer
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak">
+          <span class="streak-icon" aria-hidden="true">✿</span>
+          <span>
+            <strong>4 day streak</strong>
+          </span>
         </div>
-      </aside>
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">AT</span>
+          <span class="profile-copy">
+            <strong>Angel Tran</strong>
+            <small>Student account</small>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+    <div class="topbar">
+        <div class="topbar-date">
+          <strong>Wednesday</strong>, October 21
+        </div>
+        <div class="topbar-right">
+          <a class="icon-button" href="#reminders" aria-label="Open reminders">
+            ♧
+            <span class="reminder-badge">3</span>
+          </a>
+          <span class="avatar" aria-label="Angel Tran">AT</span>
+        </div>
+      </div>
+
 
 
   <div class="timer-page">
@@ -94,13 +106,9 @@
               <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
             </button>
           </div>
+          </div>
         </div>
       </section>
     </main>
-
-    <footer class="footer-note">
-      <p>&copy; 2026 daymark Info340 Project</p>
-    </footer>
-  </div>
 </body>
 </html>
