@@ -1,7 +1,17 @@
+import TopBar from '../components/TopBar.jsx';
 import TodayFocus from '../components/TodayFocus.jsx';
 import Week from '../components/Week.jsx';
+import Reminders from '../components/Reminders.jsx';
 
 // Hard-coded data for now passed to the components as props
+const TOPBAR = {
+  dayName: 'Wednesday',
+  dateText: 'October 21',
+  reminderCount: 3,
+  initials: 'AT',
+  fullName: 'Angel Tran',
+};
+
 const tasks= [
   { id: 1, name: 'Read chapter 4', meta: 'INFO 340 - 25 min', done: true, dueLabel: 'Done', dueSoon: true },
   { id: 2, name: 'Finish wireframe sketches', meta: 'INFO 340 - Studio project', done: false, dueLabel: 'Due today' },
@@ -18,6 +28,12 @@ const weekDays= [
   { name: 'Fri', date: 23, dot: 'green' },
   { name: 'Sat', date: 24, dot: null },
   { name: 'Sun', date: 25, dot: 'yellow' },
+];
+
+const REMINDERS = [
+  { id: 1, icon: '♧', title: 'Research summary · Due tomorrow', text: 'INFO 340.' },
+  { id: 2, icon: '♧', title: 'Lab worksheet · Due Friday', text: 'CHEM 142. Questions 1-8, about 30 minutes.' },
+  { id: 3, icon: '♡', title: 'Daily check-in', text: "You haven't checked in today.", linkText: 'Check in now →', linkTo: '/check-in' },
 ];
 
 function OverviewPage() {
