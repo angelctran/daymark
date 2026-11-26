@@ -110,7 +110,7 @@ function WeeklySummaryPage() {
   });
 
   let reflectionContent = (
-    <p className="day-reflection-empty">You didn't check in this day, and that's okay.</p>
+    <p className="day-reflection-empty">You didn't check in this day.</p>
   );
   if (selectedDay.mood !== null) {
     const info = MOOD_INFO[selectedDay.mood];
