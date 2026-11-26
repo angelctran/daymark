@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import StatCard from '../components/StatCard.jsx';
+import MoodDay from '../components/MoodDay.jsx';
+import DayReflection from '../components/DayReflection.jsx';
+import WinsGroup from '../components/WinsGroup.jsx';
 
 const MOOD_INFO = {
   "good": { face: "☻", label: "Pretty good" },
@@ -72,73 +76,23 @@ function WeeklySummaryPage() {
   const selectedDay = WEEK_MOODS.find((day) => day.name === selectedDayName);
 
   const statArray = WEEK_STATS.map((stat) => {
-    return (
-      <div key={stat.label} className="panel panel-pad">
-        <span className="stat-number">{stat.number}</span>
-        <span className="stat-label">{stat.label}</span>
-      </div>
-    );
+    return <StatCard key={stat.label} number={stat.number} label={stat.label} />;
   });
 
   const moodDayArray = WEEK_MOODS.map((day) => {
-    let className = "day mood-none";
-    let face = "·";
-    let label = "No check-in";
-    if (day.mood !== null) {
-      className = "day mood-" + day.mood;
-      face = MOOD_INFO[day.mood].face;
-      label = MOOD_INFO[day.mood].label;
-    }
-    if (day.name === selectedDayName) {
-      className = className + " selected";
-    }
-
     return (
-      <button
+      <MoodDay
         key={day.name}
-        type="button"
-        className={className}
-        aria-pressed={day.name === selectedDayName}
-        onClick={() => setSelectedDayName(day.name)}
-      >
-        <span className="day-name">{day.name}</span>
-        <span className="day-date">{day.date}</span>
-        <span className="day-mood-face" aria-hidden="true">{face}</span>
-        <span className="day-mood-label">{label}</span>
-      </button>
+        day={day}
+        moodInfo={MOOD_INFO[day.mood]}
+        isSelected={day.name === selectedDayName}
+        onSelect={setSelectedDayName}
+      />
     );
   });
 
-  let reflectionContent = (
-    <p className="day-reflection-empty">You didn't check in this day.</p>
-  );
-  if (selectedDay.mood !== null) {
-    const info = MOOD_INFO[selectedDay.mood];
-    reflectionContent = (
-      <>
-        <p className="day-reflection-mood">
-          <span aria-hidden="true">{info.face}</span> Feeling: {info.label}
-        </p>
-        <blockquote className="day-reflection-note">{selectedDay.reflection}</blockquote>
-      </>
-    );
-  }
-
   const winsArray = WINS_BY_COURSE.map((group) => {
-    const taskItems = group.tasks.map((task) => {
-      return <li key={task}>{task}</li>;
-    });
-
-    return (
-      <div key={group.course} className="wins-group">
-        <p className="done-title">
-          {group.course} <span className="wins-count">· {group.tasks.length} done</span>
-        </p>
-        <ul className="done-list">
-          {taskItems}
-        </ul>
-      </div>
-    );
+    return <WinsGroup key={group.course} course={group.course} tasks={group.tasks} />;
   });
 
   return (
@@ -161,12 +115,7 @@ function WeeklySummaryPage() {
         <div className="week-days" aria-label="Mood picked at each day's check-in">
           {moodDayArray}
         </div>
-        <div className="day-reflection" aria-live="polite">
-          <p className="done-title">
-            {selectedDay.fullName}, October {selectedDay.date}
-          </p>
-          {reflectionContent}
-        </div>
+        <DayReflection day={selectedDay} moodInfo={MOOD_INFO[selectedDay.mood]} />
       </div>
 
       <div className="panel panel-pad weekly-panel">
