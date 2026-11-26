@@ -986,6 +986,70 @@ button.primary-link {
   margin-top: 6px;
 }
 
+/* Mood across the week */
+.weekly-panel {
+  max-width: 680px;
+  margin-bottom: 12px;
+}
+.day-mood-face {
+  display: block;
+  margin-top: 6px;
+  font-size: 20px;
+  line-height: 1;
+}
+.day-mood-label {
+  display: block;
+  margin-top: 5px;
+  color: var(--green-dark);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.day.mood-good {
+  background: #f3f7ee;
+}
+.day.mood-steady {
+  background: #f2f6f5;
+}
+.day.mood-tired {
+  background: #fbf6e9;
+}
+.day.mood-a-lot {
+  background: #fbf0ec;
+}
+.day.mood-none {
+  border-style: dashed;
+}
+.day.mood-none .day-mood-face,
+.day.mood-none .day-mood-label {
+  color: var(--muted);
+}
+
+/* Wins this week */
+.wins-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 20px;
+}
+.wins-group .done-title {
+  margin-top: 0;
+}
+.wins-group .done-list li + li {
+  margin-top: 3px;
+}
+.wins-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+@media (min-width: 681px) {
+  .wins-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .day-mood-label {
+    font-size: 9px;
+  }
+}
+
 /* ---------- [app.css] Utilities ---------- */
 .sr-only {
   display: block;
