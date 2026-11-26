@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function Reminders(props) {
+export default function Reminders(props) {
   const reminderList = props.reminders;
   const items = reminderList.map((item) => {
 
@@ -31,5 +31,3 @@ function Reminders(props) {
   )
 
 }
-
-export default Reminders

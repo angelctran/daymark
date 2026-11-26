@@ -9,13 +9,21 @@ import CreateTaskPage from './pages/CreateTaskPage.jsx';
 import WeeklySummaryPage from './pages/WeeklySummaryPage.jsx';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 
+const TOPBAR = {
+  dayName: 'Wednesday',
+  dateText: 'October 21',
+  reminderCount: 3,
+  initials: 'AT',
+  fullName: 'Angel Tran',
+};
+
 function AppLayout() {
 
   return (
     <div className="app">
       <Sidebar />
       <div className="main">
-        <Header />
+        <Header info={TOPBAR}/>
         <main>
           <Outlet />
         </main>

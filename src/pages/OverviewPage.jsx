@@ -1,17 +1,8 @@
-import TopBar from '../components/TopBar.jsx';
 import TodayFocus from '../components/TodayFocus.jsx';
 import Week from '../components/Week.jsx';
 import Reminders from '../components/Reminders.jsx';
 
 // Hard-coded data for now passed to the components as props
-const TOPBAR = {
-  dayName: 'Wednesday',
-  dateText: 'October 21',
-  reminderCount: 3,
-  initials: 'AT',
-  fullName: 'Angel Tran',
-};
-
 const tasks= [
   { id: 1, name: 'Read chapter 4', meta: 'INFO 340 - 25 min', done: true, dueLabel: 'Done', dueSoon: true },
   { id: 2, name: 'Finish wireframe sketches', meta: 'INFO 340 - Studio project', done: false, dueLabel: 'Due today' },
@@ -46,17 +37,17 @@ function OverviewPage() {
           <div>
             <h1 id="dashboard-title">
               Good morning, Angel
-              <img className="greeting-bunny" src="draft-1/img/bunny.png" alt="a brown bunny" />
+              <img className="greeting-bunny" src="/img/bunny.png" alt="a brown bunny" />
             </h1>
           </div>
         </div>
       </section>
 
-      {/* Today's focus */}
       <TodayFocus tasks={ tasks } progress={ progress } />
-
-      {/* This week */}
+      
       <Week weekDays={ weekDays } />
+
+      <Reminders reminders={REMINDERS} />
     </>
   )
 }
