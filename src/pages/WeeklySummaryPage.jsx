@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const MOOD_INFO = {
   "good": { face: "☻", label: "Pretty good" },
   "steady": { face: "☼", label: "Steady" },
@@ -5,15 +7,21 @@ const MOOD_INFO = {
   "a-lot": { face: "☹", label: "It's a lot" }
 };
 
-// Mood picked at each day's check-in last week (null = no check-in)
+// Mood and reflection from each day's check-in last week (null = no check-in)
 const WEEK_MOODS = [
-  { name: "Mon", date: 12, mood: "steady" },
-  { name: "Tue", date: 13, mood: "good" },
-  { name: "Wed", date: 14, mood: "steady" },
-  { name: "Thu", date: 15, mood: "a-lot" },
-  { name: "Fri", date: 16, mood: "steady" },
-  { name: "Sat", date: 17, mood: null },
-  { name: "Sun", date: 18, mood: "tired" }
+  { name: "Mon", fullName: "Monday", date: 12, mood: "steady",
+    reflection: "Starting with the reading first so the rest of the day feels lighter." },
+  { name: "Tue", fullName: "Tuesday", date: 13, mood: "good",
+    reflection: "Finished the problem set before noon. Keeping the afternoon free for a walk." },
+  { name: "Wed", fullName: "Wednesday", date: 14, mood: "steady",
+    reflection: "Splitting the proposal into small parts and doing one at a time." },
+  { name: "Thu", fullName: "Thursday", date: 15, mood: "a-lot",
+    reflection: "Lab report is due tomorrow. Taking a short break, then doing just the methods section." },
+  { name: "Fri", fullName: "Friday", date: 16, mood: "steady",
+    reflection: "Lab is turned in. Planning to rest tonight and not open my laptop." },
+  { name: "Sat", fullName: "Saturday", date: 17, mood: null, reflection: null },
+  { name: "Sun", fullName: "Sunday", date: 18, mood: "tired",
+    reflection: "Laundry and a call home today. Want to start next week's reading a day earlier." }
 ];
 
 // Tasks finished last week, grouped by course
@@ -60,6 +68,9 @@ const WEEK_STATS = [
 
 function WeeklySummaryPage() {
 
+  const [selectedDayName, setSelectedDayName] = useState("Sun");
+  const selectedDay = WEEK_MOODS.find((day) => day.name === selectedDayName);
+
   const statArray = WEEK_STATS.map((stat) => {
     return (
       <div key={stat.label} className="panel panel-pad">
@@ -70,27 +81,48 @@ function WeeklySummaryPage() {
   });
 
   const moodDayArray = WEEK_MOODS.map((day) => {
-    if (day.mood === null) {
-      return (
-        <div key={day.name} className="day mood-none">
-          <span className="day-name">{day.name}</span>
-          <span className="day-date">{day.date}</span>
-          <span className="day-mood-face" aria-hidden="true">·</span>
-          <span className="day-mood-label">No check-in</span>
-        </div>
-      );
+    let className = "day mood-none";
+    let face = "·";
+    let label = "No check-in";
+    if (day.mood !== null) {
+      className = "day mood-" + day.mood;
+      face = MOOD_INFO[day.mood].face;
+      label = MOOD_INFO[day.mood].label;
+    }
+    if (day.name === selectedDayName) {
+      className = className + " selected";
     }
 
-    const info = MOOD_INFO[day.mood];
     return (
-      <div key={day.name} className={"day mood-" + day.mood}>
+      <button
+        key={day.name}
+        type="button"
+        className={className}
+        aria-pressed={day.name === selectedDayName}
+        onClick={() => setSelectedDayName(day.name)}
+      >
         <span className="day-name">{day.name}</span>
         <span className="day-date">{day.date}</span>
-        <span className="day-mood-face" aria-hidden="true">{info.face}</span>
-        <span className="day-mood-label">{info.label}</span>
-      </div>
+        <span className="day-mood-face" aria-hidden="true">{face}</span>
+        <span className="day-mood-label">{label}</span>
+      </button>
     );
   });
+
+  let reflectionContent = (
+    <p className="day-reflection-empty">You didn't check in this day, and that's okay.</p>
+  );
+  if (selectedDay.mood !== null) {
+    const info = MOOD_INFO[selectedDay.mood];
+    reflectionContent = (
+      <>
+        <p className="day-reflection-mood">
+          <span aria-hidden="true">{info.face}</span> Feeling: {info.label}
+        </p>
+        <blockquote className="day-reflection-note">{selectedDay.reflection}</blockquote>
+      </>
+    );
+  }
 
   const winsArray = WINS_BY_COURSE.map((group) => {
     const taskItems = group.tasks.map((task) => {
@@ -124,9 +156,16 @@ function WeeklySummaryPage() {
       <div className="panel panel-pad weekly-panel">
         <div className="panel-heading">
           <h2>Your mood across the week</h2>
+          <span className="stat-label">Tap a day to see your reflection</span>
         </div>
         <div className="week-days" aria-label="Mood picked at each day's check-in">
           {moodDayArray}
+        </div>
+        <div className="day-reflection" aria-live="polite">
+          <p className="done-title">
+            {selectedDay.fullName}, October {selectedDay.date}
+          </p>
+          {reflectionContent}
         </div>
       </div>
 
