@@ -1,5 +1,5 @@
 
-function TodayFocus(props) {
+export default function TodayFocus(props) {
     const taskList = props.tasks;
     
     const rows = taskList.map((item) => {

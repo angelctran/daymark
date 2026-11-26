@@ -24,7 +24,7 @@ function OverviewPage() {
 
   return (
     <>
-      /* Greeting */
+     {/* Greeting */}
       <section className="today" id="dashboard" aria-labelledby="dashboard-title">
         <div className="greeting-row">
           <div>
@@ -36,11 +36,11 @@ function OverviewPage() {
         </div>
       </section>
 
-      /* Today's focus */
+      {/* Today's focus */}
       <TodayFocus tasks={ tasks } progress={ progress } />
 
-      /* This week */
-      <Week days={ weekDays } />
+      {/* This week */}
+      <Week weekDays={ weekDays } />
     </>
   )
 }

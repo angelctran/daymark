@@ -1,11 +1,11 @@
 
-function Week(props) {
+export default function Week(props) {
     const daysOfWeek = props.weekDays;
 
     const firstDay = daysOfWeek[0].date;
     const lastDay = daysOfWeek[daysOfWeek.length - 1].date;
 
-    const rows = daysOfWeek((day) => {
+    const rows = daysOfWeek.map((day) => {
         return (
             <div className="day" key={day.date}>
                 <span className="day-name">{day.name}</span>
@@ -18,6 +18,7 @@ function Week(props) {
 
     });
 
+    return (
     <section className="page-section" id="week" aria-labelledby="week-title">
         <div className="panel panel-pad">
             <div className="panel-heading">
@@ -33,6 +34,6 @@ function Week(props) {
             </div>
         </div>
     </section>
+    ); 
 }
 
-export default Week;
