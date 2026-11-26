@@ -27,6 +27,7 @@ function Sidebar() {
     <aside className="sidebar">
       <Link className="brand" to="/overview">
         <img src="/img/logo.png" alt="Daymark logo, a cat holding a green leaf" />
+        Daymark
       </Link>
       <p className="nav-label">YOUR SPACE</p>
       <nav className="nav-list">
