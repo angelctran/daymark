@@ -67,7 +67,7 @@ function CheckInPage() {
         </fieldset>
 
         <label className="reflection-field" htmlFor="reflection-note">
-          What would make today feel more manageable?
+          What's your plan for today?
         </label>
         <textarea
           className="reflection-box"
