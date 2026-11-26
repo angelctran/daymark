@@ -30,7 +30,7 @@ function OverviewPage() {
           <div>
             <h1 id="dashboard-title">
               Good morning, Angel
-              <img className="greeting-bunny" src="/img/bunny.png" alt="a brown bunny" />
+              <img className="greeting-bunny" src="draft-1/img/bunny.png" alt="a brown bunny" />
             </h1>
           </div>
         </div>

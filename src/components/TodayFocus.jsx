@@ -1,20 +1,41 @@
 
 export default function TodayFocus(props) {
     const taskList = props.tasks;
-    
+
     const rows = taskList.map((item) => {
+        let checkClass = 'task-check';
+        let checkMark = '';
+        if (item.done) {
+            checkClass = 'task-check done';
+            checkMark = '✓';
+        }
+
+        let pin = null;
+        if (item.pinned) {
+            pin = <span className="pin" aria-label="Pinned">★</span>;
+        }
+
+        let due = null;
+        if (item.dueLabel) {
+            let dueClass = 'task-due';
+
+            if (item.dueSoon) {
+                dueClass = 'task-due soon';
+            }
+
+            due = <span className={dueClass}>{item.dueLabel}</span>;
+        }
+
         return (
             <div className="task-row" key={item.id}>
-                <span className="task-check"></span>
+                <span className={checkClass}>{checkMark}</span>
 
                 <div>
                     <p className="task-name">{item.name}</p>
                     <p className="task-meta">{item.meta}</p>
                 </div>
-
-                <span className="task-due">
-                    {item.dueLabel}
-                </span>
+                {pin}
+                {due}
             </div>
         );
     });
@@ -40,7 +61,7 @@ export default function TodayFocus(props) {
             </div>
 
             <div className="task-list">
-               {rows}
+                {rows}
             </div>
         </section>
     );
