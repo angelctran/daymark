@@ -20,7 +20,7 @@ function WeeklySummaryPage() {
       <div className="page-intro">
         <p className="eyebrow">POSTED SUNDAY · OCTOBER 12 – 18</p>
         <h1 id="weekly-title">Your week in review</h1>
-        <p>A gentle look back at last week's check-ins and reflections. A new summary is posted every Sunday.</p>
+        <p>A look back at last week's check-ins and reflections. A new summary is posted every Sunday.</p>
       </div>
       <div className="summary-stats">
         {statArray}
