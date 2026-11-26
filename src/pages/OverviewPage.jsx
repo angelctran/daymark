@@ -28,7 +28,6 @@ function OverviewPage() {
       <section className="today" id="dashboard" aria-labelledby="dashboard-title">
         <div className="greeting-row">
           <div>
-            <p className="eyebrow">YOUR WEDNESDAY OVERVIEW</p>
             <h1 id="dashboard-title">
               Good morning, Angel
               <img className="greeting-bunny" src="/img/bunny.png" alt="a brown bunny" />

@@ -20,26 +20,26 @@ function TodayFocus(props) {
     });
 
     return (
-        <section class="panel panel-pad" aria-labelledby="today-tasks-title">
-            <div class="panel-heading">
+        <section className="panel panel-pad" aria-labelledby="today-tasks-title">
+            <div className="panel-heading">
                 <h2 id="today-tasks-title">Today's focus</h2>
             </div>
-            <div class="progress-card">
-                <div class="progress-top">
+            <div className="progress-card">
+                <div className="progress-top">
                     <div>
-                        <p class="progress-title">Completed Today</p>
+                        <p className="progress-title">Completed Today</p>
                     </div>
-                    <span class="progress-count">
+                    <span className="progress-count">
                         3
-                        <span class="progress-denominator">/ 5</span>
+                        <span className="progress-denominator">/ 5</span>
                     </span>
                 </div>
-                <div class="progress-track" role="img" aria-label="Three of five tasks complete">
-                    <div class="progress-fill"></div>
+                <div className="progress-track" role="img" aria-label="Three of five tasks complete">
+                    <div className="progress-fill"></div>
                 </div>
             </div>
 
-            <div class="task-list">
+            <div className="task-list">
                {rows}
             </div>
         </section>
