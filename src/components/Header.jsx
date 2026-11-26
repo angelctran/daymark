@@ -1,18 +1,18 @@
-function Header() {
+export default function Header(props) {
+  const headerData = props.info;
+
   return (
-    <header className="topbar">
+    <div className="topbar">
       <div className="topbar-date">
-        <strong>Wednesday</strong>, October 21
+        <strong>{headerData.dayName}</strong>, {headerData.dateText}
       </div>
       <div className="topbar-right">
         <a className="icon-button" href="#reminders" aria-label="Open reminders">
           ♧
-          <span className="reminder-badge">3</span>
+          <span className="reminder-badge">{headerData.reminderCount}</span>
         </a>
-        <span className="avatar">AT</span>
+        <span className="avatar" aria-label={headerData.fullName}>{headerData.initials}</span>
       </div>
-    </header>
-  );
+    </div>
+  )
 }
-
-export default Header;
