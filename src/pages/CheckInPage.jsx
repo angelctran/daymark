@@ -1,21 +1,5 @@
 import { useState } from 'react';
 
-const WEEK_DAYS = [
-  { name: "Mon", date: 19, done: 4 },
-  { name: "Tue", date: 20, done: 2 },
-  { name: "Wed", date: 21, done: 3, isToday: true },
-  { name: "Thu", date: 22 },
-  { name: "Fri", date: 23 },
-  { name: "Sat", date: 24 },
-  { name: "Sun", date: 25 }
-];
-
-const DONE_TODAY = [
-  "Read chapter 4 · INFO 340",
-  "Sent a note to my project group · INFO 340",
-  "Took a real lunch break"
-];
-
 const MOODS = [
   { value: "good", face: "☻", label: "Pretty good" },
   { value: "steady", face: "☼", label: "Steady" },
@@ -51,26 +35,6 @@ function CheckInPage() {
     setSaved(true);
   }
 
-  const dayArray = WEEK_DAYS.map((day) => {
-    let className = "day";
-    if (day.isToday) {
-      className = "day today-day";
-    }
-
-    return (
-      <div key={day.name} className={className}>
-        <span className="day-name">{day.name}</span>
-        <span className="day-date">{day.date}</span>
-        {day.done !== undefined && <span className="day-count">{day.done} done</span>}
-        {day.isToday && <span className="sr-only">Today</span>}
-      </div>
-    );
-  });
-
-  const doneArray = DONE_TODAY.map((task) => {
-    return <li key={task}>{task}</li>;
-  });
-
   const moodArray = MOODS.map((option) => {
     return (
       <label key={option.value} className="mood-option">
@@ -94,20 +58,6 @@ function CheckInPage() {
         <h1 id="checkin-title">How are you, really?</h1>
       </div>
       <div className="panel panel-pad checkin-panel">
-
-        <div className="checkin-summary">
-          <div className="panel-heading">
-            <h2>Your week so far</h2>
-            <span className="task-due soon">{DONE_TODAY.length} tasks done today</span>
-          </div>
-          <div className="week-days" aria-label="Tasks completed each day this week">
-            {dayArray}
-          </div>
-          <p className="done-title">Completed today</p>
-          <ul className="done-list">
-            {doneArray}
-          </ul>
-        </div>
 
         <fieldset className="mood-fieldset">
           <legend>Pick the feeling that's closest</legend>
