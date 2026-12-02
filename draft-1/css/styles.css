@@ -178,12 +178,6 @@ a {
   margin-left: 8px;
   vertical-align: middle;
 }
-.post-img {
-  display: block;
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
 .streak {
   display: flex;
   gap: 11px;
@@ -352,11 +346,6 @@ h3 {
 }
 
 /* ---------- [app.css] Dashboard panels ---------- */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
 .panel {
   min-width: 0;
   border: 1px solid var(--line);
@@ -542,51 +531,7 @@ h3 {
   background: var(--yellow);
 }
 
-/* ---------- [app.css] Check-in teaser and reminder ---------- */
-.checkin-teaser {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 0;
-  overflow: hidden;
-  padding: 19px;
-  border: 1px solid #f0e7d2;
-  border-radius: 8px;
-  background: #fffaf0;
-}
-.checkin-teaser > * {
-  grid-column: 1;
-}
-.checkin-teaser .text-link {
-  line-height: 21.7px;
-}
-.checkin-teaser::after {
-  content: "✿";
-  grid-column: 2;
-  grid-row: 1 / span 5;
-  justify-self: end;
-  align-self: start;
-  margin: -16px -5px 0 0;
-  color: #eddfbb;
-  font-size: 54px;
-  transform: rotate(14deg);
-}
-.teaser-kicker {
-  margin: 0 0 7px;
-  color: #a88543;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.checkin-teaser h3 {
-  max-width: 190px;
-  margin-bottom: 5px;
-  font-size: 17px;
-}
-.checkin-teaser p {
-  max-width: 210px;
-  margin-bottom: 12px;
-  color: #817966;
-  font-size: 11px;
-}
+/* ---------- [app.css] reminder ---------- */
 .reminder {
   display: flex;
   gap: 11px;
@@ -702,22 +647,6 @@ h3 {
   display: block;
   color: var(--muted);
   font-size: 9px;
-}
-.course-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #78a38b;
-}
-.course-dot.coral {
-  background: #d78874;
-}
-.course-dot.blue {
-  background: #83a6ad;
-}
-.course-dot.yellow {
-  background: #d8b55d;
 }
 .table-cell {
   color: #68756d;
@@ -1262,9 +1191,6 @@ button.day:focus-visible {
   .main {
     padding: 0 42px 64px;
   }
-  .dashboard-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.9fr);
-  }
   .table-head,
   .table-task {
     grid-template-columns: minmax(0, 1fr) 115px 115px 65px 45px;
@@ -1296,13 +1222,9 @@ button.day:focus-visible {
 .add-task h3 {
   margin-bottom: 2px;
 }
-.add-task-lede,
 .add-task-hint {
   color: var(--muted);
   font-size: 12px;
-}
-.add-task-lede {
-  margin-bottom: 16px;
 }
 .add-task-hint {
   margin-bottom: 14px;
@@ -1354,26 +1276,6 @@ button.day:focus-visible {
   align-items: center;
   min-height: 100vh;
   padding: 16px;
-}
-
-/* App name above the card */
-.auth-header {
-  width: min(880px, 100%);
-  padding: 4px 0 16px;
-}
-.auth-header .brand {
-  margin: 0;
-}
-
-/* Copyright line below the card */
-.auth-footer {
-  padding-top: 20px;
-  color: #5f6b64;
-  font-size: 12px;
-  text-align: center;
-}
-.auth-footer p {
-  margin: 0;
 }
 
 /* ---------- [auth.css] 2. Login card ---------- */
@@ -1469,26 +1371,11 @@ button.day:focus-visible {
   padding: 12px 22px;
 }
 
-.form-link {
-  margin: 18px 0 0;
-  color: #5f6b64;
-  font-size: 14px;
-  text-align: center;
-}
-.form-link a {
-  color: var(--green-dark);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 /* ---------- [auth.css] 5. Desktop size ---------- */
 /* On larger screens, put the welcome panel and form side by side. */
 @media (min-width: 701px) {
   .auth-body {
     padding: 24px 20px;
-  }
-  .auth-header {
-    padding-bottom: 20px;
   }
   .auth-card {
     grid-template-columns: 1fr 1fr;
@@ -1504,25 +1391,7 @@ button.day:focus-visible {
   }
 }
 
-
-/* #########################################################
-   4. FROM timer.css  (timer page; file name assumed)
-   NOTE: the original had a global `* { margin:0; padding:0 }`
-   and global `body { display:flex }` rules. In one shared file
-   those would change every other page, so they are scoped to
-   <body class="timer-body"> here. Add that class to the timer
-   page's <body> tag.
-   Needs the Sniglet and Press Start 2P fonts and Material
-   Symbols Outlined loaded in the timer page's HTML.
-   ######################################################### */
-
 /* ---------- [timer.css] Page layout ---------- */
-/* :where() keeps this reset at zero specificity, like the old `*` rule */
-:where(.timer-body) * {
-  margin: 0;
-  padding: 0;
-}
-
 .timer-body {
   display: flex;
   flex-direction: column;
@@ -1625,13 +1494,6 @@ button.day:focus-visible {
 
 /* ---------- [timer.css] Larger screens ---------- */
 @media (min-width: 681px) {
-  .timer-body {
-    flex-direction: row;
-  }
-
-  .timer-body .sidebar {
-    flex: 0 0 232px;
-  }
   
   .timer-box {
     padding: 28px;
