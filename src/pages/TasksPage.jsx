@@ -60,7 +60,7 @@ function TaskItem(props) {
 
 }
 
-function CreateTaskPage() {
+export default function TasksPage() {
 
   const [tasks, setTasks] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -169,4 +169,3 @@ function CreateTaskPage() {
 
 }
 
-export default CreateTaskPage

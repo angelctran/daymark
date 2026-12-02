@@ -6,9 +6,9 @@ import LoginPage from './pages/LoginPage.jsx';
 import OverviewPage from './pages/OverviewPage.jsx';
 import CheckInPage from './pages/CheckInPage.jsx';
 import PomodoroPage from './pages/PomodoroPage.jsx';
-import CreateTaskPage from './pages/CreateTaskPage.jsx';
+import TasksPage from './pages/TasksPage.jsx';
 import WeeklySummaryPage from './pages/WeeklySummaryPage.jsx';
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet } from 'react-router';
 
 const TOPBAR = {
   dayName: 'Wednesday',
@@ -52,7 +52,7 @@ function App() {
         <Route path="/overview" element={<OverviewPage />} />
         <Route path="/check-in" element={<CheckInPage />} />
         <Route path="/timer" element={<PomodoroPage />} />
-        <Route path="/create-task" element={<CreateTaskPage />} />
+        <Route path="/create-task" element={<TasksPage />} />
         <Route path="/weekly-summary" element={<WeeklySummaryPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" />} />
