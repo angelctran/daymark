@@ -1,4 +1,5 @@
 import Header from './components/Header.jsx';
+import Reminders from './components/Reminders.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Footer from './components/Footer.jsx';
 import LoginPage from './pages/LoginPage.jsx';
@@ -17,6 +18,12 @@ const TOPBAR = {
   fullName: 'Angel Tran',
 };
 
+const REMINDERS = [
+  { id: 1, icon: '♧', title: 'Research summary · Due tomorrow', text: 'INFO 340.' },
+  { id: 2, icon: '♧', title: 'Lab worksheet · Due Friday', text: 'CHEM 142. Questions 1-8, about 30 minutes.' },
+  { id: 3, icon: '♡', title: 'Daily check-in', text: "You haven't checked in today.", linkText: 'Check in now →', linkTo: '/check-in' },
+];
+
 function AppLayout() {
 
   return (
@@ -24,6 +31,7 @@ function AppLayout() {
       <Sidebar />
       <div className="main">
         <Header info={TOPBAR}/>
+        <Reminders reminders={REMINDERS}/>
         <main>
           <Outlet />
         </main>

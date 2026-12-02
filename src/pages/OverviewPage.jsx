@@ -1,6 +1,5 @@
 import TodayFocus from '../components/TodayFocus.jsx';
 import Week from '../components/Week.jsx';
-import Reminders from '../components/Reminders.jsx';
 
 // Hard-coded data for now passed to the components as props
 const tasks= [
@@ -19,12 +18,6 @@ const weekDays= [
   { name: 'Fri', date: 23, dot: 'green' },
   { name: 'Sat', date: 24, dot: null },
   { name: 'Sun', date: 25, dot: 'yellow' },
-];
-
-const REMINDERS = [
-  { id: 1, icon: '♧', title: 'Research summary · Due tomorrow', text: 'INFO 340.' },
-  { id: 2, icon: '♧', title: 'Lab worksheet · Due Friday', text: 'CHEM 142. Questions 1-8, about 30 minutes.' },
-  { id: 3, icon: '♡', title: 'Daily check-in', text: "You haven't checked in today.", linkText: 'Check in now →', linkTo: '/check-in' },
 ];
 
 function OverviewPage() {
@@ -46,8 +39,6 @@ function OverviewPage() {
       <TodayFocus tasks={ tasks } progress={ progress } />
       
       <Week weekDays={ weekDays } />
-
-      <Reminders reminders={REMINDERS} />
     </>
   )
 }
