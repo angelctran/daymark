@@ -48,6 +48,7 @@ function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route element={<AppLayout />}>
+        <Route index element={<OverviewPage />} />
         <Route path="/overview" element={<OverviewPage />} />
         <Route path="/check-in" element={<CheckInPage />} />
         <Route path="/timer" element={<PomodoroPage />} />
