@@ -18,7 +18,7 @@ function DayReflection(props) {
   return (
     <div className="day-reflection" aria-live="polite">
       <p className="done-title">
-        {day.fullName}, October {day.date}
+        {day.fullName}, {day.monthName} {day.date}
       </p>
       {content}
     </div>

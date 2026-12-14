@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { getDatabase, ref, onValue } from 'firebase/database';
 import StatCard from '../components/StatCard.jsx';
 import MoodDay from '../components/MoodDay.jsx';
 import DayReflection from '../components/DayReflection.jsx';
@@ -11,22 +12,50 @@ const MOOD_INFO = {
   "a-lot": { face: "☹", label: "It's a lot" }
 };
 
-// Mood and reflection from each day's check-in last week (null = no check-in)
-const WEEK_MOODS = [
-  { name: "Mon", fullName: "Monday", date: 12, mood: "steady",
-    reflection: "Starting with the reading first so the rest of the day feels lighter." },
-  { name: "Tue", fullName: "Tuesday", date: 13, mood: "good",
-    reflection: "Finished the problem set before noon. Keeping the afternoon free for a walk." },
-  { name: "Wed", fullName: "Wednesday", date: 14, mood: "steady",
-    reflection: "Splitting the proposal into small parts and doing one at a time." },
-  { name: "Thu", fullName: "Thursday", date: 15, mood: "a-lot",
-    reflection: "Lab report is due tomorrow. Taking a short break, then doing just the methods section." },
-  { name: "Fri", fullName: "Friday", date: 16, mood: "steady",
-    reflection: "Lab is turned in. Planning to rest tonight and not open my laptop." },
-  { name: "Sat", fullName: "Saturday", date: 17, mood: null, reflection: null },
-  { name: "Sun", fullName: "Sunday", date: 18, mood: "tired",
-    reflection: "Laundry and a call home today. Want to start next week's reading a day earlier." }
-];
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"];
+
+// Builds the last 7 days (ending today), filling in each day's check-in from the database.
+// If there were several check-ins on one day, the most recent one is used.
+function buildWeek(checkins) {
+  const week = [];
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const checkinsThatDay = checkins.filter((checkin) => {
+      return new Date(checkin.timestamp).toDateString() === date.toDateString();
+    });
+    const latest = checkinsThatDay.sort((a, b) => b.timestamp - a.timestamp)[0];
+
+    week.push({
+      name: DAY_NAMES[date.getDay()].slice(0, 3),
+      fullName: DAY_NAMES[date.getDay()],
+      monthName: MONTH_NAMES[date.getMonth()],
+      date: date.getDate(),
+      mood: latest ? latest.mood : null,
+      reflection: latest ? latest.reflection : null
+    });
+  }
+  return week;
+}
+
+// Finds the mood picked most often this week
+function findMostCommonMood(week) {
+  const counts = {};
+  week.forEach((day) => {
+    if (day.mood !== null) {
+      counts[day.mood] = (counts[day.mood] || 0) + 1;
+    }
+  });
+  const moods = Object.keys(counts);
+  if (moods.length === 0) {
+    return "—";
+  }
+  const topMood = moods.reduce((best, mood) => (counts[mood] > counts[best] ? mood : best));
+  return MOOD_INFO[topMood].label;
+}
 
 // Tasks finished last week, grouped by course
 const WINS_BY_COURSE = [
@@ -62,24 +91,46 @@ const WINS_BY_COURSE = [
 ];
 
 const totalTasks = WINS_BY_COURSE.reduce((total, group) => total + group.tasks.length, 0);
-const daysCheckedIn = WEEK_MOODS.filter((day) => day.mood !== null).length;
-
-const WEEK_STATS = [
-  { number: String(totalTasks), label: "tasks completed" },
-  { number: daysCheckedIn + " / 7", label: "days checked in" },
-  { number: "Steady", label: "most common mood" }
-];
-
 function WeeklySummaryPage() {
 
-  const [selectedDayName, setSelectedDayName] = useState("Sun");
-  const selectedDay = WEEK_MOODS.find((day) => day.name === selectedDayName);
+  const [checkins, setCheckins] = useState([]);
 
-  const statArray = WEEK_STATS.map((stat) => {
+  // Listen to the saved check-ins in the database; updates live when a new one is saved
+  useEffect(() => {
+    const db = getDatabase();
+    const checkinsRef = ref(db, 'checkins');
+
+    const unsubscribe = onValue(checkinsRef, (snapshot) => {
+      const data = snapshot.val() || {};
+      const list = Object.keys(data).map((key) => {
+        return { id: key, ...data[key] };
+      });
+      setCheckins(list);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const week = buildWeek(checkins);
+  const daysCheckedIn = week.filter((day) => day.mood !== null).length;
+
+  const weekStats = [
+    { number: String(totalTasks), label: "tasks completed" },
+    { number: daysCheckedIn + " / 7", label: "days checked in" },
+    { number: findMostCommonMood(week), label: "most common mood" }
+  ];
+
+  const [selectedDayName, setSelectedDayName] = useState(week[6].name);
+  const selectedDay = week.find((day) => day.name === selectedDayName);
+
+  const firstDay = week[0];
+  const lastDay = week[6];
+
+  const statArray = weekStats.map((stat) => {
     return <StatCard key={stat.label} number={stat.number} label={stat.label} />;
   });
 
-  const moodDayArray = WEEK_MOODS.map((day) => {
+  const moodDayArray = week.map((day) => {
     return (
       <MoodDay
         key={day.name}
@@ -98,9 +149,11 @@ function WeeklySummaryPage() {
   return (
     <section className="today" aria-labelledby="weekly-title">
       <div className="page-intro">
-        <p className="eyebrow">POSTED SUNDAY · OCTOBER 12 – 18</p>
+        <p className="eyebrow">
+          LAST 7 DAYS · {firstDay.monthName.toUpperCase()} {firstDay.date} – {lastDay.monthName.toUpperCase()} {lastDay.date}
+        </p>
         <h1 id="weekly-title">Your week in review</h1>
-        <p>A look back at last week's check-ins and reflections. A new summary is posted every Sunday.</p>
+        <p>A look back at your check-ins and reflections from the past seven days.</p>
       </div>
 
       <div className="summary-stats">
