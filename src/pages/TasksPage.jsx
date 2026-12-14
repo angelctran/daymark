@@ -32,22 +32,20 @@ function TaskItem(props) {
       <button
         type="button"
         className={task.done ? 'task-check done' : 'task-check'}
-        style={{ padding: 0, background: task.done ? undefined : 'transparent', cursor: 'pointer' }}
         aria-label={task.done ? 'Mark ' + task.title + ' as not done' : 'Mark ' + task.title + ' as done'}
         onClick={() => onToggleDone(task.id)}
       >
         {task.done ? '✓' : ''}
       </button>
       <div>
-        <p className="task-name" style={{ textDecoration: task.done ? 'line-through' : 'none' }}>{task.title}</p>
+        <p className={task.done ? 'task-name done' : 'task-name'}>{task.title}</p>
         {task.course && <p className="task-meta">{task.course}</p>}
       </div>
-      <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <span className="task-actions">
         {task.due && <span className="task-due soon">{task.due}</span>}
         <button
           type="button"
-          className="pin"
-          style={{ padding: 0, border: 0, background: 'none', cursor: 'pointer', color: task.pinned ? undefined : '#c4cbc5' }}
+          className={task.pinned ? 'pin pin-button' : 'pin pin-button unpinned'}
           aria-label={task.pinned ? 'Unpin ' + task.title : 'Pin ' + task.title}
           aria-pressed={task.pinned}
           onClick={() => onTogglePin(task.id)}
@@ -114,7 +112,6 @@ export default function TasksPage() {
         key={name}
         type="button"
         className={filter === name ? 'filter selected' : 'filter'}
-        style={{ cursor: 'pointer' }}
         aria-pressed={filter === name}
         onClick={() => setFilter(name)}
       >
@@ -155,14 +152,14 @@ export default function TasksPage() {
         </button>
       </form>
 
-      <div className="filter-row" aria-label="Task filters">
+      <div className="filter-row">
         {filterButtons}
       </div>
 
       <div className="panel panel-pad">
         {taskItems.length > 0
-          ? <div className="task-list" style={{ marginTop: 0 }}>{taskItems}</div>
-          : <p className="task-meta" style={{ margin: 0 }}>Nothing here yet. Add a task above.</p>}
+          ? <div className="task-list no-top-margin">{taskItems}</div>
+          : <p className="task-meta empty-note">Nothing here yet. Add a task above.</p>}
       </div>
     </section>
   )

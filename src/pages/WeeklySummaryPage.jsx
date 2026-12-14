@@ -165,7 +165,7 @@ function WeeklySummaryPage() {
           <h2>Your mood across the week</h2>
           <span className="stat-label">Tap a day to see your reflection</span>
         </div>
-        <div className="week-days" aria-label="Mood picked at each day's check-in">
+        <div className="week-days">
           {moodDayArray}
         </div>
         <DayReflection day={selectedDay} moodInfo={MOOD_INFO[selectedDay.mood]} />

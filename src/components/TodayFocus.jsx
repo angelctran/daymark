@@ -12,7 +12,7 @@ export default function TodayFocus(props) {
 
         let pin = null;
         if (item.pinned) {
-            pin = <span className="pin" aria-label="Pinned">★</span>;
+            pin = <span className="pin"><span aria-hidden="true">★</span><span className="sr-only">Pinned</span></span>;
         }
 
         let due = null;

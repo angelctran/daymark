@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { initializeApp } from 'firebase/app'
 import App from './App.jsx'
-import '../draft-1/css/styles.css'
+import './styles.css'
 
 const firebaseConfig = {
   apiKey: "AIzaSyBRjalWa3KBqfNbYUz0lBCCYfZq1lIIuqU",

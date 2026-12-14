@@ -29,7 +29,7 @@ export default function Week(props) {
                     <h2 id="week-title">A little look ahead</h2>
                 </div>
             </div>
-            <div className="week-days" aria-label="Weekly assignment overview">
+            <div className="week-days">
                 {rows}
             </div>
         </div>

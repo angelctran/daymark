@@ -7,11 +7,18 @@ export default function Header(props) {
         <strong>{headerData.dayName}</strong>, {headerData.dateText}
       </div>
       <div className="topbar-right">
-        <a className="icon-button" href="#reminders" aria-label="Open reminders">
+        <a
+          className="icon-button"
+          href="#reminders"
+          aria-label={"Open reminders, " + headerData.reminderCount + " new"}
+        >
           ♧
           <span className="reminder-badge">{headerData.reminderCount}</span>
         </a>
-        <span className="avatar" aria-label={headerData.fullName}>{headerData.initials}</span>
+        <span className="avatar">
+          <span aria-hidden="true">{headerData.initials}</span>
+          <span className="sr-only">{headerData.fullName}</span>
+        </span>
       </div>
     </div>
   )
