@@ -1,13 +1,14 @@
 import Header from './components/Header.jsx';
+import Reminders from './components/Reminders.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Footer from './components/Footer.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import OverviewPage from './pages/OverviewPage.jsx';
 import CheckInPage from './pages/CheckInPage.jsx';
 import PomodoroPage from './pages/PomodoroPage.jsx';
-import CreateTaskPage from './pages/CreateTaskPage.jsx';
+import TasksPage from './pages/TasksPage.jsx';
 import WeeklySummaryPage from './pages/WeeklySummaryPage.jsx';
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet } from 'react-router';
 
 const TOPBAR = {
   dayName: 'Wednesday',
@@ -17,6 +18,12 @@ const TOPBAR = {
   fullName: 'Angel Tran',
 };
 
+const REMINDERS = [
+  { id: 1, icon: '♧', title: 'Research summary · Due tomorrow', text: 'INFO 340.' },
+  { id: 2, icon: '♧', title: 'Lab worksheet · Due Friday', text: 'CHEM 142. Questions 1-8, about 30 minutes.' },
+  { id: 3, icon: '♡', title: 'Daily check-in', text: "You haven't checked in today.", linkText: 'Check in now →', linkTo: '/check-in' },
+];
+
 function AppLayout() {
 
   return (
@@ -24,6 +31,7 @@ function AppLayout() {
       <Sidebar />
       <div className="main">
         <Header info={TOPBAR}/>
+        <Reminders reminders={REMINDERS}/>
         <main>
           <Outlet />
         </main>
@@ -40,10 +48,11 @@ function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route element={<AppLayout />}>
+        <Route index element={<OverviewPage />} />
         <Route path="/overview" element={<OverviewPage />} />
         <Route path="/check-in" element={<CheckInPage />} />
         <Route path="/timer" element={<PomodoroPage />} />
-        <Route path="/create-task" element={<CreateTaskPage />} />
+        <Route path="/create-task" element={<TasksPage />} />
         <Route path="/weekly-summary" element={<WeeklySummaryPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" />} />

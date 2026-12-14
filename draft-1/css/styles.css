@@ -178,12 +178,6 @@ a {
   margin-left: 8px;
   vertical-align: middle;
 }
-.post-img {
-  display: block;
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
 .streak {
   display: flex;
   gap: 11px;
@@ -352,11 +346,6 @@ h3 {
 }
 
 /* ---------- [app.css] Dashboard panels ---------- */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
 .panel {
   min-width: 0;
   border: 1px solid var(--line);
@@ -542,51 +531,7 @@ h3 {
   background: var(--yellow);
 }
 
-/* ---------- [app.css] Check-in teaser and reminder ---------- */
-.checkin-teaser {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 0;
-  overflow: hidden;
-  padding: 19px;
-  border: 1px solid #f0e7d2;
-  border-radius: 8px;
-  background: #fffaf0;
-}
-.checkin-teaser > * {
-  grid-column: 1;
-}
-.checkin-teaser .text-link {
-  line-height: 21.7px;
-}
-.checkin-teaser::after {
-  content: "✿";
-  grid-column: 2;
-  grid-row: 1 / span 5;
-  justify-self: end;
-  align-self: start;
-  margin: -16px -5px 0 0;
-  color: #eddfbb;
-  font-size: 54px;
-  transform: rotate(14deg);
-}
-.teaser-kicker {
-  margin: 0 0 7px;
-  color: #a88543;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.checkin-teaser h3 {
-  max-width: 190px;
-  margin-bottom: 5px;
-  font-size: 17px;
-}
-.checkin-teaser p {
-  max-width: 210px;
-  margin-bottom: 12px;
-  color: #817966;
-  font-size: 11px;
-}
+/* ---------- [app.css] reminder ---------- */
 .reminder {
   display: flex;
   gap: 11px;
@@ -702,22 +647,6 @@ h3 {
   display: block;
   color: var(--muted);
   font-size: 9px;
-}
-.course-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #78a38b;
-}
-.course-dot.coral {
-  background: #d78874;
-}
-.course-dot.blue {
-  background: #83a6ad;
-}
-.course-dot.yellow {
-  background: #d8b55d;
 }
 .table-cell {
   color: #68756d;
@@ -1087,14 +1016,6 @@ button.day:focus-visible {
   color: var(--muted);
   font-weight: 400;
 }
-@media (min-width: 681px) {
-  .wins-groups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .day-mood-label {
-    font-size: 9px;
-  }
-}
 
 /* ---------- [app.css] Utilities ---------- */
 .sr-only {
@@ -1117,160 +1038,6 @@ button.day:focus-visible {
 }
 .image-credits a {
   text-decoration: underline;
-}
-
-/* ---------- [app.css] Larger screens ---------- */
-/* Mobile-first: everything above is the phone layout, and these
-   queries only add what changes as the screen grows. */
-
-/* Tablet and up: sidebar moves to the left */
-@media (min-width: 681px) {
-  .app {
-    display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
-  }
-  .sidebar {
-    padding: 30px 18px 20px;
-    overflow-y: auto;
-    border-right: 1px solid var(--line);
-    border-bottom: 0;
-  }
-  .brand {
-    margin: 0 0 42px 8px;
-    font-size: 22px;
-  }
-  .brand-mark {
-    width: 27px;
-    height: 27px;
-  }
-  .nav-label,
-  .sidebar-bottom {
-    display: block;
-  }
-  .nav-list {
-    display: grid;
-    gap: 5px;
-    overflow-x: visible;
-    scrollbar-width: auto;
-  }
-  .nav-link {
-    flex: 0 1 auto;
-    gap: 12px;
-    min-height: 42px;
-    padding: 0 11px;
-    font-size: 13px;
-  }
-  .nav-icon {
-    width: 19px;
-    font-size: 16px;
-  }
-  .nav-number {
-    display: inline;
-  }
-  .main {
-    padding: 0 25px 64px;
-  }
-  .topbar {
-    min-height: 76px;
-  }
-  .topbar-date {
-    font-size: 12px;
-  }
-  .icon-button {
-    width: 36px;
-    height: 36px;
-  }
-  .topbar-right .avatar {
-    width: 34px;
-    height: 34px;
-  }
-  .today {
-    padding-top: 30px;
-  }
-  .greeting-row {
-    align-items: end;
-  }
-  .greeting-row .primary-link {
-    min-height: 39px;
-    padding: 0 15px;
-    font-size: 12px;
-    white-space: normal;
-  }
-  h1 {
-    font-size: clamp(24px, 3vw, 32px);
-  }
-  .dashboard-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(205px, 0.8fr);
-    gap: 18px;
-  }
-  .panel-pad {
-    padding: 20px;
-  }
-  .week-days {
-    gap: 7px;
-  }
-  .day {
-    min-height: 89px;
-    padding: 9px 5px;
-  }
-  .day-name {
-    font-size: 9px;
-  }
-  .day-date {
-    font-size: 13px;
-  }
-  .page-section {
-    padding-top: 57px;
-  }
-  .table {
-    overflow: hidden;
-  }
-  .table-head,
-  .table-task {
-    grid-template-columns: minmax(0, 1fr) 88px 92px 57px 35px;
-    gap: 8px;
-    padding: 12px 11px;
-  }
-  .table-head {
-    display: grid;
-  }
-  .table-title {
-    grid-column: auto;
-  }
-  .table-cell::before {
-    content: none;
-  }
-  .edit-label {
-    justify-self: auto;
-  }
-  .mood-options {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .mood-option {
-    min-height: 105px;
-  }
-  .summary-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Desktop: wider sidebar, roomier content */
-@media (min-width: 901px) {
-  .app {
-    grid-template-columns: 232px minmax(0, 1fr);
-  }
-  .main {
-    padding: 0 42px 64px;
-  }
-  .dashboard-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.9fr);
-  }
-  .table-head,
-  .table-task {
-    grid-template-columns: minmax(0, 1fr) 115px 115px 65px 45px;
-    gap: 12px;
-    padding: 12px 16px;
-  }
 }
 
 /* Respect the "reduce motion" setting (applies to every page) */
@@ -1296,18 +1063,11 @@ button.day:focus-visible {
 .add-task h3 {
   margin-bottom: 2px;
 }
-.add-task-lede,
 .add-task-hint {
+  margin-bottom: 14px;
   color: var(--muted);
   font-size: 12px;
 }
-.add-task-lede {
-  margin-bottom: 16px;
-}
-.add-task-hint {
-  margin-bottom: 14px;
-}
-
 /* One column on phones */
 .add-task-grid {
   display: grid;
@@ -1329,18 +1089,6 @@ button.day:focus-visible {
   white-space: nowrap;
 }
 
-/* ---------- [tasks.css] 3. Larger screens ---------- */
-/* Two columns, with the task name spanning the full width. */
-@media (min-width: 681px) {
-  .add-task-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .add-task-grid .wide {
-    grid-column: 1 / -1;
-  }
-}
-
-
 /* #########################################################
    3. FROM auth.css  (login page)
    Reuses colors from section 1, like var(--green), var(--line).
@@ -1354,26 +1102,6 @@ button.day:focus-visible {
   align-items: center;
   min-height: 100vh;
   padding: 16px;
-}
-
-/* App name above the card */
-.auth-header {
-  width: min(880px, 100%);
-  padding: 4px 0 16px;
-}
-.auth-header .brand {
-  margin: 0;
-}
-
-/* Copyright line below the card */
-.auth-footer {
-  padding-top: 20px;
-  color: #5f6b64;
-  font-size: 12px;
-  text-align: center;
-}
-.auth-footer p {
-  margin: 0;
 }
 
 /* ---------- [auth.css] 2. Login card ---------- */
@@ -1469,26 +1197,11 @@ button.day:focus-visible {
   padding: 12px 22px;
 }
 
-.form-link {
-  margin: 18px 0 0;
-  color: #5f6b64;
-  font-size: 14px;
-  text-align: center;
-}
-.form-link a {
-  color: var(--green-dark);
-  font-weight: 700;
-  text-decoration: underline;
-}
-
 /* ---------- [auth.css] 5. Desktop size ---------- */
 /* On larger screens, put the welcome panel and form side by side. */
 @media (min-width: 701px) {
   .auth-body {
     padding: 24px 20px;
-  }
-  .auth-header {
-    padding-bottom: 20px;
   }
   .auth-card {
     grid-template-columns: 1fr 1fr;
@@ -1504,31 +1217,7 @@ button.day:focus-visible {
   }
 }
 
-
-/* #########################################################
-   4. FROM timer.css  (timer page; file name assumed)
-   NOTE: the original had a global `* { margin:0; padding:0 }`
-   and global `body { display:flex }` rules. In one shared file
-   those would change every other page, so they are scoped to
-   <body class="timer-body"> here. Add that class to the timer
-   page's <body> tag.
-   Needs the Sniglet and Press Start 2P fonts and Material
-   Symbols Outlined loaded in the timer page's HTML.
-   ######################################################### */
-
 /* ---------- [timer.css] Page layout ---------- */
-/* :where() keeps this reset at zero specificity, like the old `*` rule */
-:where(.timer-body) * {
-  margin: 0;
-  padding: 0;
-}
-
-.timer-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
 .timer-page {
   display: flex;
   flex: 1;
@@ -1623,16 +1312,151 @@ button.day:focus-visible {
   font-size: 1.75rem;
 }
 
-/* ---------- [timer.css] Larger screens ---------- */
+/* ---------- [app.css] Larger screens ---------- */
+/* Mobile-first: everything above is the phone layout, and these
+   queries only add what changes as the screen grows. */
 @media (min-width: 681px) {
-  .timer-body {
-    flex-direction: row;
+/* Layout & sidebar - larger screens */
+  .app {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 30px 18px 20px;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  .brand {
+    margin: 0 0 42px 8px;
+    font-size: 22px;
+  }
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+  .nav-label,
+  .sidebar-bottom {
+    display: block;
+  }
+  .nav-list {
+    display: grid;
+    gap: 5px;
+    overflow-x: visible;
+    scrollbar-width: auto;
+  }
+  .nav-link {
+    flex: 0 1 auto;
+    gap: 12px;
+    min-height: 42px;
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  .nav-icon {
+    width: 19px;
+    font-size: 16px;
+  }
+  .nav-number {
+    display: inline;
+  }
+  .main {
+    padding: 0 25px 64px;
+  }
+  .topbar {
+    min-height: 76px;
+  }
+  .topbar-date {
+    font-size: 12px;
+  }
+  .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+  .topbar-right .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .today {
+    padding-top: 30px;
+  }
+  .greeting-row {
+    align-items: end;
+  }
+  .greeting-row .primary-link {
+    min-height: 39px;
+    padding: 0 15px;
+    font-size: 12px;
+    white-space: normal;
+  }
+  h1 {
+    font-size: clamp(24px, 3vw, 32px);
+  }
+  .panel-pad {
+    padding: 20px;
+  }
+  .week-days {
+    gap: 7px;
+  }
+  .day {
+    min-height: 89px;
+    padding: 9px 5px;
+  }
+  .day-name {
+    font-size: 9px;
+  }
+  .day-date {
+    font-size: 13px;
+  }
+  .page-section {
+    padding-top: 57px;
+  }
+  .table {
+    overflow: hidden;
+  }
+  .table-head,
+  .table-task {
+    grid-template-columns: minmax(0, 1fr) 88px 92px 57px 35px;
+    gap: 8px;
+    padding: 12px 11px;
+  }
+  .table-head {
+    display: grid;
+  }
+  .table-title {
+    grid-column: auto;
+  }
+  .table-cell::before {
+    content: none;
+  }
+  .edit-label {
+    justify-self: auto;
+  }
+  .mood-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mood-option {
+    min-height: 105px;
+  }
+  .summary-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .timer-body .sidebar {
-    flex: 0 0 232px;
+  /*Weekly Summary - larger screens */
+  .wins-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  
+  .day-mood-label {
+    font-size: 9px;
+  }
+/* Add task - Larger screens */
+  .add-task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .add-task-grid .wide {
+    grid-column: 1 / -1;
+  }
+
+/* Timer - Larger screens */
   .timer-box {
     padding: 28px;
   }
@@ -1660,5 +1484,21 @@ button.day:focus-visible {
   }
   .timer-box .material-symbols-outlined {
     font-size: 2.5rem;
+  }
+}
+
+/* Desktop: wider sidebar, roomier content */
+@media (min-width: 901px) {
+  .app {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+  .main {
+    padding: 0 42px 64px;
+  }
+  .table-head,
+  .table-task {
+    grid-template-columns: minmax(0, 1fr) 115px 115px 65px 45px;
+    gap: 12px;
+    padding: 12px 16px;
   }
 }
