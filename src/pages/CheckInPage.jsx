@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getDatabase, ref, push } from 'firebase/database';
 
 const MOODS = [
   { value: "good", face: "☻", label: "Pretty good" },
@@ -32,7 +33,21 @@ function CheckInPage() {
       return;
     }
     setError('');
-    setSaved(true);
+
+    const db = getDatabase();
+    const checkinsRef = ref(db, 'checkins');
+    push(checkinsRef, {
+      mood: mood,
+      reflection: reflection,
+      timestamp: Date.now()
+    })
+      .then(() => {
+        setSaved(true);
+      })
+      .catch((err) => {
+        setError('Could not save check-in: ' + err.message);
+        setSaved(false);
+      });
   }
 
   const moodArray = MOODS.map((option) => {
