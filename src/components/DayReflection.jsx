@@ -4,14 +4,11 @@ function DayReflection(props) {
   let content = (
     <p className="day-reflection-empty">You didn't check in this day.</p>
   );
-  if (moodInfo) {
+  if (moodInfo && day.reflection) {
+    content = <p className="day-reflection-note">{day.reflection}</p>;
+  } else if (moodInfo) {
     content = (
-      <>
-        <p className="day-reflection-mood">
-          <span aria-hidden="true">{moodInfo.face}</span> Feeling: {moodInfo.label}
-        </p>
-        <blockquote className="day-reflection-note">{day.reflection}</blockquote>
-      </>
+      <p className="day-reflection-empty">You checked in but didn't write a message.</p>
     );
   }
 

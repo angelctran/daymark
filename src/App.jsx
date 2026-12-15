@@ -253,7 +253,7 @@ function App() {
         <Route path="/timer" element={<PomodoroPage />} />
         <Route path="/create-task" element={<TasksPage taskData={taskData} />} />
         <Route path="/tasks/:taskId" element={<TaskDetailsPage taskData={taskData} />} />
-        <Route path="/weekly-summary" element={<WeeklySummaryPage taskData={taskData} />} />
+        <Route path="/weekly-summary" element={<WeeklySummaryPage />} />
       </Route>
       <Route path="*" element={<Navigate to={homePath} replace />} />
     </Routes>
