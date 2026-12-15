@@ -98,19 +98,6 @@ a {
     sans-serif;
   letter-spacing: -0.5px;
 }
-.brand-mark {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--green);
-  color: white;
-  font-size: 16px;
-}
-.brand-mark::before {
-  content: "✳";
-}
 .nav-label,
 .eyebrow {
   margin: 0 0 11px;
@@ -163,6 +150,9 @@ a {
   display: block;
   height: 60px;
   width: auto;
+}
+.auth-welcome .brand img {
+  height: 40px;
 }
 .greeting-bunny {
   display: inline-block;
@@ -1193,10 +1183,6 @@ button.day:focus-visible {
   .brand {
     margin: 0 0 42px 8px;
     font-size: 22px;
-  }
-  .brand-mark {
-    width: 27px;
-    height: 27px;
   }
   .nav-label,
   .sidebar-bottom {

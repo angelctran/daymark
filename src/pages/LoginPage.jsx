@@ -61,7 +61,7 @@ function LoginPage(props) {
       <main className="auth-card">
         <section className="auth-welcome">
           <Link className="brand" to="/login">
-            <span className="brand-mark" aria-hidden="true"></span>
+              <img src="/img/logo.png" alt="" />
             Daymark
           </Link>
           <h1>A kinder way to get things done.</h1>
