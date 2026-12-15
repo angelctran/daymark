@@ -50,18 +50,17 @@ function PomodoroPage() {
     setIsRunning(false);
   }
 
-  function resetTime(timerMode){
-    setMinutes(timerMode.minutes);
-    setSeconds(0);
-    setIsRunning(false);
-  }
+  function resetTimer(timerMode) {
+  setMinutes(timerMode.minutes);
+  setSeconds(0);
+  setIsRunning(false);
+}
 
-  
-  function handleModeClick(event) {
-    const newMode = MODES.find((timerMode) => timerMode.id === event.currentTarget.value);
-    setMode(newMode);
-    resetTimer(newMode);
-  }
+function handleModeClick(event) {
+  const newMode = MODES.find((timerMode) => timerMode.id === event.currentTarget.value);
+  setMode(newMode);
+  resetTimer(newMode);   
+}
 
   function renderModeButton(timerMode) {
     let buttonClass = 'timer-mode-button';
