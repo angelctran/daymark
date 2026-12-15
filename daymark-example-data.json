@@ -1,0 +1,43 @@
+{
+  "tasks": {
+    "demo-task-01": {
+      "title": "Check the Daymark task flow",
+      "course": "INFO 340",
+      "dueDate": "2026-12-14",
+      "done": false,
+      "pinned": true
+    },
+    "demo-task-02": {
+      "title": "Review the final draft checklist",
+      "course": "INFO 340",
+      "dueDate": "2026-12-13",
+      "done": true,
+      "pinned": false,
+      "completedAt": 1797200100000
+    },
+    "demo-task-03": {
+      "title": "Outline the next reading",
+      "course": "Personal",
+      "dueDate": "2026-12-16",
+      "done": false,
+      "pinned": false
+    }
+  },
+  "checkins": {
+    "demo-checkin-01": {
+      "mood": "tired",
+      "reflection": "I took a short break before reviewing my notes.",
+      "timestamp": 1797107400000
+    },
+    "demo-checkin-02": {
+      "mood": "steady",
+      "reflection": "I tested one feature at a time.",
+      "timestamp": 1797204600000
+    },
+    "demo-checkin-03": {
+      "mood": "good",
+      "reflection": "I'm starting with one task I can finish today.",
+      "timestamp": 1797271200000
+    }
+  }
+}
