@@ -4,7 +4,6 @@ import { getDatabase, ref, onValue } from 'firebase/database';
 import StatCard from '../components/StatCard.jsx';
 import MoodDay from '../components/MoodDay.jsx';
 import DayReflection from '../components/DayReflection.jsx';
-import WinsGroup from '../components/WinsGroup.jsx';
 
 const MOOD_INFO = {
   "good": { face: "☻", label: "Pretty good" },
@@ -31,7 +30,6 @@ function buildWeek(checkins) {
     const latest = checkinsThatDay.sort((a, b) => b.timestamp - a.timestamp)[0];
 
     week.push({
-      startTime: new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime(),
       name: DAY_NAMES[date.getDay()].slice(0, 3),
       fullName: DAY_NAMES[date.getDay()],
       monthName: MONTH_NAMES[date.getMonth()],
@@ -59,8 +57,7 @@ function findMostCommonMood(week) {
   return MOOD_INFO[topMood].label;
 }
 
-function WeeklySummaryPage(props) {
-  const { taskData } = props;
+function WeeklySummaryPage() {
   const [checkins, setCheckins] = useState([]);
 
   // Listen to the saved check-ins in the database; updates live when a new one is saved
@@ -84,16 +81,6 @@ function WeeklySummaryPage(props) {
 
   const firstDay = week[0];
   const lastDay = week[6];
-  const completedTasks = taskData.tasks.filter((task) => {
-    return task.done && task.completedAt >= firstDay.startTime && task.completedAt <= Date.now();
-  });
-  const winsByCourse = new Map();
-  completedTasks.forEach((task) => {
-    const course = task.course || 'No course';
-    if (!winsByCourse.has(course)) winsByCourse.set(course, []);
-    winsByCourse.get(course).push(task.title);
-  });
-  const totalTasks = completedTasks.length;
   const moodChartData = Object.keys(MOOD_INFO).map((mood) => {
     return {
       label: MOOD_INFO[mood].label,
@@ -102,7 +89,6 @@ function WeeklySummaryPage(props) {
   });
 
   const weekStats = [
-    { number: taskData.loading || taskData.error ? "—" : String(totalTasks), label: "tasks completed" },
     { number: daysCheckedIn + " / 7", label: "days checked in" },
     { number: findMostCommonMood(week), label: "most common mood" }
   ];
@@ -124,10 +110,6 @@ function WeeklySummaryPage(props) {
         onSelect={setSelectedDayName}
       />
     );
-  });
-
-  const winsArray = Array.from(winsByCourse).map(([course, tasks]) => {
-    return <WinsGroup key={course} course={course} tasks={tasks} />;
   });
 
   return (
@@ -169,20 +151,6 @@ function WeeklySummaryPage(props) {
         </section>
       )}
 
-      <div className="panel panel-pad weekly-panel">
-        <div className="panel-heading">
-          <h2>Wins this week</h2>
-          {!taskData.loading && !taskData.error && (
-            <span className="task-due soon">{totalTasks} tasks done</span>
-          )}
-        </div>
-        {taskData.loading && <p role="status">Loading completed tasks…</p>}
-        {taskData.error && <p role="alert">{taskData.error}</p>}
-        {!taskData.loading && !taskData.error && totalTasks === 0 && <p>No tasks completed in the last seven days.</p>}
-        <div className="wins-groups">
-          {winsArray}
-        </div>
-      </div>
     </section>
   )
 
