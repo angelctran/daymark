@@ -15,7 +15,7 @@ import WeeklySummaryPage from './pages/WeeklySummaryPage.jsx';
 import { Routes, Route, Navigate, Outlet } from 'react-router';
 
 // Used until the user saves their profile
-const EMPTY_PROFILE = { firstName: '', lastName: '', accountType: 'Student account' };
+const EMPTY_PROFILE = { firstName: '', lastName: '' };
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Builds the reminders from the tasks and check-ins saved in Firebase:
@@ -128,7 +128,7 @@ function AppLayout(props) {
     fullName: fullName,
   };
   // Shape that Christina's Sidebar already reads (displayName and email)
-  const sidebarUser = { displayName: fullName, email: user.email, accountType: profile.accountType };
+  const sidebarUser = { displayName: fullName, email: user.email };
 
   let popup = null;
   if (openPopup === 'reminders') {

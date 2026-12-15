@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { getDatabase, ref, set } from 'firebase/database';
 
-const ACCOUNT_TYPES = ['Student account', 'Teacher account', 'Personal account'];
-
 export default function ProfilePopup(props) {
   const { profile, userId, email, onClose, onSignOut, signingOut, signOutError } = props;
 
@@ -28,7 +26,7 @@ export default function ProfilePopup(props) {
 
     setSaving(true);
     setError('');
-    const newProfile = { firstName: firstName, lastName: lastName, accountType: formData.accountType };
+    const newProfile = { firstName: firstName, lastName: lastName };
     // Each user has their own profile under their account id
     set(ref(getDatabase(), 'users/' + userId + '/profile'), newProfile)
       .then(() => {
@@ -40,10 +38,6 @@ export default function ProfilePopup(props) {
         setError('Could not save your profile. Please try again.');
       });
   };
-
-  const typeOptions = ACCOUNT_TYPES.map((type) => {
-    return <option key={type} value={type}>{type}</option>;
-  });
 
   return (
     <section className="profile-popup" id="profile" aria-labelledby="profile-title">
@@ -75,18 +69,7 @@ export default function ProfilePopup(props) {
             onChange={handleChange}
           />
         </div>
-        <div className="field">
-          <label htmlFor="profile-account-type">Account type</label>
-          <select
-            id="profile-account-type"
-            name="accountType"
-            value={formData.accountType}
-            onChange={handleChange}
-          >
-            {typeOptions}
-          </select>
-        </div>
-
+        
         {error && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={saving}>
