@@ -13,7 +13,7 @@ import PomodoroPage from './pages/PomodoroPage.jsx';
 import TasksPage, { TaskDetailsPage } from './pages/TasksPage.jsx';
 import WeeklySummaryPage from './pages/WeeklySummaryPage.jsx';
 import { Routes, Route, Navigate, Outlet } from 'react-router';
-
+import NotFoundPage from './pages/NotFoundPage.jsx';
 // Used until the user saves their profile
 const EMPTY_PROFILE = { firstName: '', lastName: '' };
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -127,7 +127,6 @@ function AppLayout(props) {
     initials: initials,
     fullName: fullName,
   };
-  // Shape that Christina's Sidebar already reads (displayName and email)
   const sidebarUser = { displayName: fullName, email: user.email };
 
   let popup = null;
@@ -254,6 +253,7 @@ function App() {
         <Route path="/create-task" element={<TasksPage taskData={taskData} />} />
         <Route path="/tasks/:taskId" element={<TaskDetailsPage taskData={taskData} />} />
         <Route path="/weekly-summary" element={<WeeklySummaryPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="*" element={<Navigate to={homePath} replace />} />
     </Routes>

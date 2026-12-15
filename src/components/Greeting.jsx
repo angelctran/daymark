@@ -27,7 +27,7 @@ export default function Greeting(props) {
           <p className="eyebrow">YOUR {dayName} OVERVIEW</p>
           <h1 id="dashboard-title">
             {greetingText}
-            <img className="greeting-bunny" src="/img/bunny.png" alt="a brown bunny" />
+            <img className="greeting-bunny" src="/img/bunny.png" alt="" />
           </h1>
         </div>
         <Link className="primary-link" to="/create-task">

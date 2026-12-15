@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import Footer from '../components/Footer.jsx';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 
 function getAuthErrorMessage(error, isSignup) {
@@ -61,7 +62,7 @@ function LoginPage(props) {
         <section className="auth-welcome">
           <Link className="brand" to="/login">
             <span className="brand-mark" aria-hidden="true"></span>
-            daymark
+            Daymark
           </Link>
           <h1>A kinder way to get things done.</h1>
           <p>Gather your assignments, pick one small next step, and check in with yourself along the way.</p>
@@ -123,6 +124,7 @@ function LoginPage(props) {
           </p>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }
