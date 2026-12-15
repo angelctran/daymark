@@ -612,9 +612,6 @@ h3 {
 }
 
 /* ---------- [app.css] Check-in page ---------- */
-.checkin-panel {
-  max-width: 680px;
-}
 .mood-fieldset {
   padding: 0;
   margin: 0;
@@ -797,7 +794,6 @@ button.avatar:focus-visible,
 /* "Saved" message, only shown after clicking Save (links to #checkin-saved) */
 .saved-note {
   display: none;
-  max-width: 680px;
   margin-bottom: 14px;
   padding: 12px;
   border-radius: 6px;
@@ -823,7 +819,6 @@ button.primary-link {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
-  max-width: 680px;
   margin-bottom: 12px;
 }
 .stat-number {
@@ -840,7 +835,6 @@ button.primary-link {
 
 /* Mood across the week */
 .weekly-panel {
-  max-width: 680px;
   margin-bottom: 12px;
 }
 .day-mood-face {

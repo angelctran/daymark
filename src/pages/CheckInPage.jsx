@@ -80,7 +80,7 @@ function CheckInPage() {
         <p className="eyebrow">DAILY CHECK-IN · {todayText}</p>
         <h1 id="checkin-title">How are you, really?</h1>
       </div>
-      <div className="panel panel-pad checkin-panel">
+      <div className="panel panel-pad">
 
         <fieldset className="mood-fieldset">
           <legend>Pick the feeling that's closest</legend>
