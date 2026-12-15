@@ -17,28 +17,24 @@ function PomodoroPage() {
   useEffect(() => {
     if (!isRunning) return;
 
-    
-    if (minutes === 0 && seconds === 0) {
-      setIsRunning(false);
-      return;
-    }
-
     const timeout = setTimeout(() => {
       if (seconds > 0) {
         setSeconds(seconds - 1);
       } else {
-        
         setMinutes(minutes - 1);
         setSeconds(59);
       }
+
+      if (minutes === 0 && seconds === 1) {
+        setIsRunning(false);
+      }
     }, 1000);
 
-    return () => clearTimeout(timeout); 
+    return () => clearTimeout(timeout);
   }, [isRunning, minutes, seconds]);
 
  
   function handleStart() {
-  console.log('start clicked');
   setIsRunning(true);
 }
 
@@ -54,45 +50,60 @@ function PomodoroPage() {
     setIsRunning(false);
   }
 
-  
-  function handleSwitchMode(newMode) {
-    setMode(newMode);
-    setMinutes(newMode.minutes);
+  function resetTime(timerMode){
+    setMinutes(timerMode.minutes);
     setSeconds(0);
     setIsRunning(false);
   }
 
+  
+  function handleModeClick(event) {
+    const newMode = MODES.find((timerMode) => timerMode.id === event.currentTarget.value);
+    setMode(newMode);
+    resetTimer(newMode);
+  }
+
+  function renderModeButton(timerMode) {
+    let buttonClass = 'timer-mode-button';
+    if (timerMode.id === mode.id) {
+      buttonClass += ' is-active';
+    }
+
+    return (
+      <button
+        key={timerMode.id}
+        type="button"
+        value={timerMode.id}
+        className={buttonClass}
+        onClick={handleModeClick}
+      >
+        {timerMode.label}
+      </button>
+    );
+  }
+
+  const modeButtons = MODES.map(renderModeButton);
   const timeIsUp = minutes === 0 && seconds === 0;
+  const timeText = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
 
   return (
     <section className="today">
       <div className="page-intro">
         <p className="eyebrow">FOCUS TIME</p>
-        <h1>Pomodoro timer</h1>
+        <h1>Pomodoro Timer</h1>
       </div>
 
       <div className="timer-box">
+
     
         <div className="timer-modes">
-          {MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className={'timer-mode-button' + (m.id === mode.id ? ' is-active' : '')}
-              onClick={() => handleSwitchMode(m)}
-            >
-              {m.label}
-            </button>
-          ))}
+          {modeButtons}
         </div>
 
 
         <p className="timer-display">
-          {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+          {timeText}
         </p>
-
-        
-
 
         <div className="timer-controls">
           <button
