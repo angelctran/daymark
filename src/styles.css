@@ -277,6 +277,13 @@ a {
   font-size: 15px;
 }
 
+/* Stamp picture used as the reminders icon */
+.bell-icon {
+  display: block;
+  width: 18px;
+  height: auto;
+}
+
 /* ---------- [app.css] Headings and greeting ---------- */
 .today {
   padding: 22px 0 18px;

@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router';
-
+ 
 const NAV_LINKS = [
   { name: 'Overview', to: '/overview', icon: '⌂' },
   { name: 'All tasks', to: '/create-task', icon: '☷' },
@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { name: 'Weekly summary', to: '/weekly-summary', icon: '✎' },
   { name: 'Pomodoro timer', to: '/timer', icon: '⏱' }
 ];
-
+ 
 function Sidebar(props) {
   const { user } = props;
   const emailName = (user?.email || '').split('@')[0].split('+')[0];
@@ -16,14 +16,14 @@ function Sidebar(props) {
     .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
-
+ 
   const fullName = user?.displayName?.trim() || nameFromEmail || 'Daymark user';
   const initials = fullName
     .split(/\s+/)
     .slice(0, 2)
     .map((word) => word.charAt(0).toUpperCase())
     .join('');
-
+ 
   const navLinkArray = NAV_LINKS.map((link) => {
     return (
       <NavLink
@@ -36,19 +36,21 @@ function Sidebar(props) {
       </NavLink>
     );
   });
-
+ 
   return (
     <aside className="sidebar">
-      <Link className="brand" to="/overview">
-        <img src="/img/logo.png" alt="Daymark logo, a cat holding a green leaf" />
-        Daymark
-      </Link>
-
+      <header>
+        <Link className="brand" to="/overview">
+          <img src="/img/logo.png" alt="Daymark logo, a cat holding a green leaf" />
+          Daymark
+        </Link>
+      </header>
+ 
       <p className="nav-label">YOUR SPACE</p>
       <nav className="nav-list">
         {navLinkArray}
       </nav>
-
+ 
       <div className="sidebar-bottom">
         <div className="profile">
           <span className="avatar" aria-hidden="true">{initials}</span>
@@ -61,5 +63,5 @@ function Sidebar(props) {
     </aside>
   );
 }
-
+ 
 export default Sidebar;

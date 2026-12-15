@@ -19,7 +19,7 @@ export default function Header(props) {
           aria-expanded={openPopup === 'reminders'}
           onClick={onRemindersClick}
         >
-          ♧
+          <img className="bell-icon" src="/img/stamp.png" alt="" />
           {badge}
         </button>
         <button
