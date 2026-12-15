@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getDatabase, ref, onValue } from 'firebase/database';
 import StatCard from '../components/StatCard.jsx';
 import MoodDay from '../components/MoodDay.jsx';
@@ -30,6 +31,7 @@ function buildWeek(checkins) {
     const latest = checkinsThatDay.sort((a, b) => b.timestamp - a.timestamp)[0];
 
     week.push({
+      startTime: new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime(),
       name: DAY_NAMES[date.getDay()].slice(0, 3),
       fullName: DAY_NAMES[date.getDay()],
       monthName: MONTH_NAMES[date.getMonth()],
@@ -57,42 +59,8 @@ function findMostCommonMood(week) {
   return MOOD_INFO[topMood].label;
 }
 
-// Tasks finished last week, grouped by course
-const WINS_BY_COURSE = [
-  {
-    course: "INFO 340",
-    tasks: [
-      "Read chapters 2 and 3",
-      "Finished the problem set",
-      "Met with project group",
-      "Drafted the project proposal",
-      "Turned in the project proposal",
-      "Watched the React lecture"
-    ]
-  },
-  {
-    course: "CHEM 142",
-    tasks: [
-      "Pre-lab questions",
-      "Lab report",
-      "Online quiz",
-      "Reviewed notes for the midterm"
-    ]
-  },
-  {
-    course: "Personal",
-    tasks: [
-      "Called home",
-      "Did laundry",
-      "Went for a walk",
-      "Took a real lunch break"
-    ]
-  }
-];
-
-const totalTasks = WINS_BY_COURSE.reduce((total, group) => total + group.tasks.length, 0);
-function WeeklySummaryPage() {
-
+function WeeklySummaryPage(props) {
+  const { taskData } = props;
   const [checkins, setCheckins] = useState([]);
 
   // Listen to the saved check-ins in the database; updates live when a new one is saved
@@ -114,17 +82,33 @@ function WeeklySummaryPage() {
   const week = buildWeek(checkins);
   const daysCheckedIn = week.filter((day) => day.mood !== null).length;
 
+  const firstDay = week[0];
+  const lastDay = week[6];
+  const completedTasks = taskData.tasks.filter((task) => {
+    return task.done && task.completedAt >= firstDay.startTime && task.completedAt <= Date.now();
+  });
+  const winsByCourse = new Map();
+  completedTasks.forEach((task) => {
+    const course = task.course || 'No course';
+    if (!winsByCourse.has(course)) winsByCourse.set(course, []);
+    winsByCourse.get(course).push(task.title);
+  });
+  const totalTasks = completedTasks.length;
+  const moodChartData = Object.keys(MOOD_INFO).map((mood) => {
+    return {
+      label: MOOD_INFO[mood].label,
+      days: week.filter((day) => day.mood === mood).length
+    };
+  });
+
   const weekStats = [
-    { number: String(totalTasks), label: "tasks completed" },
+    { number: taskData.loading || taskData.error ? "—" : String(totalTasks), label: "tasks completed" },
     { number: daysCheckedIn + " / 7", label: "days checked in" },
     { number: findMostCommonMood(week), label: "most common mood" }
   ];
 
   const [selectedDayName, setSelectedDayName] = useState(week[6].name);
   const selectedDay = week.find((day) => day.name === selectedDayName);
-
-  const firstDay = week[0];
-  const lastDay = week[6];
 
   const statArray = weekStats.map((stat) => {
     return <StatCard key={stat.label} number={stat.number} label={stat.label} />;
@@ -142,8 +126,8 @@ function WeeklySummaryPage() {
     );
   });
 
-  const winsArray = WINS_BY_COURSE.map((group) => {
-    return <WinsGroup key={group.course} course={group.course} tasks={group.tasks} />;
+  const winsArray = Array.from(winsByCourse).map(([course, tasks]) => {
+    return <WinsGroup key={course} course={course} tasks={tasks} />;
   });
 
   return (
@@ -171,11 +155,30 @@ function WeeklySummaryPage() {
         <DayReflection day={selectedDay} moodInfo={MOOD_INFO[selectedDay.mood]} />
       </div>
 
+      {daysCheckedIn > 0 && (
+        <section className="panel panel-pad weekly-panel" aria-labelledby="mood-chart-title">
+          <h2 id="mood-chart-title">Check-in days by mood</h2>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart data={moodChartData} layout="vertical" accessibilityLayer>
+              <XAxis type="number" allowDecimals={false} domain={[0, 7]} />
+              <YAxis type="category" dataKey="label" width={100} />
+              <Tooltip />
+              <Bar dataKey="days" name="Days" fill="#3b735e" />
+            </BarChart>
+          </ResponsiveContainer>
+        </section>
+      )}
+
       <div className="panel panel-pad weekly-panel">
         <div className="panel-heading">
           <h2>Wins this week</h2>
-          <span className="task-due soon">{totalTasks} tasks done</span>
+          {!taskData.loading && !taskData.error && (
+            <span className="task-due soon">{totalTasks} tasks done</span>
+          )}
         </div>
+        {taskData.loading && <p role="status">Loading completed tasks…</p>}
+        {taskData.error && <p role="alert">{taskData.error}</p>}
+        {!taskData.loading && !taskData.error && totalTasks === 0 && <p>No tasks completed in the last seven days.</p>}
         <div className="wins-groups">
           {winsArray}
         </div>
