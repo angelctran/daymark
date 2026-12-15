@@ -58,7 +58,7 @@ function Sidebar(props) {
           <span className="avatar" aria-hidden="true">{initials}</span>
           <span className="profile-copy">
             <strong>{fullName}</strong>
-            <small>Student account</small>
+            <small>{user.accountType}</small>
           </span>
         </div>
       </div>

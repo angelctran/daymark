@@ -407,17 +407,28 @@ h3 {
   font-size: 11px;
   font-weight: 600;
 }
-.progress-track {
+/* Real <progress> bar, so the fill follows the tasks done */
+.progress-bar {
+  display: block;
+  width: 100%;
   height: 7px;
   margin-top: 15px;
   overflow: hidden;
+  border: 0;
   border-radius: 8px;
   background: #dce5d8;
+  appearance: none;
 }
-.progress-fill {
-  width: 58%;
-  height: 100%;
-  border-radius: inherit;
+.progress-bar::-webkit-progress-bar {
+  background: #dce5d8;
+}
+/* Chrome/Safari and Firefox need separate rules for the fill */
+.progress-bar::-webkit-progress-value {
+  border-radius: 8px;
+  background: #709478;
+}
+.progress-bar::-moz-progress-bar {
+  border-radius: 8px;
   background: #709478;
 }
 
@@ -820,8 +831,8 @@ h3 {
   text-align: center;
 }
 
-/* ---------- [app.css] Reminder pop-up ---------- */
-/* Hidden until the bell links to #reminders. */
+/* ---------- [app.css] Reminder and profile pop-ups ---------- */
+/* Only rendered while open (React state in App.jsx). */
 .reminder-badge {
   justify-self: end;
   align-self: start;
@@ -836,8 +847,10 @@ h3 {
   font-size: 9px;
   font-weight: 700;
 }
-.reminder-popup {
-  display: none;
+.reminder-popup,
+.profile-popup {
+  display: grid;
+  gap: 8px;
   position: fixed;
   top: 70px;
   right: 24px;
@@ -849,15 +862,46 @@ h3 {
   background: var(--white);
   box-shadow: var(--shadow);
 }
-.reminder-popup:target {
-  display: grid;
-  gap: 8px;
-}
-.reminder-popup .panel-heading {
+.reminder-popup .panel-heading,
+.profile-popup .panel-heading {
   margin-bottom: 4px;
 }
-.reminder-popup h2 {
+.reminder-popup h2,
+.profile-popup h2 {
   font-size: 15px;
+}
+.profile-email {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+/* The bell, avatar, close and sign out are buttons, so remove the default button look */
+button.icon-button,
+button.avatar,
+.close-button,
+.sign-out-button {
+  padding: 0;
+  cursor: pointer;
+}
+button.avatar,
+.close-button,
+.sign-out-button {
+  border: 0;
+}
+.close-button,
+.sign-out-button {
+  background: none;
+}
+.sign-out-button {
+  justify-self: center;
+  padding: 6px;
+}
+button.icon-button:focus-visible,
+button.avatar:focus-visible,
+.close-button:focus-visible,
+.sign-out-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* ---------- [app.css] Check-in summary (calendar above the textbox) ---------- */

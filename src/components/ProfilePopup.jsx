@@ -4,7 +4,7 @@ import { getDatabase, ref, set } from 'firebase/database';
 const ACCOUNT_TYPES = ['Student account', 'Teacher account', 'Personal account'];
 
 export default function ProfilePopup(props) {
-  const { profile, onClose } = props;
+  const { profile, userId, email, onClose, onSignOut, signingOut, signOutError } = props;
 
   // Copy of the profile that the form edits. The real profile only changes when the user saves.
   const [formData, setFormData] = useState(profile);
@@ -29,8 +29,8 @@ export default function ProfilePopup(props) {
     setSaving(true);
     setError('');
     const newProfile = { firstName: firstName, lastName: lastName, accountType: formData.accountType };
-    // Path to change to 'users/' + user.uid + '/profile' once you add Firebase sign-in (1 of 2)
-    set(ref(getDatabase(), 'profile'), newProfile)
+    // Each user has their own profile under their account id
+    set(ref(getDatabase(), 'users/' + userId + '/profile'), newProfile)
       .then(() => {
         setSaving(false);
         onClose();
@@ -51,6 +51,7 @@ export default function ProfilePopup(props) {
         <h2 id="profile-title">Your profile</h2>
         <button className="text-link close-button" type="button" aria-label="Close profile" onClick={onClose}>✕</button>
       </div>
+      <p className="profile-email">Signed in as {email}</p>
       <form onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="profile-first-name">First name</label>
@@ -92,6 +93,11 @@ export default function ProfilePopup(props) {
           {saving ? 'Saving…' : 'Save changes'}
         </button>
       </form>
+
+      <button className="text-link sign-out-button" type="button" onClick={onSignOut} disabled={signingOut}>
+        {signingOut ? 'Signing out…' : 'Sign out'}
+      </button>
+      {signOutError && <p className="form-error" role="alert">{signOutError}</p>}
     </section>
   );
 }

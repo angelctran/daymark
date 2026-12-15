@@ -20,13 +20,18 @@ export default function Reminders(props) {
     );
   });
 
+  let content = items;
+  if (items.length === 0) {
+    content = <p>You're all caught up. Nothing is due this week.</p>;
+  }
+
   return (
     <section className="reminder-popup" id="reminders" aria-labelledby="reminders-title">
       <div className="panel-heading">
         <h2 id="reminders-title">Reminders</h2>
         <button className="text-link close-button" type="button" aria-label="Close reminders" onClick={onClose}>✕</button>
       </div>
-      {items}
+      {content}
     </section>
   );
 }
