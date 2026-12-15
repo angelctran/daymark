@@ -1,7 +1,6 @@
 # INFO 340 Project
 
 This repository contains code for an interactive information web app, created for the _Client-Side Web Development_ course at the UW iSchool
-=======
 Angel Tran, Christina Nguyen, Aarya Bhoite, Debora Taye
 
 ## About
@@ -16,6 +15,7 @@ DayMark helps students manage coursework, keep track of their tasks and well-bei
 
 
 ## Link To Published Site
+https://daymark-draft2.web.app/
 
 ## Instructions for running locally 
 1. 'npm install'

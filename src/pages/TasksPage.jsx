@@ -174,6 +174,13 @@ export default function TasksPage(props) {
     return <TaskItem key={task.id} task={task} onToggleDone={(id) => toggleTask(id, 'done')} onTogglePin={(id) => toggleTask(id, 'pinned')} />
   });
 
+  let taskListContent = null;
+  if (taskItems.length > 0) {
+    taskListContent = <div className="task-list no-top-margin">{taskItems}</div>;
+  } else if (!taskData.loading && !taskData.error) {
+    taskListContent = <p className="task-meta empty-note">No tasks match this filter.</p>;
+  }
+
   return (
     <section className="today" aria-labelledby="tasks-title">
       <div className="page-intro">
@@ -209,9 +216,7 @@ export default function TasksPage(props) {
       </div>
 
       <div className="panel panel-pad">
-        {taskItems.length > 0
-          ? <div className="task-list no-top-margin">{taskItems}</div>
-          : !taskData.loading && !taskData.error && <p className="task-meta empty-note">No tasks match this filter.</p>}
+        {taskListContent}
       </div>
     </section>
   )

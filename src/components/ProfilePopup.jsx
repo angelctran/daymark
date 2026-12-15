@@ -69,7 +69,7 @@ export default function ProfilePopup(props) {
             onChange={handleChange}
           />
         </div>
-        
+
         {error && <p className="form-error" role="alert">{error}</p>}
 
         <button className="button" type="submit" disabled={saving}>

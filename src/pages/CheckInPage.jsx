@@ -12,6 +12,7 @@ function CheckInPage() {
 
   const [mood, setMood] = useState('');
   const [reflection, setReflection] = useState('');
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
 
@@ -33,6 +34,7 @@ function CheckInPage() {
       return;
     }
     setError('');
+    setSaving(true);
 
     const db = getDatabase();
     const checkinsRef = ref(db, 'checkins');
@@ -42,9 +44,11 @@ function CheckInPage() {
       timestamp: Date.now()
     })
       .then(() => {
+        setSaving(false);
         setSaved(true);
       })
       .catch((err) => {
+        setSaving(false);
         setError('Could not save check-in: ' + err.message);
         setSaved(false);
       });
@@ -66,10 +70,14 @@ function CheckInPage() {
     );
   });
 
+  const todayText = new Date()
+    .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+    .toUpperCase();
+
   return (
     <section className="today" aria-labelledby="checkin-title">
       <div className="page-intro">
-        <p className="eyebrow">DAILY CHECK-IN · WEDNESDAY, OCTOBER 21</p>
+        <p className="eyebrow">DAILY CHECK-IN · {todayText}</p>
         <h1 id="checkin-title">How are you, really?</h1>
       </div>
       <div className="panel panel-pad checkin-panel">
@@ -94,8 +102,8 @@ function CheckInPage() {
         />
 
         <div className="checkin-actions">
-          <button className="primary-link" type="button" onClick={handleSave}>
-            Save check-in
+          <button className="primary-link" type="button" onClick={handleSave} disabled={saving}>
+            {saving ? 'Saving…' : 'Save check-in'}
             <span aria-hidden="true">✓</span>
           </button>
         </div>

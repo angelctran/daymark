@@ -2,16 +2,19 @@
    styles.css — single stylesheet for the whole site
 
    Sections, in cascade order (each keeps its original file name):
-     1. app.css     base, layout, dashboard, tasks table, check-in, summary
-     2. tasks.css   add-task form and task timestamps (merged into app)
+     1. app.css     base, layout, dashboard, tasks, check-in, summary
+     2. tasks.css   add-task form (merged into app)
      3. auth.css    login page
      4. timer.css   timer page (file name assumed)
+     5. Media queries (larger screens, reduced motion), all at the bottom
 
    Load this one file on every page. Mobile-first throughout:
    base rules are the phone layout, media queries add larger screens.
    ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sniglet:wght@400;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined");
 
 
 /* #########################################################
@@ -152,12 +155,6 @@ a {
   text-align: center;
   font-size: 13px;
 }
-.nav-number {
-  display: none;
-  margin-left: auto;
-  color: #8c968f;
-  font-size: 11px;
-}
 .sidebar-bottom {
   display: none;
   margin-top: auto;
@@ -174,35 +171,11 @@ a {
   margin-left: 8px;
   vertical-align: middle;
 }
-.streak {
-  display: flex;
-  gap: 11px;
-  align-items: center;
-  margin: 0 2px 18px;
-  padding: 13px 11px;
-  border: 1px solid #e8ebdf;
-  border-radius: 8px;
-  background: #fffdf6;
-}
-.streak-icon {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--yellow-pale);
-  color: #bb8e30;
-}
-.streak strong,
-.streak small,
 .profile-copy strong,
+
 .profile-copy small {
   display: block;
 }
-.streak strong {
-  font-size: 12px;
-}
-.streak small,
 .profile-copy small {
   color: var(--muted);
   font-size: 10px;
@@ -577,9 +550,6 @@ h3 {
 .day-dot.green {
   background: #7a9b7e;
 }
-.day-dot.yellow {
-  background: var(--yellow);
-}
 
 /* ---------- [app.css] reminder ---------- */
 .reminder {
@@ -590,9 +560,6 @@ h3 {
   border: 1px solid #f1ddd6;
   border-radius: 7px;
   background: #fff8f5;
-}
-.reminder.task-reminder {
-  margin-bottom: 14px;
 }
 .reminder-icon {
   color: #cb7764;
@@ -631,7 +598,7 @@ h3 {
   font-size: 12px;
 }
 
-/* ---------- [app.css] Filters and tasks table ---------- */
+/* ---------- [app.css] Filters ---------- */
 .filter-row {
   display: flex;
   flex-wrap: wrap;
@@ -652,84 +619,6 @@ h3 {
   background: #eef4eb;
   color: var(--green-dark);
   font-weight: 700;
-}
-.table {
-  overflow: visible;
-}
-.table-head,
-.table-task {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 8px;
-  padding: 13px 12px;
-}
-.table-head {
-  display: none;
-  background: #f8f9f5;
-  color: #929b92;
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.table-task {
-  min-height: 62px;
-  border-top: 1px solid #f0f1ec;
-}
-.table-title {
-  display: flex;
-  align-items: center;
-  grid-column: 1 / -1;
-  gap: 10px;
-  min-width: 0;
-}
-.table-title-copy {
-  min-width: 0;
-}
-.table-title-copy strong {
-  display: block;
-  overflow: hidden;
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.table-title-copy small {
-  display: block;
-  color: var(--muted);
-  font-size: 9px;
-}
-.table-cell {
-  color: #68756d;
-  font-size: 10px;
-}
-.table-cell::before {
-  content: attr(data-label) ": ";
-  color: #969e97;
-  font-size: 9px;
-}
-.status {
-  width: fit-content;
-  padding: 4px 7px;
-  border-radius: 4px;
-  background: #f8f0dc;
-  color: #9e7b35;
-  font-size: 9px;
-  font-weight: 700;
-}
-.status.done-status {
-  background: #e9f2e9;
-  color: #5c8062;
-}
-.edit-label {
-  justify-self: end;
-  color: #77847a;
-  font-size: 10px;
-  font-weight: 600;
-}
-.task-note {
-  margin: 11px 0 0;
-  color: var(--muted);
-  font-size: 10px;
 }
 
 /* ---------- [app.css] Check-in page ---------- */
@@ -789,22 +678,6 @@ h3 {
   align-items: center;
   gap: 12px;
   margin-top: 16px;
-}
-.reflection-card {
-  max-width: 680px;
-  padding: 20px;
-}
-
-.reflection-prompt {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-top: 18px;
-  padding: 12px;
-  border-radius: 6px;
-  background: #f7f8f2;
-  color: #718078;
-  font-size: 11px;
 }
 .reflection-field {
   display: block;
@@ -914,29 +787,11 @@ button.avatar:focus-visible,
   outline-offset: 2px;
 }
 
-/* ---------- [app.css] Check-in summary (calendar above the textbox) ---------- */
-.checkin-summary {
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
-.day-count {
-  display: block;
-  margin-top: 7px;
-  color: var(--green-dark);
-  font-size: 9px;
-  font-weight: 700;
-}
+/* ---------- [app.css] Day reflection titles ---------- */
 .done-title {
   margin: 14px 0 4px;
   font-size: 11px;
   font-weight: 700;
-}
-.done-list {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 11px;
 }
 
 /* Mood choices are real radio buttons now */
@@ -991,14 +846,6 @@ button.primary-link {
 .stat-label {
   color: var(--muted);
   font-size: 11px;
-}
-.summary-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 12px;
-}
-.summary-list li + li {
-  margin-top: 6px;
 }
 
 /* Mood across the week */
@@ -1076,6 +923,17 @@ button.day:focus-visible {
   font-size: 12px;
 }
 
+/* ---------- [app.css] Error messages from forms and Firebase ---------- */
+.form-error {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--coral-pale);
+  color: #9c4a38;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 /* ---------- [app.css] Utilities ---------- */
 .sr-only {
   display: block;
@@ -1088,30 +946,9 @@ button.day:focus-visible {
   white-space: nowrap;
   border: 0;
 }
-.image-credits {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  color: #5f6b64;
-  font-size: 10px;
-}
-.image-credits a {
-  text-decoration: underline;
-}
-
-/* Respect the "reduce motion" setting (applies to every page) */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 
 /* #########################################################
-   2. FROM tasks.css  (add-task form and task timestamps)
+   2. FROM tasks.css  (add-task form)
    Reuses .field, .primary-link and .panel.
    ######################################################### */
 
@@ -1121,11 +958,6 @@ button.day:focus-visible {
 }
 .add-task h3 {
   margin-bottom: 2px;
-}
-.add-task-hint {
-  margin-bottom: 14px;
-  color: var(--muted);
-  font-size: 12px;
 }
 /* One column on phones */
 .add-task-grid {
@@ -1137,15 +969,6 @@ button.day:focus-visible {
 .add-task-submit {
   border: 0;
   cursor: pointer;
-}
-
-/* ---------- [tasks.css] 2. Timestamp line under each task title ---------- */
-.table-title-copy .task-stamp {
-  margin-top: 1px;
-  color: #8a948c;
-}
-.task-stamp time {
-  white-space: nowrap;
 }
 
 /* #########################################################
@@ -1232,6 +1055,14 @@ button.day:focus-visible {
   outline-offset: 1px;
 }
 
+/* Login page image */
+.auth-image {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin-top: 18px;
+}
+
 /* ---------- [auth.css] 4. Buttons and links ---------- */
 .button {
   display: block;
@@ -1254,26 +1085,6 @@ button.day:focus-visible {
   display: inline-block;
   width: auto;
   padding: 12px 22px;
-}
-
-/* ---------- [auth.css] 5. Desktop size ---------- */
-/* On larger screens, put the welcome panel and form side by side. */
-@media (min-width: 701px) {
-  .auth-body {
-    padding: 24px 20px;
-  }
-  .auth-card {
-    grid-template-columns: 1fr 1fr;
-  }
-  .auth-welcome {
-    padding: 34px 32px;
-  }
-  .auth-welcome h1 {
-    font-size: 26px;
-  }
-  .auth-form {
-    padding: 36px 38px;
-  }
 }
 
 /* ---------- [timer.css] Page layout ---------- */
@@ -1357,6 +1168,13 @@ button.day:focus-visible {
   font-size: 1.75rem;
 }
 
+/* Timer finished message */
+.timer-done {
+  margin: 0 0 16px;
+  color: var(--yellow-pale);
+  font-weight: 700;
+}
+
 /* ---------- [app.css] Larger screens ---------- */
 /* Mobile-first: everything above is the phone layout, and these
    queries only add what changes as the screen grows. */
@@ -1398,9 +1216,6 @@ button.day:focus-visible {
   .nav-icon {
     width: 19px;
     font-size: 16px;
-  }
-  .nav-number {
-    display: inline;
   }
   .main {
     padding: 0 25px 64px;
@@ -1452,27 +1267,6 @@ button.day:focus-visible {
   }
   .page-section {
     padding-top: 57px;
-  }
-  .table {
-    overflow: hidden;
-  }
-  .table-head,
-  .table-task {
-    grid-template-columns: minmax(0, 1fr) 88px 92px 57px 35px;
-    gap: 8px;
-    padding: 12px 11px;
-  }
-  .table-head {
-    display: grid;
-  }
-  .table-title {
-    grid-column: auto;
-  }
-  .table-cell::before {
-    content: none;
-  }
-  .edit-label {
-    justify-self: auto;
   }
   .mood-options {
     grid-template-columns: repeat(4, 1fr);
@@ -1535,10 +1329,34 @@ button.day:focus-visible {
   .main {
     padding: 0 42px 64px;
   }
-  .table-head,
-  .table-task {
-    grid-template-columns: minmax(0, 1fr) 115px 115px 65px 45px;
-    gap: 12px;
-    padding: 12px 16px;
+}
+
+/* Login: on larger screens, put the welcome panel and form side by side */
+@media (min-width: 701px) {
+  .auth-body {
+    padding: 24px 20px;
+  }
+  .auth-card {
+    grid-template-columns: 1fr 1fr;
+  }
+  .auth-welcome {
+    padding: 34px 32px;
+  }
+  .auth-welcome h1 {
+    font-size: 26px;
+  }
+  .auth-form {
+    padding: 36px 38px;
+  }
+}
+
+/* Respect the "reduce motion" setting (applies to every page) */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .main {
+    scroll-behavior: auto;
+  }
+  .nav-link {
+    transition: none;
   }
 }
