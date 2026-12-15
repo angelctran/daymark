@@ -1,4 +1,3 @@
-
 export default function Week(props) {
   const { weekDays } = props;
 
@@ -36,7 +35,7 @@ export default function Week(props) {
             <p className="eyebrow compact-eyebrow">{rangeLabel.toUpperCase()}</p>
             <h2 id="week-title">A little look ahead</h2>
           </div>
-          <span className="text-link">This week</span>
+          <span className="stat-label">This week</span>
         </div>
         <div className="week-days">
           {days}
