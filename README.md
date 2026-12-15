@@ -15,6 +15,7 @@ DayMark helps students manage coursework, keep track of their tasks and well-bei
 
 
 ## Link To Published Site
+https://daymark-draft2.web.app/
 
 ## Instructions for running locally 
 1. 'npm install'
