@@ -17,7 +17,7 @@ DayMark helps students manage coursework, keep track of their tasks and well-bei
 
 ## Link To Published Site
 
-## Imnstructions for running locally 
+## Instructions for running locally 
 1. 'npm install'
 2. 'npm run dev' 
 3. Open the URL shown in the terminal (e.g, http://localhost:5173).

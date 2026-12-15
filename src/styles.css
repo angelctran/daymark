@@ -883,10 +883,8 @@ button.avatar,
   padding: 0;
   cursor: pointer;
 }
-button.avatar {
-  display: grid;
-  place-items: center;
-  line-height: 1;
+button.avatar > span {
+  grid-area: 1 / 1;
 }
 button.avatar,
 .close-button,
