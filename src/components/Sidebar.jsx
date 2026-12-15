@@ -1,4 +1,4 @@
-mport { Link, NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 const NAV_LINKS = [
   { name: 'Overview', to: '/overview', icon: '⌂' },
