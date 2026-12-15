@@ -87,6 +87,7 @@ function handleModeClick(event) {
 
   return (
     <section className="today">
+      <title>Pomodoro Timer</title>
       <div className="page-intro">
         <p className="eyebrow">FOCUS TIME</p>
         <h1>Pomodoro Timer</h1>
