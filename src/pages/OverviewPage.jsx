@@ -1,26 +1,42 @@
 import TodayFocus from '../components/TodayFocus.jsx';
 import Week from '../components/Week.jsx';
 
-// Hard-coded data for now passed to the components as props
-const tasks= [
-  { id: 1, name: 'Read chapter 4', meta: 'INFO 340 - 25 min', done: true, dueLabel: 'Done', dueSoon: true },
-  { id: 2, name: 'Finish wireframe sketches', meta: 'INFO 340 - Studio project', done: false, dueLabel: 'Due today' },
-  { id: 3, name: 'Review biology notes', meta: 'BIO 180 - 20 min', done: false, pinned: true },
-];
+function OverviewPage(props) {
+  const { taskData } = props;
+  const today = new Date();
+  const dateKey = (date) => {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return [date.getFullYear(), month, day].join('-');
+  };
 
-const progress= { done: 3, total: 5 };
+  const focusTasks = taskData.tasks.filter((task) => {
+    return task.pinned || task.dueDate === dateKey(today);
+  });
+  const tasks = focusTasks.map((task) => {
+    return {
+      ...task,
+      name: task.title,
+      meta: task.course,
+      dueLabel: task.done ? 'Done' : task.dueDate === dateKey(today) ? 'Due today' : '',
+      dueSoon: !task.done && task.dueDate === dateKey(today)
+    };
+  });
+  const progress = { done: tasks.filter((task) => task.done).length, total: tasks.length };
 
-const weekDays= [
-  { name: 'Mon', date: 19, dot: 'green' },
-  { name: 'Tue', date: 20, dot: '' },
-  { name: 'Wed', date: 21, dot: 'yellow', today: true },
-  { name: 'Thu', date: 22, dot: '' },
-  { name: 'Fri', date: 23, dot: 'green' },
-  { name: 'Sat', date: 24, dot: null },
-  { name: 'Sun', date: 25, dot: 'yellow' },
-];
-
-function OverviewPage() {
+  const weekDays = [];
+  const mondayOffset = (today.getDay() + 6) % 7;
+  for (let day = 0; day < 7; day++) {
+    const date = new Date(today);
+    date.setDate(today.getDate() - mondayOffset + day);
+    const hasTasks = taskData.tasks.some((task) => task.dueDate === dateKey(date));
+    weekDays.push({
+      name: date.toLocaleDateString('en-US', { weekday: 'short' }),
+      date: date.getDate(),
+      dot: hasTasks ? 'green' : '',
+      today: day === mondayOffset
+    });
+  }
 
   return (
     <>
@@ -36,7 +52,13 @@ function OverviewPage() {
         </div>
       </section>
 
-      <TodayFocus tasks={ tasks } progress={ progress } />
+      {taskData.loading && <p role="status">Loading tasks…</p>}
+      {taskData.error && <p role="alert">{taskData.error}</p>}
+      {!taskData.loading && !taskData.error && (
+        tasks.length > 0
+          ? <TodayFocus tasks={tasks} progress={progress} />
+          : <p className="panel panel-pad">No tasks are pinned or due today.</p>
+      )}
       
       <Week weekDays={ weekDays } />
     </>

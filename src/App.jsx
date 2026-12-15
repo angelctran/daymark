@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { getDatabase, onValue, ref } from 'firebase/database';
 import Header from './components/Header.jsx';
 import Reminders from './components/Reminders.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -6,7 +8,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import OverviewPage from './pages/OverviewPage.jsx';
 import CheckInPage from './pages/CheckInPage.jsx';
 import PomodoroPage from './pages/PomodoroPage.jsx';
-import TasksPage from './pages/TasksPage.jsx';
+import TasksPage, { TaskDetailsPage } from './pages/TasksPage.jsx';
 import WeeklySummaryPage from './pages/WeeklySummaryPage.jsx';
 import { Routes, Route, Navigate, Outlet } from 'react-router';
 
@@ -43,17 +45,32 @@ function AppLayout() {
 }
 
 function App() {
+  const [taskData, setTaskData] = useState({ tasks: [], loading: true, error: '' });
+
+  useEffect(() => {
+    const tasksRef = ref(getDatabase(), 'tasks');
+    return onValue(tasksRef, (snapshot) => {
+      const tasks = [];
+      snapshot.forEach((child) => {
+        tasks.push({ ...child.val(), id: child.key });
+      });
+      setTaskData({ tasks: tasks.reverse(), loading: false, error: '' });
+    }, () => {
+      setTaskData({ tasks: [], loading: false, error: 'Could not load tasks.' });
+    });
+  }, []);
 
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route element={<AppLayout />}>
-        <Route index element={<OverviewPage />} />
-        <Route path="/overview" element={<OverviewPage />} />
+        <Route index element={<OverviewPage taskData={taskData} />} />
+        <Route path="/overview" element={<OverviewPage taskData={taskData} />} />
         <Route path="/check-in" element={<CheckInPage />} />
         <Route path="/timer" element={<PomodoroPage />} />
-        <Route path="/create-task" element={<TasksPage />} />
-        <Route path="/weekly-summary" element={<WeeklySummaryPage />} />
+        <Route path="/create-task" element={<TasksPage taskData={taskData} />} />
+        <Route path="/tasks/:taskId" element={<TaskDetailsPage taskData={taskData} />} />
+        <Route path="/weekly-summary" element={<WeeklySummaryPage taskData={taskData} />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" />} />
     </Routes>

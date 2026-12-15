@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { getDatabase, push, ref, runTransaction, serverTimestamp } from 'firebase/database';
 
 const FILTERS = ['All', 'To do', 'Done'];
 
@@ -38,11 +40,11 @@ function TaskItem(props) {
         {task.done ? '✓' : ''}
       </button>
       <div>
-        <p className={task.done ? 'task-name done' : 'task-name'}>{task.title}</p>
+        <Link className={task.done ? 'task-name done' : 'task-name'} to={'/tasks/' + task.id}>{task.title}</Link>
         {task.course && <p className="task-meta">{task.course}</p>}
       </div>
       <span className="task-actions">
-        {task.due && <span className="task-due soon">{task.due}</span>}
+        {task.dueDate && <time className="task-due soon" dateTime={task.dueDate}>{formatDueDate(task.dueDate)}</time>}
         <button
           type="button"
           className={task.pinned ? 'pin pin-button' : 'pin pin-button unpinned'}
@@ -58,9 +60,47 @@ function TaskItem(props) {
 
 }
 
-export default function TasksPage() {
+export function TaskDetailsPage(props) {
+  const { taskData } = props;
+  const { taskId } = useParams();
+  const task = taskData.tasks.find((item) => item.id === taskId);
 
-  const [tasks, setTasks] = useState([]);
+  let content;
+  if (taskData.loading) {
+    content = <p role="status">Loading task…</p>;
+  } else if (taskData.error) {
+    content = <p role="alert">{taskData.error}</p>;
+  } else if (!task) {
+    content = <p>This task could not be found.</p>;
+  } else {
+    content = (
+      <dl>
+        <dt>Course</dt>
+        <dd>{task.course || 'No course'}</dd>
+        <dt>Due date</dt>
+        <dd>{formatDueDate(task.dueDate || '') || 'No due date'}</dd>
+        <dt>Status</dt>
+        <dd>{task.done ? 'Done' : 'To do'}</dd>
+      </dl>
+    );
+  }
+
+  return (
+    <section className="today" aria-labelledby="task-details-title">
+      <div className="page-intro">
+        <h1 id="task-details-title">{task ? task.title : 'Task details'}</h1>
+      </div>
+      <div className="panel panel-pad">{content}</div>
+      <Link className="primary-link" to="/create-task">Back to all tasks</Link>
+    </section>
+  );
+}
+
+export default function TasksPage(props) {
+  const { taskData } = props;
+  const { tasks } = taskData;
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
   const [form, setForm] = useState(EMPTY_FORM);
   const [filter, setFilter] = useState('All');
 
@@ -69,37 +109,47 @@ export default function TasksPage() {
     setForm({ ...form, [name]: value });
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    const title = form.title.trim();
+    if (!title || saving || taskData.loading || taskData.error) return;
 
-    if (form.title.trim() === '') {
-      return;
+    setSaving(true);
+    setError('');
+    try {
+      await push(ref(getDatabase(), 'tasks'), {
+        title: title,
+        course: form.course.trim(),
+        dueDate: form.dueDate,
+        done: false,
+        pinned: false
+      });
+      setForm(EMPTY_FORM);
+    } catch {
+      setError('Could not save the task. Try again.');
+    } finally {
+      setSaving(false);
     }
+  };
 
-    const newTask = {
-      id: Date.now(),
-      title: form.title.trim(),
-      course: form.course.trim(),
-      due: formatDueDate(form.dueDate),
-      done: false,
-      pinned: false
-    };
-
-    setTasks([newTask, ...tasks]);
-    setForm(EMPTY_FORM);
-  }
-
-  const toggleDone = (id) => {
-    setTasks(tasks.map((task) => {
-      return task.id === id ? { ...task, done: !task.done } : task;
-    }));
-  }
-
-  const togglePin = (id) => {
-    setTasks(tasks.map((task) => {
-      return task.id === id ? { ...task, pinned: !task.pinned } : task;
-    }));
-  }
+  const toggleTask = async (id, field) => {
+    setError('');
+    try {
+      await runTransaction(ref(getDatabase(), 'tasks/' + id), (task) => {
+        if (!task) return;
+        if (field === 'done') {
+          return {
+            ...task,
+            done: !task.done,
+            completedAt: task.done ? null : serverTimestamp()
+          };
+        }
+        return { ...task, pinned: !task.pinned };
+      });
+    } catch {
+      setError('Could not update the task. Try again.');
+    }
+  };
 
   // pinned tasks float to the top
   const visibleTasks = tasks
@@ -121,7 +171,7 @@ export default function TasksPage() {
   });
 
   const taskItems = visibleTasks.map((task) => {
-    return <TaskItem key={task.id} task={task} onToggleDone={toggleDone} onTogglePin={togglePin} />
+    return <TaskItem key={task.id} task={task} onToggleDone={(id) => toggleTask(id, 'done')} onTogglePin={(id) => toggleTask(id, 'pinned')} />
   });
 
   return (
@@ -146,12 +196,14 @@ export default function TasksPage() {
             <input id="task-date" name="dueDate" type="date" value={form.dueDate} onChange={handleChange} />
           </div>
         </div>
-        <button className="primary-link add-task-submit" type="submit">
+        <button className="primary-link add-task-submit" type="submit" disabled={saving || taskData.loading || Boolean(taskData.error)}>
           <span aria-hidden="true">＋</span>
           Add task
         </button>
       </form>
 
+      {taskData.loading && <p role="status">Loading tasks…</p>}
+      {(taskData.error || error) && <p role="alert">{taskData.error || error}</p>}
       <div className="filter-row">
         {filterButtons}
       </div>
@@ -159,10 +211,9 @@ export default function TasksPage() {
       <div className="panel panel-pad">
         {taskItems.length > 0
           ? <div className="task-list no-top-margin">{taskItems}</div>
-          : <p className="task-meta empty-note">Nothing here yet. Add a task above.</p>}
+          : !taskData.loading && !taskData.error && <p className="task-meta empty-note">No tasks match this filter.</p>}
       </div>
     </section>
   )
 
 }
-
