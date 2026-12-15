@@ -50,7 +50,7 @@ function AppLayout(props) {
 
   return (
     <div className="app">
-      <Sidebar />
+    <Sidebar user={user} />
       <div className="main">
         <Header info={TOPBAR} />
         <Reminders reminders={REMINDERS} />
