@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 
 export default function Reminders(props) {
-  const reminderList = props.reminders;
-  const items = reminderList.map((item) => {
+  const { reminders, onClose } = props;
 
+  const items = reminders.map((item) => {
     let link = null;
     if (item.linkText) {
-      link = <Link className="text-link" to={item.linkTo}>{item.linkText}</Link>;
+      link = <Link className="text-link" to={item.linkTo} onClick={onClose}>{item.linkText}</Link>;
     }
 
     return (
@@ -24,10 +24,9 @@ export default function Reminders(props) {
     <section className="reminder-popup" id="reminders" aria-labelledby="reminders-title">
       <div className="panel-heading">
         <h2 id="reminders-title">Reminders</h2>
-        <a className="text-link" href="#" aria-label="Close reminders">✕</a>
+        <button className="text-link close-button" type="button" aria-label="Close reminders" onClick={onClose}>✕</button>
       </div>
       {items}
     </section>
-  )
-
+  );
 }

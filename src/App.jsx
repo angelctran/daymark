@@ -3,6 +3,7 @@ import { getAuth, onAuthStateChanged, signOut } from 'firebase/auth';
 import { getDatabase, onValue, ref } from 'firebase/database';
 import Header from './components/Header.jsx';
 import Reminders from './components/Reminders.jsx';
+import ProfilePopup from './components/ProfilePopup.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import Footer from './components/Footer.jsx';
 import LoginPage from './pages/LoginPage.jsx';
