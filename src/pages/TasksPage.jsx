@@ -97,7 +97,7 @@ export function TaskDetailsPage(props) {
 }
 
 export default function TasksPage(props) {
-  const { taskData } = props;
+  const { taskData, userId } = props;
   const { tasks } = taskData;
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -117,7 +117,7 @@ export default function TasksPage(props) {
     setSaving(true);
     setError('');
     try {
-      await push(ref(getDatabase(), 'tasks'), {
+      await push(ref(getDatabase(), 'users/' + userId + '/tasks'), {
         title: title,
         course: form.course.trim(),
         dueDate: form.dueDate,
@@ -135,7 +135,7 @@ export default function TasksPage(props) {
   const toggleTask = async (id, field) => {
     setError('');
     try {
-      await runTransaction(ref(getDatabase(), 'tasks/' + id), (task) => {
+      await runTransaction(ref(getDatabase(), 'users/' + userId + '/tasks/' + id), (task) => {
         if (!task) return;
         if (field === 'done') {
           return {

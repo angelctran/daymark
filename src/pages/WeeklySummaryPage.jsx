@@ -57,13 +57,16 @@ function findMostCommonMood(week) {
   return MOOD_INFO[topMood].label;
 }
 
-function WeeklySummaryPage() {
+function WeeklySummaryPage(props) {
+  const { userId } = props;
   const [checkins, setCheckins] = useState([]);
 
-  // Listen to the saved check-ins in the database; updates live when a new one is saved
+  // Listen to the user's own saved check-ins in the database; updates live when a new one is saved
   useEffect(() => {
+    if (!userId) return;
+
     const db = getDatabase();
-    const checkinsRef = ref(db, 'checkins');
+    const checkinsRef = ref(db, 'users/' + userId + '/checkins');
 
     const unsubscribe = onValue(checkinsRef, (snapshot) => {
       const data = snapshot.val() || {};
@@ -74,7 +77,7 @@ function WeeklySummaryPage() {
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [userId]);
 
   const week = buildWeek(checkins);
   const daysCheckedIn = week.filter((day) => day.mood !== null).length;

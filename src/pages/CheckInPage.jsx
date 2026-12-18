@@ -8,8 +8,9 @@ const MOODS = [
   { value: "a-lot", face: "☹", label: "It's a lot" }
 ];
 
-function CheckInPage() {
+function CheckInPage(props) {
 
+  const { userId } = props;
   const [mood, setMood] = useState('');
   const [reflection, setReflection] = useState('');
   const [saving, setSaving] = useState(false);
@@ -37,7 +38,7 @@ function CheckInPage() {
     setSaving(true);
 
     const db = getDatabase();
-    const checkinsRef = ref(db, 'checkins');
+    const checkinsRef = ref(db, 'users/' + userId + '/checkins');
     push(checkinsRef, {
       mood: mood,
       reflection: reflection,

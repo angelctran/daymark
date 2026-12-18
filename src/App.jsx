@@ -191,7 +191,7 @@ function App() {
   useEffect(() => {
     if (!user) return;
 
-    const tasksRef = ref(getDatabase(), 'tasks');
+    const tasksRef = ref(getDatabase(), 'users/' + user.uid + '/tasks');
     return onValue(tasksRef, (snapshot) => {
       const tasks = [];
       snapshot.forEach((child) => {
@@ -203,11 +203,11 @@ function App() {
     });
   }, [user]);
 
-  // Check-ins, so the reminders know if the user already checked in today
+  // The user's own check-ins, so the reminders know if the user already checked in today
   useEffect(() => {
     if (!user) return;
 
-    const checkinsRef = ref(getDatabase(), 'checkins');
+    const checkinsRef = ref(getDatabase(), 'users/' + user.uid + '/checkins');
     return onValue(checkinsRef, (snapshot) => {
       const checkinList = [];
       snapshot.forEach((child) => {
@@ -248,11 +248,11 @@ function App() {
       <Route path="/signup" element={signupPage} />
       <Route element={<AppLayout user={user} profile={profile} reminders={reminders} />}>
         <Route path="/overview" element={<OverviewPage taskData={taskData} profile={profile} />} />
-        <Route path="/check-in" element={<CheckInPage />} />
+        <Route path="/check-in" element={<CheckInPage userId={user?.uid} />} />
         <Route path="/timer" element={<PomodoroPage />} />
-        <Route path="/create-task" element={<TasksPage taskData={taskData} />} />
+        <Route path="/create-task" element={<TasksPage taskData={taskData} userId={user?.uid} />} />
         <Route path="/tasks/:taskId" element={<TaskDetailsPage taskData={taskData} />} />
-        <Route path="/weekly-summary" element={<WeeklySummaryPage />} />
+        <Route path="/weekly-summary" element={<WeeklySummaryPage userId={user?.uid} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="*" element={<Navigate to={homePath} replace />} />
